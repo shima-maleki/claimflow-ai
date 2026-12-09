@@ -1,6 +1,6 @@
 # ClaimFlow AI
 
-[![tests](https://github.com/shima-maleki/claimflow-ai/actions/workflows/ci.yml/badge.svg?branch=simplified/verified-facts)](https://github.com/shima-maleki/claimflow-ai/actions/workflows/ci.yml?query=branch%3Asimplified%2Fverified-facts)
+[![tests](https://github.com/shima-maleki/claimflow-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shima-maleki/claimflow-ai/actions/workflows/ci.yml?query=branch%3Amain)
 ![python](https://img.shields.io/badge/python-3.13-blue)
 
 **An AI assistant for motor-insurance claims that recommends a decision with cited evidence, and never decides on its own.**
@@ -51,7 +51,6 @@ Each row is something a reviewer can check in the code or the docs, not a claim 
 ```bash
 git clone https://github.com/shima-maleki/claimflow-ai.git
 cd claimflow-ai
-git checkout simplified/verified-facts     # the implementation this README describes
 python3 -m venv .venv
 source .venv/bin/activate                  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
