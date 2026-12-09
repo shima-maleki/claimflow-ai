@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_13",
+  "category": "not_covered",
+  "raw_text": "Subject: Claim for my car\n\nHi, I'm Marcus Hill (policy TPFT-1013, car LK33 NSX). On 11 May 2026: I hit a wall while parking. Bumper and wing damaged. I'm reporting this on 12 May 2026 and would like to claim $2,700.\n\nThanks,\nMarcus Hill",
+  "expected": {
+    "policy_number": "TPFT-1013",
+    "claimant_name": "Marcus Hill",
+    "vehicle_reg": "LK33 NSX",
+    "incident_date": "2026-05-11",
+    "report_date": "2026-05-12",
+    "incident_description": "I hit a wall while parking. Bumper and wing damaged.",
+    "claimed_amount": 2700.0
+  },
+  "expected_decision": "not_covered",
+  "expected_clauses": [
+    "B-4.1"
+  ],
+  "expected_flags": []
+}

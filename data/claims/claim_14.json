@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_14",
+  "category": "not_covered",
+  "raw_text": "Claim report. Policyholder Nisha Rao holds policy TPFT-1014 for vehicle LK34 OTY. Incident date: 29 July 2026. Storm flooded the street and water damaged the car interior. Reported on 30 July 2026. Estimated cost: $4,100.",
+  "expected": {
+    "policy_number": "TPFT-1014",
+    "claimant_name": "Nisha Rao",
+    "vehicle_reg": "LK34 OTY",
+    "incident_date": "2026-07-29",
+    "report_date": "2026-07-30",
+    "incident_description": "Storm flooded the street and water damaged the car interior.",
+    "claimed_amount": 4100.0
+  },
+  "expected_decision": "not_covered",
+  "expected_clauses": [
+    "B-4.2"
+  ],
+  "expected_flags": []
+}

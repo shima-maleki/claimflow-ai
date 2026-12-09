@@ -1,0 +1,21 @@
+{
+  "claim_id": "claim_27",
+  "category": "edge",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CMP-1027\nName: Elena Petrova\nVehicle Reg: LK47 BMW\nDate of incident: 2026-02-01\nDate reported: 2026-04-15\nWhat happened: Hit a roadside pole. Bumper damaged.\nAmount claimed: $2,000",
+  "expected": {
+    "policy_number": "CMP-1027",
+    "claimant_name": "Elena Petrova",
+    "vehicle_reg": "LK47 BMW",
+    "incident_date": "2026-02-01",
+    "report_date": "2026-04-15",
+    "incident_description": "Hit a roadside pole. Bumper damaged.",
+    "claimed_amount": 2000.0
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [
+    "A-2.3"
+  ],
+  "expected_flags": [
+    "late_reporting"
+  ]
+}

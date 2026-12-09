@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_10",
+  "category": "covered",
+  "raw_text": "Subject: Claim for my car\n\nHi, I'm Fatima Noor (policy LMC-1010, car LK30 KPU). On 1 November 2026: Flood water entered the car during heavy rain and damaged the electrics. I'm reporting this on 2 November 2026 and would like to claim $5,600.\n\nThanks,\nFatima Noor",
+  "expected": {
+    "policy_number": "LMC-1010",
+    "claimant_name": "Fatima Noor",
+    "vehicle_reg": "LK30 KPU",
+    "incident_date": "2026-11-01",
+    "report_date": "2026-11-02",
+    "incident_description": "Flood water entered the car during heavy rain and damaged the electrics.",
+    "claimed_amount": 5600.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "E-1.4"
+  ],
+  "expected_flags": []
+}

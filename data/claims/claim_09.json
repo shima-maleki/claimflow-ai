@@ -1,0 +1,20 @@
+{
+  "claim_id": "claim_09",
+  "category": "covered",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CPL-1009\nName: Chen Wei\nVehicle Reg: LK29 JOT\nDate of incident: 2026-10-05\nDate reported: 2026-10-06\nWhat happened: Skidded on a wet road and hit a barrier. Front damage. Driver aged 41.\nAmount claimed: $6,800",
+  "expected": {
+    "policy_number": "CPL-1009",
+    "claimant_name": "Chen Wei",
+    "vehicle_reg": "LK29 JOT",
+    "incident_date": "2026-10-05",
+    "report_date": "2026-10-06",
+    "incident_description": "Skidded on a wet road and hit a barrier. Front damage. Driver aged 41.",
+    "claimed_amount": 6800.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "D-1.1",
+    "D-2.1"
+  ],
+  "expected_flags": []
+}

@@ -1,0 +1,20 @@
+{
+  "claim_id": "claim_22",
+  "category": "partial",
+  "raw_text": "Subject: Claim for my car\n\nHi, I'm Zoe Adams (policy CPL-1022, car LK42 WHR). On 5 May 2026: Break-in. The window was smashed (repair $600) and a bag, umbrella and gym kit were stolen (value $900). I'm reporting this on 6 May 2026 and would like to claim $1,500.\n\nThanks,\nZoe Adams",
+  "expected": {
+    "policy_number": "CPL-1022",
+    "claimant_name": "Zoe Adams",
+    "vehicle_reg": "LK42 WHR",
+    "incident_date": "2026-05-05",
+    "report_date": "2026-05-06",
+    "incident_description": "Break-in. The window was smashed (repair $600) and a bag, umbrella and gym kit were stolen (value $900).",
+    "claimed_amount": 1500.0
+  },
+  "expected_decision": "partial",
+  "expected_clauses": [
+    "D-1.5",
+    "D-1.7"
+  ],
+  "expected_flags": []
+}

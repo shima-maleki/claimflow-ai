@@ -1,0 +1,20 @@
+{
+  "claim_id": "claim_06",
+  "category": "covered",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: TPFT-1006\nName: Rahul Mehta\nVehicle Reg: LK26 GLQ\nDate of incident: 2026-02-18\nDate reported: 2026-02-19\nWhat happened: Engine fire in a car park. The front of the vehicle was badly burnt.\nAmount claimed: $7,900",
+  "expected": {
+    "policy_number": "TPFT-1006",
+    "claimant_name": "Rahul Mehta",
+    "vehicle_reg": "LK26 GLQ",
+    "incident_date": "2026-02-18",
+    "report_date": "2026-02-19",
+    "incident_description": "Engine fire in a car park. The front of the vehicle was badly burnt.",
+    "claimed_amount": 7900.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "B-1.3",
+    "B-2.1"
+  ],
+  "expected_flags": []
+}

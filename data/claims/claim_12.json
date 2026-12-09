@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_12",
+  "category": "not_covered",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: TPO-1012\nName: Olivia Brown\nVehicle Reg: LK32 MRW\nDate of incident: 2026-06-14\nDate reported: 2026-06-15\nWhat happened: Car stolen from outside my house overnight.\nAmount claimed: $8,000",
+  "expected": {
+    "policy_number": "TPO-1012",
+    "claimant_name": "Olivia Brown",
+    "vehicle_reg": "LK32 MRW",
+    "incident_date": "2026-06-14",
+    "report_date": "2026-06-15",
+    "incident_description": "Car stolen from outside my house overnight.",
+    "claimed_amount": 8000.0
+  },
+  "expected_decision": "not_covered",
+  "expected_clauses": [
+    "C-4.1"
+  ],
+  "expected_flags": []
+}

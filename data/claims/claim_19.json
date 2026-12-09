@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_19",
+  "category": "not_covered",
+  "raw_text": "Subject: Claim for my car\n\nHi, I'm Arjun Patel (policy LMC-1019, car LK39 TYO). On 30 June 2026: Collided with another car while delivering client samples for my work. I'm reporting this on 1 July 2026 and would like to claim $4,300.\n\nThanks,\nArjun Patel",
+  "expected": {
+    "policy_number": "LMC-1019",
+    "claimant_name": "Arjun Patel",
+    "vehicle_reg": "LK39 TYO",
+    "incident_date": "2026-06-30",
+    "report_date": "2026-07-01",
+    "incident_description": "Collided with another car while delivering client samples for my work.",
+    "claimed_amount": 4300.0
+  },
+  "expected_decision": "not_covered",
+  "expected_clauses": [
+    "E-3.6"
+  ],
+  "expected_flags": []
+}

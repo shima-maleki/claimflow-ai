@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_04",
+  "category": "covered",
+  "raw_text": "Subject: Claim for my car\n\nHi, I'm Tom Becker (policy CMP-1004, car LK24 EJO). On 8 June 2026: Windscreen cracked by a stone on the motorway. I'm reporting this on 10 June 2026 and would like to claim $420.\n\nThanks,\nTom Becker",
+  "expected": {
+    "policy_number": "CMP-1004",
+    "claimant_name": "Tom Becker",
+    "vehicle_reg": "LK24 EJO",
+    "incident_date": "2026-06-08",
+    "report_date": "2026-06-10",
+    "incident_description": "Windscreen cracked by a stone on the motorway.",
+    "claimed_amount": 420.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "A-1.6"
+  ],
+  "expected_flags": []
+}

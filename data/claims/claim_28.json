@@ -1,0 +1,21 @@
+{
+  "claim_id": "claim_28",
+  "category": "edge",
+  "raw_text": "Subject: Claim for my car\n\nHi, I'm Noah Bennett (policy CPL-1028, car LK48 CNX). On 2 June 2026: Small scrape on the rear bumper. I'm reporting this on 3 June 2026 and would like to claim $21,000.\n\nThanks,\nNoah Bennett",
+  "expected": {
+    "policy_number": "CPL-1028",
+    "claimant_name": "Noah Bennett",
+    "vehicle_reg": "LK48 CNX",
+    "incident_date": "2026-06-02",
+    "report_date": "2026-06-03",
+    "incident_description": "Small scrape on the rear bumper.",
+    "claimed_amount": 21000.0
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [
+    "D-1.1"
+  ],
+  "expected_flags": [
+    "amount_above_typical"
+  ]
+}

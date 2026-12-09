@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_03",
+  "category": "covered",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CMP-1003\nName: Meera Iyer\nVehicle Reg: LK23 DIN\nDate of incident: 2026-05-20\nDate reported: 2026-05-20\nWhat happened: Car stolen from my locked driveway overnight. Police report filed.\nAmount claimed: $11,500",
+  "expected": {
+    "policy_number": "CMP-1003",
+    "claimant_name": "Meera Iyer",
+    "vehicle_reg": "LK23 DIN",
+    "incident_date": "2026-05-20",
+    "report_date": "2026-05-20",
+    "incident_description": "Car stolen from my locked driveway overnight. Police report filed.",
+    "claimed_amount": 11500.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "A-1.2"
+  ],
+  "expected_flags": []
+}

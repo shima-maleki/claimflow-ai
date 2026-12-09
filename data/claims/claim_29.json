@@ -1,0 +1,21 @@
+{
+  "claim_id": "claim_29",
+  "category": "edge",
+  "raw_text": "Claim report. Policyholder Sophie Martin holds policy TPFT-1029 for vehicle LK49 DOY. Incident date: 3 May 2026. Car stolen from my driveway. Reported on 4 May 2026. Estimated cost: $8,800.",
+  "expected": {
+    "policy_number": "TPFT-1029",
+    "claimant_name": "Sophie Martin",
+    "vehicle_reg": "LK49 DOY",
+    "incident_date": "2026-05-03",
+    "report_date": "2026-05-04",
+    "incident_description": "Car stolen from my driveway.",
+    "claimed_amount": 8800.0
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [
+    "B-1.2"
+  ],
+  "expected_flags": [
+    "inconsistent_details"
+  ]
+}

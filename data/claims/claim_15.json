@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_15",
+  "category": "not_covered",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CMP-1015\nName: Kevin Doyle\nVehicle Reg: LK35 PUK\nDate of incident: 2026-04-19\nDate reported: 2026-04-20\nWhat happened: Crashed into a tree on the way home from a party. Police breathalysed me and I was over the limit.\nAmount claimed: $9,500",
+  "expected": {
+    "policy_number": "CMP-1015",
+    "claimant_name": "Kevin Doyle",
+    "vehicle_reg": "LK35 PUK",
+    "incident_date": "2026-04-19",
+    "report_date": "2026-04-20",
+    "incident_description": "Crashed into a tree on the way home from a party. Police breathalysed me and I was over the limit.",
+    "claimed_amount": 9500.0
+  },
+  "expected_decision": "not_covered",
+  "expected_clauses": [
+    "A-3.1"
+  ],
+  "expected_flags": []
+}

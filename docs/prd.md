@@ -32,7 +32,7 @@ Upload claim -> AI processes -> handler opens the review screen (extracted field
 The AI only recommends. Low confidence is flagged prominently.
 
 ## Risk flags (defined)
-Late reporting, amount above typical, missing documents, inconsistent details.
+Late reporting, amount above typical, missing documents, inconsistent details, injection attempt (claim text tries to instruct the AI).
 
 ## Data
 Fully synthetic: 5 short policy documents and 30 labelled claims (10 covered, 10 not covered, 5 partial, 5 edge/fraud cases). Each claim has a ground-truth extraction and decision.

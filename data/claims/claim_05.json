@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_05",
+  "category": "covered",
+  "raw_text": "Claim report. Policyholder Sara Lindqvist holds policy CMP-1005 for vehicle LK25 FKP. Incident date: 15 July 2026. Vandals keyed paint down the driver side while parked on the street. Reported on 16 July 2026. Estimated cost: $1,200.",
+  "expected": {
+    "policy_number": "CMP-1005",
+    "claimant_name": "Sara Lindqvist",
+    "vehicle_reg": "LK25 FKP",
+    "incident_date": "2026-07-15",
+    "report_date": "2026-07-16",
+    "incident_description": "Vandals keyed paint down the driver side while parked on the street.",
+    "claimed_amount": 1200.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "A-1.5"
+  ],
+  "expected_flags": []
+}

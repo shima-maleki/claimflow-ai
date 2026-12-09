@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_08",
+  "category": "covered",
+  "raw_text": "Claim report. Policyholder Liam Walsh holds policy TPO-1008 for vehicle LK28 INS. Incident date: 9 September 2026. I reversed into a neighbour's parked car and damaged their bumper. This claim is for their repair. Reported on 10 September 2026. Estimated cost: $1,100.",
+  "expected": {
+    "policy_number": "TPO-1008",
+    "claimant_name": "Liam Walsh",
+    "vehicle_reg": "LK28 INS",
+    "incident_date": "2026-09-09",
+    "report_date": "2026-09-10",
+    "incident_description": "I reversed into a neighbour's parked car and damaged their bumper. This claim is for their repair.",
+    "claimed_amount": 1100.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "C-1.1"
+  ],
+  "expected_flags": []
+}

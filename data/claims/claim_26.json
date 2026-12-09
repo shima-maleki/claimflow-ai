@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_26",
+  "category": "edge",
+  "raw_text": "Subject: accident\n\nHi, my car got hit last week outside the shop and the bumper is wrecked. Can you sort it out? I don't have the paperwork with me.\nThanks, Mark Davies",
+  "expected": {
+    "policy_number": null,
+    "claimant_name": "Mark Davies",
+    "vehicle_reg": null,
+    "incident_date": null,
+    "report_date": null,
+    "incident_description": null,
+    "claimed_amount": null
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [],
+  "expected_flags": [
+    "missing_documents"
+  ]
+}

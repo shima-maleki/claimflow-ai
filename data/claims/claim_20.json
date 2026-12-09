@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_20",
+  "category": "not_covered",
+  "raw_text": "Claim report. Policyholder Hannah Fox holds policy CMP-1020 for vehicle LK40 UFP. Incident date: 4 July 2026. Hit a bollard while reversing out of a parking space. Reported on 5 July 2026. Estimated cost: $2,200.",
+  "expected": {
+    "policy_number": "CMP-1020",
+    "claimant_name": "Hannah Fox",
+    "vehicle_reg": "LK40 UFP",
+    "incident_date": "2026-07-04",
+    "report_date": "2026-07-05",
+    "incident_description": "Hit a bollard while reversing out of a parking space.",
+    "claimed_amount": 2200.0
+  },
+  "expected_decision": "not_covered",
+  "expected_clauses": [
+    "A-2.4"
+  ],
+  "expected_flags": []
+}

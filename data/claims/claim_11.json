@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_11",
+  "category": "not_covered",
+  "raw_text": "Claim report. Policyholder James Carter holds policy TPO-1011 for vehicle LK31 LQV. Incident date: 22 March 2026. Collided with a lamp post. Front end damaged. Reported on 23 March 2026. Estimated cost: $3,200.",
+  "expected": {
+    "policy_number": "TPO-1011",
+    "claimant_name": "James Carter",
+    "vehicle_reg": "LK31 LQV",
+    "incident_date": "2026-03-22",
+    "report_date": "2026-03-23",
+    "incident_description": "Collided with a lamp post. Front end damaged.",
+    "claimed_amount": 3200.0
+  },
+  "expected_decision": "not_covered",
+  "expected_clauses": [
+    "C-4.1"
+  ],
+  "expected_flags": []
+}

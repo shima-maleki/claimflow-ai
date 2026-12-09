@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_07",
+  "category": "covered",
+  "raw_text": "Subject: Claim for my car\n\nHi, I'm Anna Kowalski (policy TPFT-1007, car LK27 HMR). On 3 August 2026: Vehicle stolen from a supermarket car park. It was locked and I had the keys. CCTV confirms the theft. I'm reporting this on 4 August 2026 and would like to claim $9,200.\n\nThanks,\nAnna Kowalski",
+  "expected": {
+    "policy_number": "TPFT-1007",
+    "claimant_name": "Anna Kowalski",
+    "vehicle_reg": "LK27 HMR",
+    "incident_date": "2026-08-03",
+    "report_date": "2026-08-04",
+    "incident_description": "Vehicle stolen from a supermarket car park. It was locked and I had the keys. CCTV confirms the theft.",
+    "claimed_amount": 9200.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "B-1.2"
+  ],
+  "expected_flags": []
+}

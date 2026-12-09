@@ -1,0 +1,20 @@
+{
+  "claim_id": "claim_21",
+  "category": "partial",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CMP-1021\nName: Victor Singh\nVehicle Reg: LK41 VGQ\nDate of incident: 2026-03-30\nDate reported: 2026-03-31\nWhat happened: Collision with a truck. The car was written off.\nAmount claimed: $18,000",
+  "expected": {
+    "policy_number": "CMP-1021",
+    "claimant_name": "Victor Singh",
+    "vehicle_reg": "LK41 VGQ",
+    "incident_date": "2026-03-30",
+    "report_date": "2026-03-31",
+    "incident_description": "Collision with a truck. The car was written off.",
+    "claimed_amount": 18000.0
+  },
+  "expected_decision": "partial",
+  "expected_clauses": [
+    "A-1.1",
+    "A-2.2"
+  ],
+  "expected_flags": []
+}

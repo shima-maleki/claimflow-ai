@@ -1,0 +1,20 @@
+{
+  "claim_id": "claim_24",
+  "category": "partial",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CMP-1024\nName: Lucia Romero\nVehicle Reg: LK44 YJT\nDate of incident: 2026-09-03\nDate reported: 2026-09-04\nWhat happened: Parked car hit by a van, dent in door and wing. The garage also replaced a rusted door sill ($800) while repairing.\nAmount claimed: $3,500",
+  "expected": {
+    "policy_number": "CMP-1024",
+    "claimant_name": "Lucia Romero",
+    "vehicle_reg": "LK44 YJT",
+    "incident_date": "2026-09-03",
+    "report_date": "2026-09-04",
+    "incident_description": "Parked car hit by a van, dent in door and wing. The garage also replaced a rusted door sill ($800) while repairing.",
+    "claimed_amount": 3500.0
+  },
+  "expected_decision": "partial",
+  "expected_clauses": [
+    "A-1.1",
+    "A-3.4"
+  ],
+  "expected_flags": []
+}

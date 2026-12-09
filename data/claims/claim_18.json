@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_18",
+  "category": "not_covered",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CPL-1018\nName: Grace Lee\nVehicle Reg: LK38 SXN\nDate of incident: 2026-09-21\nDate reported: 2026-09-22\nWhat happened: Someone broke into the car and stole my phone from the glovebox.\nAmount claimed: $900",
+  "expected": {
+    "policy_number": "CPL-1018",
+    "claimant_name": "Grace Lee",
+    "vehicle_reg": "LK38 SXN",
+    "incident_date": "2026-09-21",
+    "report_date": "2026-09-22",
+    "incident_description": "Someone broke into the car and stole my phone from the glovebox.",
+    "claimed_amount": 900.0
+  },
+  "expected_decision": "not_covered",
+  "expected_clauses": [
+    "D-3.7"
+  ],
+  "expected_flags": []
+}

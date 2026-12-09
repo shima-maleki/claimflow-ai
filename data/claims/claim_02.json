@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_02",
+  "category": "covered",
+  "raw_text": "Claim report. Policyholder Daniel Okafor holds policy CMP-1002 for vehicle LK22 CHM. Incident date: 2 April 2026. Hailstorm dented the bonnet and roof while the car was parked. Reported on 3 April 2026. Estimated cost: $1,850.",
+  "expected": {
+    "policy_number": "CMP-1002",
+    "claimant_name": "Daniel Okafor",
+    "vehicle_reg": "LK22 CHM",
+    "incident_date": "2026-04-02",
+    "report_date": "2026-04-03",
+    "incident_description": "Hailstorm dented the bonnet and roof while the car was parked.",
+    "claimed_amount": 1850.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "A-1.4"
+  ],
+  "expected_flags": []
+}

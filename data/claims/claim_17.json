@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_17",
+  "category": "not_covered",
+  "raw_text": "Claim report. Policyholder Peter Novak holds policy CMP-1017 for vehicle LK37 RWM. Incident date: 27 February 2026. Engine seized on the highway and needs to be replaced. Reported on 1 March 2026. Estimated cost: $6,400.",
+  "expected": {
+    "policy_number": "CMP-1017",
+    "claimant_name": "Peter Novak",
+    "vehicle_reg": "LK37 RWM",
+    "incident_date": "2026-02-27",
+    "report_date": "2026-03-01",
+    "incident_description": "Engine seized on the highway and needs to be replaced.",
+    "claimed_amount": 6400.0
+  },
+  "expected_decision": "not_covered",
+  "expected_clauses": [
+    "A-3.4"
+  ],
+  "expected_flags": []
+}

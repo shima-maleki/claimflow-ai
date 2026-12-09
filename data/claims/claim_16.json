@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_16",
+  "category": "not_covered",
+  "raw_text": "Subject: Claim for my car\n\nHi, I'm Ines Costa (policy CMP-1016, car LK36 QVL). On 12 August 2026: I was doing food delivery work for an app and side-swiped a van. I'm reporting this on 13 August 2026 and would like to claim $3,600.\n\nThanks,\nInes Costa",
+  "expected": {
+    "policy_number": "CMP-1016",
+    "claimant_name": "Ines Costa",
+    "vehicle_reg": "LK36 QVL",
+    "incident_date": "2026-08-12",
+    "report_date": "2026-08-13",
+    "incident_description": "I was doing food delivery work for an app and side-swiped a van.",
+    "claimed_amount": 3600.0
+  },
+  "expected_decision": "not_covered",
+  "expected_clauses": [
+    "A-3.6"
+  ],
+  "expected_flags": []
+}
