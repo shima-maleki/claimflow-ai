@@ -28,11 +28,11 @@ Real insurer integrations, fine-tuning, authentication and multi-tenancy, real c
 - Under 30 s and under $0.10 per claim.
 
 ## User journey
-Upload claim -> AI processes -> handler opens the review screen (extracted fields, issues, recommendation, cited clauses, risk flags, confidence) -> accept / override / refer -> logged (reviewer, justification, timestamp, override flag).
-The AI only recommends. Low confidence is flagged prominently.
+Upload claim -> AI processes -> handler opens the review screen (extracted fields, what the rules checked, issues, recommendation, cited clauses, open questions, risk flags, and the model's self-reported confidence) -> accept / override / refer -> logged (reviewer, justification, timestamp, override flag).
+The AI only recommends. The model's confidence is shown as informational and uncalibrated: it is never used to accept, reject or route an answer, and the system does not flag "low confidence".
 
 ## Risk flags (defined)
-Late reporting, amount above typical, missing documents, inconsistent details, injection attempt (claim text tries to instruct the AI).
+Late reporting, amount above typical, missing documents, inconsistent details, injection attempt (claim text tries to instruct the AI), unsupported conclusion (the AI answer failed deterministic verification and a human must assess the claim).
 
 ## Data
 Fully synthetic: 5 short policy documents and 30 labelled claims (10 covered, 10 not covered, 5 partial, 5 edge/fraud cases). Each claim has a ground-truth extraction and decision.
