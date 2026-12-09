@@ -69,6 +69,30 @@ def create_app(graph=None) -> FastAPI:
         return {"claim_id": claim_id, "status": status_of(snap),
                 "assessment": snap.values["assessment"]}
 
+    @app.get("/claims")
+    def list_claims(status: str | None = None, limit: int = 50):
+        """Newest first. Reads thread ids from the checkpoint store (fine for an MVP;
+        a real system would keep a claims table)."""
+        ids: list[str] = []
+        for tup in app.state.graph.checkpointer.list(None):
+            tid = tup.config["configurable"]["thread_id"]
+            if tid not in ids:
+                ids.append(tid)
+        out = []
+        for tid in ids:
+            snap = app.state.graph.get_state(cfg(tid))
+            st_ = status_of(snap)
+            if status and st_ != status:
+                continue
+            v, ex, a = snap.values, snap.values.get("extracted", {}), snap.values.get("assessment", {})
+            out.append({"claim_id": tid, "status": st_, "claimant": ex.get("claimant_name"),
+                        "policy_number": ex.get("policy_number"), "amount": ex.get("claimed_amount"),
+                        "ai_decision": a.get("decision"), "confidence": a.get("confidence"),
+                        "flags": a.get("risk_flags", []), "final": v.get("final")})
+            if len(out) >= limit:
+                break
+        return out
+
     @app.get("/claims/{claim_id}")
     def get_claim(claim_id: str):
         snap = snapshot(claim_id)

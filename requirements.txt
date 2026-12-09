@@ -7,4 +7,5 @@ langgraph-checkpoint-sqlite
 fastapi
 uvicorn
 httpx
+streamlit
 pytest

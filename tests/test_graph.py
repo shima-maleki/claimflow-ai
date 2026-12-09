@@ -82,3 +82,16 @@ def test_paused_claim_survives_a_restart(tmp_path):
     g1.invoke({"claim_id": "t1", "raw_text": "x"}, cfg)
     g2 = make_graph(GOOD, tmp_path)  # a brand-new graph and connection on the same db file
     assert g2.get_state(cfg).next == ("human_review",)
+
+
+def test_list_claims_filters_by_status(tmp_path):
+    client = TestClient(create_app(make_graph(GOOD, tmp_path)))
+    with client:
+        a = client.post("/claims", json={"text": "x"}).json()["claim_id"]
+        b = client.post("/claims", json={"text": "x"}).json()["claim_id"]
+        assert {c["claim_id"] for c in client.get("/claims").json()} == {a, b}
+        client.post(f"/claims/{a}/decision", json={"action": "approve"})
+        waiting = client.get("/claims", params={"status": "awaiting_review"}).json()
+        assert [c["claim_id"] for c in waiting] == [b]
+        assert waiting[0]["ai_decision"] == "covered"
+        assert client.get("/claims", params={"status": "closed"}).json()[0]["final"]["action"] == "approve"

@@ -40,3 +40,10 @@ flowchart LR
 
 ## Evaluation
 Labelled synthetic claims in `eval/`; script reports extraction accuracy, retrieval hit-rate, and decision agreement.
+
+## As built (differences from the design above)
+- **Retrieval v2:** top-3 coverage clauses by similarity plus *all* exclusions and conditions of the matched product (recall 78% to 99%). Query rewriting was left out: exclusions are always present, so it could only help coverage retrieval, which already scored well.
+- **Assessor input:** extracted fields only, never the raw claim text (second prompt-injection layer).
+- **Rule-settled claims** skip retrieval and the LLM and go straight to human review with cited clauses.
+- **State:** SQLite checkpointer (LangGraph); audit entries per step hold name, time, duration and summary. Token and cost metering lives in the eval harness, not the API.
+- **Not built:** PDF/OCR ingestion, auth, a claims table, Postgres.
