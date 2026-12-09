@@ -28,32 +28,35 @@ class OutputRejected(ValueError):
     """A parse step rejected the model's output. `code` is a fixed, log-safe reason; the message
     (which may echo model or claim text) goes back to the model only, never to logs."""
 
-    def __init__(self, code: str, message: str):
+    def __init__(self, code: str, message: str, issues: list[str] | None = None):
         super().__init__(message)
         self.code = code
+        self.issues = issues or []  # fixed check codes, safe to log
 
 
 def _safe_reason(e: ValueError) -> str:
     """Why an output was rejected, without echoing any value (they may contain claim text)."""
     if isinstance(e, ValidationError):
         return "validation_error fields=" + ",".join(".".join(map(str, x["loc"])) for x in e.errors())
-    return e.code if isinstance(e, OutputRejected) else type(e).__name__
+    if isinstance(e, OutputRejected):
+        return e.code + (":" + ",".join(e.issues) if e.issues else "")
+    return type(e).__name__
 
 
-def call_tool(client, system: str, user: str, tool: dict, parse, max_attempts: int = 2):
+def call_tool(client, system: str, user: str, tool: dict, parse, max_attempts: int = 2, max_tokens: int = 2048):
     """Ask Claude to call `tool`; run `parse(tool_input)`; on bad output retry (bounded)."""
     messages = [{"role": "user", "content": user}]
-    reason = "no attempt made"
+    reason, code = "no attempt made", None
     for attempt in range(1, max_attempts + 1):
         try:
             resp = client.messages.create(
-                model=settings.model_name, max_tokens=1024, system=system,
+                model=settings.model_name, max_tokens=max_tokens, system=system,
                 tools=[tool], tool_choice={"type": "auto"}, messages=messages)
         except anthropic.APIError as e:  # the SDK has already retried what could be retried
             raise translate(e) from e
         block = next((b for b in resp.content if b.type == "tool_use"), None)
         if block is None:  # answered in prose instead of calling the tool
-            reason = "no_tool_call"
+            reason, code = "no_tool_call", "no_tool_call"
             messages += [{"role": "assistant", "content": resp.content},
                          {"role": "user", "content": f"Call the {tool['name']} tool."}]
         else:
@@ -61,10 +64,11 @@ def call_tool(client, system: str, user: str, tool: dict, parse, max_attempts: i
                 return parse(block.input)
             except ValueError as e:  # pydantic ValidationError is a ValueError
                 reason = _safe_reason(e)
+                code = e.code if isinstance(e, OutputRejected) else "validation_error"
                 messages += [{"role": "assistant", "content": resp.content},
                              {"role": "user", "content": [{
                                  "type": "tool_result", "tool_use_id": block.id, "is_error": True,
                                  "content": f"Invalid output, fix and call the tool again: {e}"}]}]
         log_event("llm_output_rejected", logging.WARNING, tool=tool["name"], attempt=attempt,
                   max_attempts=max_attempts, reason=reason)
-    raise PipelineError("invalid_output", True, f"{tool['name']}: {reason}")
+    raise PipelineError("invalid_output", True, f"{tool['name']}: {reason}", code=code)

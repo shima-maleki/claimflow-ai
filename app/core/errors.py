@@ -24,9 +24,10 @@ USER_MESSAGES = {
 class PipelineError(Exception):
     """A classified technical failure. `retryable` is a hint: could trying again help?"""
 
-    def __init__(self, kind: str, retryable: bool, detail: str = ""):
+    def __init__(self, kind: str, retryable: bool, detail: str = "", code: str | None = None):
         super().__init__(f"{kind}: {detail}" if detail else kind)
         self.kind, self.retryable, self.detail = kind, retryable, detail
+        self.code = code  # fixed reason code of the last rejected output, e.g. "verification_failed"
 
 
 class StepFailure(Exception):
