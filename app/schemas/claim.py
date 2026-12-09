@@ -78,3 +78,12 @@ class LabelledClaim(BaseModel):
     expected_decision: Decision
     expected_clauses: list[str]
     expected_flags: list[RiskFlag] = []
+
+
+class RuleResult(BaseModel):
+    """Output of the deterministic validation step."""
+
+    issues: list[str] = []
+    flags: list[RiskFlag] = []
+    decision: Decision | None = None  # set only when a rule settles the claim
+    clauses: list[str] = []  # clause ids backing the decision/flags

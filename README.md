@@ -7,7 +7,7 @@ See [docs/prd.md](docs/prd.md), [docs/architecture.md](docs/architecture.md), [d
 - [x] Step 0: PRD, architecture, review
 - [x] Step 1: schemas + synthetic data (5 policies, 30 labelled claims, policy register)
 - [x] Step 2: extraction (100% field accuracy on 30 synthetic claims)
-- [ ] Step 3: validation and rules
+- [x] Step 3: validation and rules (deterministic, 6 tests across all 30 claims)
 - [ ] Step 4: policy RAG
 - [ ] Step 5: assessment
 - [ ] Step 6: graph + human review
