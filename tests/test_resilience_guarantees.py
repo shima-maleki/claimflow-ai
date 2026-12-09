@@ -93,10 +93,12 @@ def stub_server(status):
 @pytest.mark.parametrize("status,kind,retried", [
     (500, "llm_unavailable", True), (529, "llm_unavailable", True), (429, "llm_rate_limited", True),
     (401, "llm_auth", False), (400, "llm_request_rejected", False)])
-def test_real_sdk_makes_exactly_the_configured_number_of_http_attempts(status, kind, retried):
+def test_real_sdk_makes_exactly_the_configured_number_of_http_attempts(status, kind, retried, monkeypatch):
     """The REAL Anthropic SDK client talking to a local stub (not the real API)."""
+    monkeypatch.setattr(settings, "anthropic_api_key", "test-key-not-real")  # the SDK refuses to send without a key
     with stub_server(status) as srv:
         client = get_client().with_options(base_url=f"http://127.0.0.1:{srv.server_address[1]}")
+        assert client.base_url.host == "127.0.0.1"  # can never reach the real API
         with pytest.raises(PipelineError) as e:
             call_tool(client, "s", "u", {"name": "t", "input_schema": {"type": "object"}}, lambda x: x)
     assert e.value.kind == kind
