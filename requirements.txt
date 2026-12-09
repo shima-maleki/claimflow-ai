@@ -1,5 +1,10 @@
 pydantic>=2
 pydantic-settings
 anthropic
-pytest
 chromadb
+langgraph
+langgraph-checkpoint-sqlite
+fastapi
+uvicorn
+httpx
+pytest

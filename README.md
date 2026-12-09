@@ -10,7 +10,7 @@ See [docs/prd.md](docs/prd.md), [docs/architecture.md](docs/architecture.md), [d
 - [x] Step 3: validation and rules (deterministic, 6 tests across all 30 claims)
 - [x] Step 4: policy RAG (baseline: recall@5 78%, any-right-clause@3 89%; see eval/retrieval_eval.py)
 - [x] Step 5: assessment (30/30 decisions, 30/30 flags, avg 4.9s/claim on synthetic data; retrieval v2 recall 98%)
-- [ ] Step 6: graph + human review
+- [x] Step 6: LangGraph workflow + FastAPI + human review (SQLite checkpoint, audit trail)
 - [ ] Step 7: evaluation
 - [ ] Step 8: UI and deploy
 
@@ -30,6 +30,12 @@ Create `.env` with `ANTHROPIC_API_KEY=...` (git-ignored).
 ## Evaluate end to end
 ```
 .venv/bin/python -m eval.decision_eval
+```
+
+## Run the API
+```
+.venv/bin/uvicorn app.main:app --reload
+# POST /claims {"text": "..."}  ->  GET /claims/{id}  ->  POST /claims/{id}/decision
 ```
 
 ## Run tests

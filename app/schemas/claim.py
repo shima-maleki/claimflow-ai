@@ -5,8 +5,9 @@ agrees on what a claim, a citation and a decision look like.
 """
 from datetime import date
 from enum import Enum
+from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class Decision(str, Enum):
@@ -87,3 +88,21 @@ class RuleResult(BaseModel):
     flags: list[RiskFlag] = []
     decision: Decision | None = None  # set only when a rule settles the claim
     clauses: list[str] = []  # clause ids backing the decision/flags
+
+
+class HumanDecision(BaseModel):
+    """What the claims handler does with the AI recommendation.
+
+    approve: accept the AI decision. reject: decline the claim.
+    edit: the handler sets a different final decision (required) with a note.
+    """
+
+    action: Literal["approve", "reject", "edit"]
+    final_decision: Decision | None = None
+    note: str = ""
+
+    @model_validator(mode="after")
+    def edit_needs_decision(self):
+        if self.action == "edit" and self.final_decision is None:
+            raise ValueError("final_decision is required when action is 'edit'")
+        return self
