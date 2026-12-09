@@ -1,6 +1,7 @@
 """Full evaluation: runs every labelled claim through the real pipeline once and writes
 docs/eval-report.md plus eval/results.json.   Run: python -m eval.run_all
 """
+import argparse
 import json
 import statistics
 import time
@@ -44,7 +45,7 @@ def norm(v):
     return v.strip().lower() if isinstance(v, str) else v
 
 
-def main():
+def main(tag: str | None = None):
     col, register = build_index(chromadb.EphemeralClient()), load_register()
     client = Metered(get_client())
     claims = [LabelledClaim.model_validate_json(p.read_text())
@@ -59,6 +60,7 @@ def main():
             r = run_pipeline(c.raw_text, col, register, client)
             a = r.assessment
             row.update(
+                assessment=a.model_dump(mode="json"), extracted=r.extracted.model_dump(mode="json"),
                 decision=a.decision.value, decision_ok=a.decision == c.expected_decision,
                 reasoning=a.reasoning, cited=[x.clause_id for x in a.citations],
                 flags=sorted(f.value for f in a.risk_flags),
@@ -82,8 +84,10 @@ def main():
         rows.append(row)
         print(f"{c.claim_id:9} {row['decision']:12} {'ok ' if row['decision_ok'] else 'WRONG'} {row['seconds']}s")
 
-    Path("eval/results.json").write_text(json.dumps(rows, indent=1) + "\n")
-    write_report(rows)
+    # Without --tag this overwrites the committed Step 7 files; with --tag it writes only under eval/results/.
+    results_path = Path(f"eval/results/regression_{tag}.json") if tag else Path("eval/results.json")
+    results_path.write_text(json.dumps(rows, indent=1) + "\n")
+    write_report(rows, Path(f"eval/results/regression_{tag}.md") if tag else Path("docs/eval-report.md"))
 
 
 def pct(xs):
@@ -91,7 +95,7 @@ def pct(xs):
     return sum(xs) / len(xs) if xs else float("nan")
 
 
-def write_report(rows):
+def write_report(rows, out_path: Path = Path("docs/eval-report.md")):
     n = len(rows)
     ext = pct([h for r in rows for h in r["field_hits"].values()])
     dec = pct([r["decision_ok"] for r in rows])
@@ -146,9 +150,11 @@ def write_report(rows):
           "`edge` are clean cases. Category `hard` adds typos, OCR noise, boundaries and ambiguity.",
           "- One run only. Re-run `python -m eval.run_all` to check stability.",
           "- Rules (expired policy, missing data, late report) never call the LLM, so those claims cost nothing.", ""]
-    Path("docs/eval-report.md").write_text("\n".join(L))
+    out_path.write_text("\n".join(L))
     print("\n".join(L[:20]))
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tag", help="write results to eval/results/regression_<tag>.* instead of the tracked files")
+    main(ap.parse_args().tag)

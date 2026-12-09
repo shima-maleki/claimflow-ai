@@ -310,5 +310,237 @@
     "vehicle_reg": "LK60 OFU",
     "start": "2026-01-01",
     "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-2001",
+    "product": "A",
+    "holder": "Nina Kovac",
+    "vehicle_reg": "LK31 ZGQ",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "TPFT-2002",
+    "product": "B",
+    "holder": "Samir Haddad",
+    "vehicle_reg": "LK32 AHR",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-2003",
+    "product": "A",
+    "holder": "Greta Olsen",
+    "vehicle_reg": "LK33 BIS",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-2004",
+    "product": "A",
+    "holder": "Tariq Aziz",
+    "vehicle_reg": "LK34 CJT",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CPL-2005",
+    "product": "D",
+    "holder": "Hanna Berg",
+    "vehicle_reg": "LK35 DKU",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "LMC-2006",
+    "product": "E",
+    "holder": "Marek Nowak",
+    "vehicle_reg": "LK36 ELV",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "LMC-2007",
+    "product": "E",
+    "holder": "Lucia Moretti",
+    "vehicle_reg": "LK37 FMW",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-2008",
+    "product": "A",
+    "holder": "Eve Collins",
+    "vehicle_reg": "LK38 GNX",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "LMC-2009",
+    "product": "E",
+    "holder": "Pedro Alves",
+    "vehicle_reg": "LK39 HOY",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-2010",
+    "product": "A",
+    "holder": "Ingrid Holm",
+    "vehicle_reg": "LK40 IPK",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CPL-2011",
+    "product": "D",
+    "holder": "Omar Farouk",
+    "vehicle_reg": "LK41 JQL",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-2012",
+    "product": "A",
+    "holder": "Yara Haddad",
+    "vehicle_reg": "LK42 KRM",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "LMC-2013",
+    "product": "E",
+    "holder": "Jonas Weber",
+    "vehicle_reg": "LK43 LSN",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "TPO-2101",
+    "product": "C",
+    "holder": "Priti Shah",
+    "vehicle_reg": "LK41 VGL",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-2102",
+    "product": "A",
+    "holder": "Dmitri Volkov",
+    "vehicle_reg": "LK42 WHM",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CPL-2103",
+    "product": "D",
+    "holder": "Sofia Rossi",
+    "vehicle_reg": "LK43 XIN",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "TPFT-2104",
+    "product": "B",
+    "holder": "Kofi Mensah",
+    "vehicle_reg": "LK44 YJO",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-2105",
+    "product": "A",
+    "holder": "Anja Becker",
+    "vehicle_reg": "LK45 ZKP",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-2106",
+    "product": "A",
+    "holder": "Raj Malhotra",
+    "vehicle_reg": "LK46 ALQ",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-2107",
+    "product": "A",
+    "holder": "Clara Dupont",
+    "vehicle_reg": "LK47 BMR",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-2108",
+    "product": "A",
+    "holder": "Tomas Novak",
+    "vehicle_reg": "LK48 CNS",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-2109",
+    "product": "A",
+    "holder": "Leila Karimi",
+    "vehicle_reg": "LK49 DOT",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-2110",
+    "product": "A",
+    "holder": "Hugo Lambert",
+    "vehicle_reg": "LK50 EPU",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-2111",
+    "product": "A",
+    "holder": "Beth Morgan",
+    "vehicle_reg": "LK51 FQV",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CPL-2112",
+    "product": "D",
+    "holder": "Ahmed Said",
+    "vehicle_reg": "LK52 GRW",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-2113",
+    "product": "A",
+    "holder": "Karin Lund",
+    "vehicle_reg": "LK53 HSX",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-2114",
+    "product": "A",
+    "holder": "Ola Berg",
+    "vehicle_reg": "LK54 ITY",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-2115",
+    "product": "A",
+    "holder": "Mina Park",
+    "vehicle_reg": "LK55 JUK",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "TPO-2116",
+    "product": "C",
+    "holder": "Ivan Petrov",
+    "vehicle_reg": "LK56 KVL",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
   }
 ]

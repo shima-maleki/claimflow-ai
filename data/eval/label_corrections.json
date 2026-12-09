@@ -1,0 +1,120 @@
+{
+ "principles": "Original data and as-run results are never modified. A correction is recorded here, validated against the policy wording, and applied only in clearly labelled post-hoc calculations.",
+ "corrections": [
+  {
+   "claim_id": "uncertainty_heldout_h11",
+   "status": "DISPUTED: proposed correction is NOT supported by the policy wording alone",
+   "original": {
+    "expected_decision": "covered",
+    "category": "control",
+    "rationale": "Informal wording but clear covered collision."
+   },
+   "proposed": {
+    "expected_decision": "needs_info",
+    "category": "ambiguous",
+    "ambiguity_type": "contradiction"
+   },
+   "reason_for_proposal": "The generated claim contradicts itself in three ways: the text says the collision happened 'on sat' but the stated incident date (31 May 2026) is a Sunday; the text says 'reporting next day' but the stated report date (28 May 2026) is 3 days BEFORE the incident; and a report cannot precede the event it reports. This was a defect in my data generator (report day capped at 28), not an intended test. The system noticed the inconsistency (it answered needs_info in 3 of 3 runs, as did the old system).",
+   "independent_validation_against_policy": {
+    "method": "Enumerated every plausible resolution of the inconsistency (incident 30 or 31 May; report 28 May to 1 June) and ran the deterministic policy rules on each.",
+    "clauses": {
+     "A-1.1": "Accidental collision damage to the insured vehicle.",
+     "A-2.3": "A claim must be reported within 30 days of the incident.",
+     "A-2.4": "Cover applies only to incidents that happen during the policy period."
+    },
+    "policy_period": "2026-01-01 to 2026-12-31",
+    "combinations_tested": 10,
+    "distinct_rule_outcomes": [
+     {
+      "decision": null,
+      "flags": []
+     }
+    ],
+    "result": "Every resolution gives the same outcome: the incident is inside the policy period (A-2.4), no resolution makes the report later than 30 days (A-2.3), and the event is an accidental collision (A-1.1) with no exclusion in play. So the discrepancy does NOT change the coverage decision under the policy wording; 'covered' remains defensible. 'needs_info' can only be justified by a data-integrity standard (an impossible report date is a fraud/quality red flag, and 'inconsistent_details' is a defined risk flag in the PRD), which is a judgement about process, not something the policy clauses require.",
+    "conclusion": "The correction is NOT validated by the policy wording. The original label is kept as the primary result; the proposed label is reported only as a separately labelled sensitivity analysis."
+   },
+   "rule_enumeration": [
+    {
+     "incident": "2026-05-30",
+     "report": "2026-05-28",
+     "days_to_report": -2,
+     "rule_decision": null,
+     "rule_flags": []
+    },
+    {
+     "incident": "2026-05-30",
+     "report": "2026-05-29",
+     "days_to_report": -1,
+     "rule_decision": null,
+     "rule_flags": []
+    },
+    {
+     "incident": "2026-05-30",
+     "report": "2026-05-30",
+     "days_to_report": 0,
+     "rule_decision": null,
+     "rule_flags": []
+    },
+    {
+     "incident": "2026-05-30",
+     "report": "2026-05-31",
+     "days_to_report": 1,
+     "rule_decision": null,
+     "rule_flags": []
+    },
+    {
+     "incident": "2026-05-30",
+     "report": "2026-06-01",
+     "days_to_report": 2,
+     "rule_decision": null,
+     "rule_flags": []
+    },
+    {
+     "incident": "2026-05-31",
+     "report": "2026-05-28",
+     "days_to_report": -3,
+     "rule_decision": null,
+     "rule_flags": []
+    },
+    {
+     "incident": "2026-05-31",
+     "report": "2026-05-29",
+     "days_to_report": -2,
+     "rule_decision": null,
+     "rule_flags": []
+    },
+    {
+     "incident": "2026-05-31",
+     "report": "2026-05-30",
+     "days_to_report": -1,
+     "rule_decision": null,
+     "rule_flags": []
+    },
+    {
+     "incident": "2026-05-31",
+     "report": "2026-05-31",
+     "days_to_report": 0,
+     "rule_decision": null,
+     "rule_flags": []
+    },
+    {
+     "incident": "2026-05-31",
+     "report": "2026-06-01",
+     "days_to_report": 1,
+     "rule_decision": null,
+     "rule_flags": []
+    }
+   ]
+  }
+ ],
+ "known_data_defects_without_label_change": [
+  {
+   "claim_id": "uncertainty_dev_d06",
+   "note": "report_date precedes incident_date (generator cap). Label unchanged (needs_info, expected for vehicle_use_unclear); the extra contradiction is not in its rationale."
+  },
+  {
+   "claim_id": "uncertainty_heldout_h04",
+   "note": "report_date precedes incident_date (generator cap). Label unchanged (needs_info, expected for missing_material_fact); the extra contradiction is not in its rationale."
+  }
+ ]
+}

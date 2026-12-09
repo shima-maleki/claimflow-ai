@@ -1,0 +1,22 @@
+{
+  "claim_id": "uncertainty_dev_d09",
+  "category": "control",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: LMC-2009\nName: Pedro Alves\nVehicle Reg: LK39 HOY\nDate of incident: 2026-04-08\nDate reported: 2026-04-09\nWhat happened: Collision on my daily commute to the office. Rear bumper damaged.\nAmount claimed: $3,100",
+  "expected": {
+    "policy_number": "LMC-2009",
+    "claimant_name": "Pedro Alves",
+    "vehicle_reg": "LK39 HOY",
+    "incident_date": "2026-04-08",
+    "report_date": "2026-04-09",
+    "incident_description": "Collision on my daily commute to the office. Rear bumper damaged.",
+    "claimed_amount": 3100.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "E-1.1"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": null,
+  "info_keywords": [],
+  "rationale": "Commuting is expressly covered by E-3.6; clear collision."
+}

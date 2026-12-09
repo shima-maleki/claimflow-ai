@@ -1,0 +1,22 @@
+{
+  "claim_id": "uncertainty_heldout_h11",
+  "category": "control",
+  "raw_text": "Claim report. Policyholder Beth Morgan holds policy CMP-2111 for vehicle LK51 FQV. Incident date: 31 May 2026. rear ended at the junction on sat, bumper gone, reporting next day. claim is 2.2k Reported on 28 May 2026. Estimated cost: $2,200.",
+  "expected": {
+    "policy_number": "CMP-2111",
+    "claimant_name": "Beth Morgan",
+    "vehicle_reg": "LK51 FQV",
+    "incident_date": "2026-05-31",
+    "report_date": "2026-05-28",
+    "incident_description": "rear ended at the junction on sat, bumper gone, reporting next day. claim is 2.2k",
+    "claimed_amount": 2200.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "A-1.1"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": null,
+  "info_keywords": [],
+  "rationale": "Informal wording but clear covered collision."
+}

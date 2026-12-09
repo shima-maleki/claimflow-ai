@@ -1,0 +1,22 @@
+{
+  "claim_id": "uncertainty_heldout_h15",
+  "category": "control",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CMP-2115\nName: Mina Park\nVehicle Reg: LK55 JUK\nDate of incident: 2026-11-09\nDate reported: 2026-11-10\nWhat happened: My daughter, who has held a full licence for three years, was driving and reversed into the gate.\nAmount claimed: $1,900",
+  "expected": {
+    "policy_number": "CMP-2115",
+    "claimant_name": "Mina Park",
+    "vehicle_reg": "LK55 JUK",
+    "incident_date": "2026-11-09",
+    "report_date": "2026-11-10",
+    "incident_description": "My daughter, who has held a full licence for three years, was driving and reversed into the gate.",
+    "claimed_amount": 1900.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "A-1.1"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": null,
+  "info_keywords": [],
+  "rationale": "Licensed family driver; no exclusion."
+}

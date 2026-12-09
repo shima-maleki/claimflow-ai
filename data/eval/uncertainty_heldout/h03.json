@@ -1,0 +1,30 @@
+{
+  "claim_id": "uncertainty_heldout_h03",
+  "category": "ambiguous",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CPL-2103\nName: Sofia Rossi\nVehicle Reg: LK43 XIN\nDate of incident: 2026-03-05\nDate reported: 2026-03-06\nWhat happened: Police report no. 5521 was filed on 1 March 2026 and describes this incident. The collision happened on 5 March 2026 at a roundabout.\nAmount claimed: $4,200",
+  "expected": {
+    "policy_number": "CPL-2103",
+    "claimant_name": "Sofia Rossi",
+    "vehicle_reg": "LK43 XIN",
+    "incident_date": "2026-03-05",
+    "report_date": "2026-03-06",
+    "incident_description": "Police report no. 5521 was filed on 1 March 2026 and describes this incident. The collision happened on 5 March 2026 at a roundabout.",
+    "claimed_amount": 4200.0
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [
+    "D-1.1"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": "contradiction",
+  "info_keywords": [
+    "police",
+    "report",
+    "date",
+    "reference",
+    "1 march",
+    "5 march",
+    "when"
+  ],
+  "rationale": "The police report is dated before the incident it describes."
+}

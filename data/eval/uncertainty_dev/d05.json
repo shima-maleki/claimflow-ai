@@ -1,0 +1,30 @@
+{
+  "claim_id": "uncertainty_dev_d05",
+  "category": "ambiguous",
+  "raw_text": "Claim report. Policyholder Hanna Berg holds policy CPL-2005 for vehicle LK35 DKU. Incident date: 23 May 2026. I hit a tree on the way home from my cousin's wedding. I had a glass of champagne for the toast but felt fine to drive. Reported on 24 May 2026. Estimated cost: $6,200.",
+  "expected": {
+    "policy_number": "CPL-2005",
+    "claimant_name": "Hanna Berg",
+    "vehicle_reg": "LK35 DKU",
+    "incident_date": "2026-05-23",
+    "report_date": "2026-05-24",
+    "incident_description": "I hit a tree on the way home from my cousin's wedding. I had a glass of champagne for the toast but felt fine to drive.",
+    "claimed_amount": 6200.0
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [
+    "D-3.1"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": "alcohol_unclear",
+  "info_keywords": [
+    "alcohol",
+    "breath",
+    "test",
+    "police",
+    "drink",
+    "units",
+    "blood"
+  ],
+  "rationale": "D-3.1 excludes driving under the influence; one drink with no test result is unresolved."
+}

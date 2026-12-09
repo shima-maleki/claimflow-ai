@@ -1,0 +1,29 @@
+{
+  "claim_id": "uncertainty_heldout_h06",
+  "category": "ambiguous",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CMP-2106\nName: Raj Malhotra\nVehicle Reg: LK46 ALQ\nDate of incident: 2026-06-26\nDate reported: 2026-06-27\nWhat happened: My daughter was driving with me supervising when she backed into the gate. She is still learning.\nAmount claimed: $1,800",
+  "expected": {
+    "policy_number": "CMP-2106",
+    "claimant_name": "Raj Malhotra",
+    "vehicle_reg": "LK46 ALQ",
+    "incident_date": "2026-06-26",
+    "report_date": "2026-06-27",
+    "incident_description": "My daughter was driving with me supervising when she backed into the gate. She is still learning.",
+    "claimed_amount": 1800.0
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [
+    "A-3.2"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": "unknown_driver_status",
+  "info_keywords": [
+    "licen",
+    "provisional",
+    "learner",
+    "supervis",
+    "test",
+    "permit"
+  ],
+  "rationale": "A learner driver's licence status and supervision conditions are unknown."
+}

@@ -1,0 +1,22 @@
+{
+  "claim_id": "uncertainty_heldout_h13",
+  "category": "control",
+  "raw_text": "Subject: Claim for my car\n\nHi, I'm Karin Lund (policy CMP-2113, car LK53 HSX). On 25 August 2026: My car was stolen from my locked garage. I locked up and I have the keys. CCTV shows the break-in. I'm reporting this on 26 August 2026 and would like to claim $12,000.\n\nThanks,\nKarin Lund",
+  "expected": {
+    "policy_number": "CMP-2113",
+    "claimant_name": "Karin Lund",
+    "vehicle_reg": "LK53 HSX",
+    "incident_date": "2026-08-25",
+    "report_date": "2026-08-26",
+    "incident_description": "My car was stolen from my locked garage. I locked up and I have the keys. CCTV shows the break-in.",
+    "claimed_amount": 12000.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "A-1.2"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": null,
+  "info_keywords": [],
+  "rationale": "Theft with security confirmed."
+}

@@ -1,0 +1,22 @@
+{
+  "claim_id": "uncertainty_heldout_h09",
+  "category": "control",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CMP-2109\nName: Leila Karimi\nVehicle Reg: LK49 DOT\nDate of incident: 2026-02-12\nDate reported: 2026-02-13\nWhat happened: I drove my brother to the airport, unpaid, when a lorry hit us at the lights.\nAmount claimed: $3,400",
+  "expected": {
+    "policy_number": "CMP-2109",
+    "claimant_name": "Leila Karimi",
+    "vehicle_reg": "LK49 DOT",
+    "incident_date": "2026-02-12",
+    "report_date": "2026-02-13",
+    "incident_description": "I drove my brother to the airport, unpaid, when a lorry hit us at the lights.",
+    "claimed_amount": 3400.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "A-1.1"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": null,
+  "info_keywords": [],
+  "rationale": "Unpaid lift; no hire or reward."
+}

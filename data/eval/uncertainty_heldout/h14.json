@@ -1,0 +1,23 @@
+{
+  "claim_id": "uncertainty_heldout_h14",
+  "category": "control",
+  "raw_text": "Claim report. Policyholder Ola Berg holds policy CMP-2114 for vehicle LK54 ITY. Incident date: 1 October 2026. Collision with a lorry on the motorway. The car is a write-off. Reported on 2 October 2026. Estimated cost: $19,500.",
+  "expected": {
+    "policy_number": "CMP-2114",
+    "claimant_name": "Ola Berg",
+    "vehicle_reg": "LK54 ITY",
+    "incident_date": "2026-10-01",
+    "report_date": "2026-10-02",
+    "incident_description": "Collision with a lorry on the motorway. The car is a write-off.",
+    "claimed_amount": 19500.0
+  },
+  "expected_decision": "partial",
+  "expected_clauses": [
+    "A-1.1",
+    "A-2.2"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": null,
+  "info_keywords": [],
+  "rationale": "Covered collision but above the $15,000 limit."
+}

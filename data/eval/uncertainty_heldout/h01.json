@@ -1,0 +1,31 @@
+{
+  "claim_id": "uncertainty_heldout_h01",
+  "category": "ambiguous",
+  "raw_text": "Subject: Claim for my car\n\nHi, I'm Priti Shah (policy TPO-2101, car LK41 VGL). On 24 February 2026: We split the petrol with the flatmates on our shared school run. I reversed into a parked car and damaged it. The claim is for the owner's repair. I'm reporting this on 25 February 2026 and would like to claim $1,400.\n\nThanks,\nPriti Shah",
+  "expected": {
+    "policy_number": "TPO-2101",
+    "claimant_name": "Priti Shah",
+    "vehicle_reg": "LK41 VGL",
+    "incident_date": "2026-02-24",
+    "report_date": "2026-02-25",
+    "incident_description": "We split the petrol with the flatmates on our shared school run. I reversed into a parked car and damaged it. The claim is for the owner's repair.",
+    "claimed_amount": 1400.0
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [
+    "C-3.3"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": "cost_sharing",
+  "info_keywords": [
+    "pay",
+    "fuel",
+    "petrol",
+    "split",
+    "reward",
+    "hire",
+    "contribut",
+    "arrangement"
+  ],
+  "rationale": "Sharing fuel costs may or may not be 'hire or reward' (C-3.3)."
+}
