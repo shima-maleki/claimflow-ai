@@ -1,8 +1,120 @@
 # ClaimFlow AI
 
-An agentic motor-insurance claims assistant. It reads a claim, checks it against the policy, and **recommends** a decision with cited evidence. A human always makes the final call.
+[![tests](https://github.com/shima-maleki/claimflow-ai/actions/workflows/ci.yml/badge.svg?branch=simplified/verified-facts)](https://github.com/shima-maleki/claimflow-ai/actions/workflows/ci.yml?query=branch%3Asimplified%2Fverified-facts)
+![python](https://img.shields.io/badge/python-3.13-blue)
 
-**Stack:** Python, LangGraph, Claude API (tool calls + Pydantic validation), Chroma (local embeddings), FastAPI, SQLite checkpoints, Streamlit.
+**An AI assistant for motor-insurance claims that recommends a decision with cited evidence, and never decides on its own.**
+
+## The problem
+
+Motor-claims handlers read unstructured documents, look up policy wording by hand and decide coverage. It is slow, inconsistent and hard to audit.
+
+## The solution
+
+ClaimFlow AI reads a claim, runs deterministic checks, retrieves the relevant policy clauses and **recommends** a decision (covered, partial, not covered, or needs information) with cited evidence. A human then accepts it, overrides it with a justification, or refers it for investigation. Every step is recorded in an audit trail.
+
+**Stack:** Python, LangGraph, Claude API (tool calls + Pydantic validation), ChromaDB (local embeddings), FastAPI, SQLite checkpoints, Streamlit, Docker, GitHub Actions.
+
+## Main engineering features
+
+- **Deterministic rules before the LLM.** Six facts (verified, missing, contradictory or unknown), each with an explicit source and validation method. A rule can settle a claim with no model call at all.
+- **Human oversight by design.** Accept, override or refer. An override needs an explicit outcome and a justification. The AI recommendation, reviewer and timestamp are preserved, and a claim can be finalised only once.
+- **Evidence-based assessment.** Clause-level retrieval that always attaches every exclusion and condition, and structural citation checks (presence, validity and the kind of clause cited; see the limits below).
+- **Safe question handling.** Only questions the rules have already answered are removed. Nothing is removed when the claim contains a contradiction, and removed questions stay visible to the handler.
+- **Reliable failure handling.** Classified failures, bounded retries, and resume at the failed step. A technical failure is never turned into a coverage decision.
+- **Tested offline.** 297 unit tests that need no API key, CI on every push, and an offline demo with a scripted model.
+- **Honest evaluation records.** Every saved result carries its provenance and a checksum, original and post-hoc numbers are kept apart, and disputed labels are documented, not edited.
+
+## What this project demonstrates
+
+Each row is something a reviewer can check in the code or the docs, not a claim about model quality.
+
+| Capability | Evidence in this repo |
+|---|---|
+| **Designing an agentic workflow with a human in control** | A LangGraph pipeline with a pause for review, resumable SQLite checkpoints, and accept / override / refer with an audit trail ([architecture](docs/architecture.md), [`ui/review.py`](ui/review.py)). |
+| **Not trusting the LLM blindly** | Deterministic rules run first and can decide alone. Model output must pass structural checks (cited clauses exist, have the right role, questions are linked) before a person sees it ([`app/agents/validate.py`](app/agents/validate.py), [`app/agents/verify.py`](app/agents/verify.py)). |
+| **Separating failure types** | A technical failure never becomes a coverage decision. A failed check falls back to `needs_info` with a visible flag, and the ownership of retries (SDK, content, I/O, manual) is explicit ([`app/core/llm.py`](app/core/llm.py)). |
+| **Honest evaluation practice** | Every saved result has its provenance and a SHA-256 checksum, checked by a test. Original and post-hoc numbers are kept apart, a disputed label is documented rather than edited, and a data-generator bug is disclosed ([evaluation status](docs/evaluation-status.md), [manifest](eval/results/MANIFEST.md)). |
+| **Making and recording trade-offs** | Seven written design decisions with the options considered, including what was deferred and why ([decisions D1 to D7](docs/decisions-d1-d7.md)). |
+| **Testing without paying for a model** | 297 offline tests, a network guard that allows only localhost, per-commit checks in a clean environment, and an end-to-end demo on a scripted model ([smoke tests](tests/smoke/README.md)). |
+| **Finding and fixing my own defects** | A final review found that the question filter could hide a contradiction and that the UI rendered claim text as Markdown. Both are fixed and covered by tests. An earlier CI failure (tests that secretly needed an API key) was also found and fixed. |
+| **Knowing the limits** | A long, specific limitations list, with the most important points at the top of this page. |
+
+> **Read this first.** This implementation has **not been evaluated**: there is no measured accuracy, citation faithfulness, latency or cost, and no claim of improvement. A confident `covered` that hides an arguable exclusion cannot be caught deterministically. The UI was not tested in a real browser, and the prompts were never run against the real model. There is no authentication, locking is single-process, there is no input-size limit, and the Docker build was never verified. Full list: [Limitations](#limitations-honest).
+
+## Quick start
+
+**Prerequisites:** Python 3.13 (the version CI uses) and git. **No API key is needed** for the tests or the offline demo.
+
+### 1. Install
+
+```bash
+git clone https://github.com/shima-maleki/claimflow-ai.git
+cd claimflow-ai
+git checkout simplified/verified-facts     # the implementation this README describes
+python3 -m venv .venv
+source .venv/bin/activate                  # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### 2. Run the tests (offline)
+
+```bash
+python -m pytest -q
+```
+
+297 tests, no API key, no external calls. The first run downloads a small local embedding model (about 80 MB) once; after that nothing needs the network.
+
+### 3. Try the offline demo (scripted model)
+
+> **The model in this demo is SCRIPTED, not Claude.** A small fake returns canned answers chosen by a keyword in the text you type. Everything else is real: the FastAPI app, the workflow, the SQLite checkpoints, the rules, the question filter, the deterministic checks and the Streamlit screen. **Nothing you see here is a result from a real model, and none of it measures accuracy.** The sample-claim dropdown is not meaningful in this demo; type one of the texts below.
+
+Open two terminals in the repository, each with the virtual environment active.
+
+```bash
+# Terminal 1: the real API on a scripted model (no key, no network)
+python tests/smoke/smoke_server.py 8791
+
+# Terminal 2: the real reviewer screen
+API_URL=http://127.0.0.1:8791 python -m streamlit run ui/review.py
+```
+
+Then open http://localhost:8501 and paste one of these into **Claim text**, then press **Process claim**:
+
+| Type this | What the scripted model and the real checks do |
+|---|---|
+| `NOISE: gave a colleague a lift, a car hit us.` | `needs_info`. One legitimate question is asked; one redundant question (about a fact the rules verified) is not asked but is listed under *Questions not asked*. |
+| `DATES: the report is dated before the incident.` | A contradiction found by the rules is shown, and **no** question is removed. |
+| `CLEAR: rear-ended at a junction.` | `covered`. Try **Override** with an empty justification, then with a real one. |
+| `BADROLE: collision damage.` | The scripted answer fails the deterministic checks, so the screen says it is **not a recommendation** and hands the claim to a human. |
+| `EXPIRED: the policy had ended.` | Decided by the rules alone, with no model call, so no confidence is shown. |
+| `FAIL: rear-ended at a junction.` | A technical failure (shown as such, never as a decision). Press **Retry processing**. This fails **once per server start**; restart terminal 1 to see it again. |
+
+Stop both with `Ctrl+C`. To check it without a browser, run `API_URL=http://127.0.0.1:8791 python tests/smoke/smoke_ui.py` while terminal 1 is running (31 checks; it uses Streamlit's headless test harness, **not a real browser**). More detail: [tests/smoke/README.md](tests/smoke/README.md).
+
+### 4. Run against the real model (needs a key; costs money)
+
+```bash
+cp .env.example .env                       # then put your key in .env (it is git-ignored)
+python -m uvicorn app.main:app --port 8000        # terminal 1: the API
+python -m streamlit run ui/review.py              # terminal 2: the reviewer UI
+```
+
+> This path has **not been run with the current implementation**: no API calls were made while preparing it. Or use `docker compose up` (UI on :8501, API on :8000); the Docker build has never been verified.
+
+### API at a glance
+
+```
+POST /claims {"text": "..."}              process a claim; 200 + awaiting_review, or 503/500 + status "failed" (an explicit failure, never a decision)
+POST /claims/{id}/retry                   resume a failed or interrupted claim at the step that failed (bounded, default 3)
+GET  /claims?status=awaiting_review       the reviewer queue (statuses: awaiting_review, closed, failed, interrupted, processing)
+GET  /claims/{id}                         fields, assessment, audit trail
+POST /claims/{id}/decision                {"action": "accept|override|refer", "reviewer": "...", "outcome": "covered|partial|not_covered" (override only), "justification": "..."}
+```
+
+Other commands:
+- Retrieval only (free, local): `python -m eval.retrieval_eval`
+- Full evaluation (real model, costs money): `python -m eval.run_all --tag my_run`. It cost about $0.50 for the original MVP; the cost for the current implementation has **not been measured**.
 
 ## Status at a glance
 
@@ -44,7 +156,7 @@ The rules return six **facts** (required fields, policy found, vehicle matches, 
 
 > **This behaviour is unit-tested offline but has not been evaluated.** No result in this repository was produced by the current code. [eval/results/MANIFEST.md](eval/results/MANIFEST.md) lists which implementation produced each saved result.
 
-## Results of the original MVP
+## Results of the original MVP (not this implementation)
 
 > **These numbers belong to the original MVP (commit `4a393ff`, Step 7). They were not produced by the current code, which has not been evaluated.** A repeat run of the same assessment logic (commit `db8f99a`) later gave 40 of 40; the single misses move between runs (see [docs/evaluation-status.md](docs/evaluation-status.md)).
 
@@ -59,29 +171,6 @@ Synthetic, labelled data: 5 policies, 40 claims (clean cases plus 10 hard ones w
 | Cost per claim | $0.012 | < $0.10 |
 
 Retrieval alone: top-5 similarity gave 78% recall; adding "always attach exclusions and conditions" gave 99%.
-
-## Quick start
-
-```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-echo "ANTHROPIC_API_KEY=your-key" > .env          # git-ignored
-.venv/bin/uvicorn app.main:app --port 8000        # API
-.venv/bin/streamlit run ui/review.py              # reviewer UI (second terminal)
-```
-
-Or `docker compose up` (UI on :8501, API on :8000; see Limitations).
-
-```
-POST /claims {"text": "..."}              process a claim; 200 + awaiting_review, or 503/500 + status "failed" (an explicit failure, never a decision)
-POST /claims/{id}/retry                   resume a failed or interrupted claim at the step that failed (bounded, default 3)
-GET  /claims?status=awaiting_review       the reviewer queue (statuses: awaiting_review, closed, failed, interrupted, processing)
-GET  /claims/{id}                         fields, assessment, audit trail
-POST /claims/{id}/decision                {"action": "accept|override|refer", "reviewer": "...", "outcome": "covered|partial|not_covered" (override only), "justification": "..."}
-```
-
-Tests (no API key or cost, LLM calls are faked): `.venv/bin/python -m pytest`
-Full evaluation (real LLM, about $0.50): `.venv/bin/python -m eval.run_all`
-Retrieval only (free): `.venv/bin/python -m eval.retrieval_eval`
 
 ## Reliability and error handling
 
@@ -124,6 +213,8 @@ app/schemas   data contracts (claim, assessment, human decision)
 app/agents    extract, validate, assess, graph (LangGraph)
 app/rag       clause parsing, Chroma index, retrieval
 app/main.py   FastAPI          ui/review.py   Streamlit reviewer screen
+tests/        297 offline tests; tests/smoke/ = offline demo with a scripted model
+.env.example  placeholders only; copy to .env (git-ignored)
 data/         policies, policy register, 40 labelled claims, data/eval/ (29 uncertainty claims, label corrections)
 eval/         run_all, retrieval_eval, uncertainty_eval, adjusted_metrics, citation_metrics; eval/results/ + MANIFEST.md
 docs/         PRD, architecture, review, eval report, evaluation-status, decisions, learning-roadmap, manual-review
