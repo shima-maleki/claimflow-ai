@@ -17,7 +17,7 @@ def fake(*payloads):
     return SimpleNamespace(messages=SimpleNamespace(create=create))
 
 
-CLAUSES = [Citation(clause_id="A-1.4", text="Storm, flood and hail damage.")]
+CLAUSES = [Citation(clause_id="A-1.4", text="Storm, flood and hail damage.", section="What is covered")]
 
 
 def test_rule_decision_skips_llm():

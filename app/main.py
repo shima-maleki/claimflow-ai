@@ -163,7 +163,7 @@ def create_app(graph=None) -> FastAPI:
             v, ex, a = snap.values, snap.values.get("extracted", {}), snap.values.get("assessment", {})
             out.append({"claim_id": tid, "status": st_, "claimant": ex.get("claimant_name"),
                         "policy_number": ex.get("policy_number"), "amount": ex.get("claimed_amount"),
-                        "ai_decision": a.get("decision"), "confidence": a.get("confidence"),
+                        "ai_decision": a.get("decision"), "confidence": a.get("confidence"), "source": a.get("source"),
                         "flags": a.get("risk_flags", []), "final": v.get("final"),
                         "failure": v.get("failure")})
             if len(out) >= limit:
@@ -185,7 +185,7 @@ def create_app(graph=None) -> FastAPI:
                 raise HTTPException(409, "claim is not awaiting review")
             a = snap.values["assessment"]
             try:  # dry run: reject an inconsistent decision before touching workflow state
-                resolve_decision(decision, Decision(a["decision"]), a.get("confidence"))
+                resolve_decision(decision, Decision(a["decision"]), a.get("confidence"), a.get("source"))
             except ValueError as e:
                 raise HTTPException(422, str(e))
             app.state.graph.update_state(cfg(claim_id), {"human": decision.model_dump(mode="json")})

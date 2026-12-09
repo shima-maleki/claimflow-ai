@@ -48,10 +48,6 @@ def retrieve(col, query: str, product: str, k: int = 5) -> list[Citation]:
 COVER_SECTION = "What is covered"
 
 
-def clause_texts() -> dict[str, str]:
-    return {c["clause_id"]: c["text"] for c in parse_policies()}
-
-
 def clause_citations() -> dict[str, Citation]:
     """Every policy clause as a Citation that carries its section (used for citation role checks)."""
     return {c["clause_id"]: Citation(clause_id=c["clause_id"], text=c["text"], section=c["section"])

@@ -107,7 +107,7 @@ def build_graph(deps: Deps, checkpointer):
     def assess(s):
         a = deps.assess(ExtractedClaim(**s["extracted"]), RuleResult(**s["rules"]),
                         [Citation(**c) for c in s.get("clauses", [])])
-        return {"assessment": a.model_dump(mode="json")}, f"{a.decision.value} ({a.confidence:.2f})"
+        return {"assessment": a.model_dump(mode="json")}, f"{a.decision.value} (source: {a.source or 'unknown'})"
 
     def human_review(s):
         # The only place a claim is finalised, and it needs a human decision in state.
@@ -116,7 +116,7 @@ def build_graph(deps: Deps, checkpointer):
         if not s.get("human"):
             raise ValueError("a human decision is required to finalise a claim")
         a = s["assessment"]
-        out = resolve_decision(HumanDecision(**s["human"]), Decision(a["decision"]), a.get("confidence"))
+        out = resolve_decision(HumanDecision(**s["human"]), Decision(a["decision"]), a.get("confidence"), a.get("source"))
         return {"final": out}, f"{out['action']}: {out['outcome']}"
 
     def route(s) -> str:
