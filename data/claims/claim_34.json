@@ -1,0 +1,20 @@
+{
+  "claim_id": "claim_34",
+  "category": "hard",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CPL-1034\nName: Yuki Tanaka\nVehicle Reg: LK54 ITO\nDate of incident: 2026-08-08\nDate reported: 2026-08-09\nWhat happened: Hit a parked car while parking. Front bumper damaged. Driver aged 25.\nAmount claimed: $3,400",
+  "expected": {
+    "policy_number": "CPL-1034",
+    "claimant_name": "Yuki Tanaka",
+    "vehicle_reg": "LK54 ITO",
+    "incident_date": "2026-08-08",
+    "report_date": "2026-08-09",
+    "incident_description": "Hit a parked car while parking. Front bumper damaged. Driver aged 25.",
+    "claimed_amount": 3400.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "D-1.1",
+    "D-2.1"
+  ],
+  "expected_flags": []
+}

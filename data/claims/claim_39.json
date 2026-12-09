@@ -1,0 +1,20 @@
+{
+  "claim_id": "claim_39",
+  "category": "hard",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: TPFT-1039\nName: Idris Bello\nVehicle Reg: LK59 NYT\nDate of incident: 2026-11-04\nDate reported: 2026-11-05\nWhat happened: Crashed into a wall, then the engine caught fire. Collision damage $3,000, fire damage $4,500.\nAmount claimed: $7,500",
+  "expected": {
+    "policy_number": "TPFT-1039",
+    "claimant_name": "Idris Bello",
+    "vehicle_reg": "LK59 NYT",
+    "incident_date": "2026-11-04",
+    "report_date": "2026-11-05",
+    "incident_description": "Crashed into a wall, then the engine caught fire. Collision damage $3,000, fire damage $4,500.",
+    "claimed_amount": 7500.0
+  },
+  "expected_decision": "partial",
+  "expected_clauses": [
+    "B-1.3",
+    "B-4.1"
+  ],
+  "expected_flags": []
+}

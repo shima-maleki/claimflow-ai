@@ -230,5 +230,85 @@
     "vehicle_reg": "LK50 EPK",
     "start": "2026-01-01",
     "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-1031",
+    "product": "A",
+    "holder": "Aisha Khan",
+    "vehicle_reg": "LK51 FQL",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "TPFT-1032",
+    "product": "B",
+    "holder": "Carl Jensen",
+    "vehicle_reg": "LK52 GRM",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-1033",
+    "product": "A",
+    "holder": "Rosa Diaz",
+    "vehicle_reg": "LK53 HSN",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CPL-1034",
+    "product": "D",
+    "holder": "Yuki Tanaka",
+    "vehicle_reg": "LK54 ITO",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "LMC-1035",
+    "product": "E",
+    "holder": "Hugo Silva",
+    "vehicle_reg": "LK55 JUP",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "TPO-1036",
+    "product": "C",
+    "holder": "Mia Foster",
+    "vehicle_reg": "LK56 KVQ",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-1037",
+    "product": "A",
+    "holder": "Pavel Horak",
+    "vehicle_reg": "LK57 LWR",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CPL-1038",
+    "product": "D",
+    "holder": "Lena Fischer",
+    "vehicle_reg": "LK58 MXS",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "TPFT-1039",
+    "product": "B",
+    "holder": "Idris Bello",
+    "vehicle_reg": "LK59 NYT",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  {
+    "policy_number": "CMP-1040",
+    "product": "A",
+    "holder": "Chloe Martin",
+    "vehicle_reg": "LK60 OFU",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
   }
 ]

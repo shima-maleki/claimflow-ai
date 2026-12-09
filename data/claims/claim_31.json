@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_31",
+  "category": "hard",
+  "raw_text": "hi - polcy no cmp-1031, car reg LK51 FQL. aisha khan here. accident on 3rd of may '26, some guy rear ended me at the lights, bumper smashed. reporting 5/5/26. garage quote is approx 2.4k",
+  "expected": {
+    "policy_number": "CMP-1031",
+    "claimant_name": "Aisha Khan",
+    "vehicle_reg": "LK51 FQL",
+    "incident_date": "2026-05-03",
+    "report_date": "2026-05-05",
+    "incident_description": "Rear-ended at traffic lights. Bumper smashed.",
+    "claimed_amount": 2400.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "A-1.1"
+  ],
+  "expected_flags": []
+}

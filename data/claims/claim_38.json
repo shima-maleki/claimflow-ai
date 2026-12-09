@@ -1,0 +1,20 @@
+{
+  "claim_id": "claim_38",
+  "category": "hard",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CPL-1038\nName: Lena Fischer\nVehicle Reg: LK58 MXS\nDate of incident: 2026-10-22\nDate reported: 2026-10-23\nWhat happened: Collision with a lorry. Car written off.\nAmount claimed: $27,000",
+  "expected": {
+    "policy_number": "CPL-1038",
+    "claimant_name": "Lena Fischer",
+    "vehicle_reg": "LK58 MXS",
+    "incident_date": "2026-10-22",
+    "report_date": "2026-10-23",
+    "incident_description": "Collision with a lorry. Car written off.",
+    "claimed_amount": 27000.0
+  },
+  "expected_decision": "partial",
+  "expected_clauses": [
+    "D-1.1",
+    "D-2.3"
+  ],
+  "expected_flags": []
+}

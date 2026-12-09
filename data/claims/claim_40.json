@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_40",
+  "category": "hard",
+  "raw_text": "P0licy N0: CMP-1040\nNarne: Chloe Martin\nVehic1e Reg: LK60 OFU\nDate of 1ncident: 2026-08-20\nDate reported: 2026-08-21\nWh at happened: Windscreen cracked by flying gravel on the A4.\nAmount c1aimed: $ 420.00",
+  "expected": {
+    "policy_number": "CMP-1040",
+    "claimant_name": "Chloe Martin",
+    "vehicle_reg": "LK60 OFU",
+    "incident_date": "2026-08-20",
+    "report_date": "2026-08-21",
+    "incident_description": "Windscreen cracked by flying gravel on the A4.",
+    "claimed_amount": 420.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "A-1.6"
+  ],
+  "expected_flags": []
+}

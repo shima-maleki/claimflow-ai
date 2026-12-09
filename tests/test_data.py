@@ -21,9 +21,9 @@ def policy_clause_ids():
     return ids
 
 
-def test_thirty_claims_with_planned_mix():
+def test_forty_claims_with_planned_mix():
     counts = Counter(c.category for c in load_claims())
-    assert counts == {"covered": 10, "not_covered": 10, "partial": 5, "edge": 5}
+    assert counts == {"covered": 10, "not_covered": 10, "partial": 5, "edge": 5, "hard": 10}
 
 
 def test_expected_clauses_exist_in_policies():

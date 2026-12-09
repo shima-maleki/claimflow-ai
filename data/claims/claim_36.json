@@ -1,0 +1,20 @@
+{
+  "claim_id": "claim_36",
+  "category": "hard",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: TPO-1036\nName: Mia Foster\nVehicle Reg: LK56 KVQ\nDate of incident: 2026-09-14\nDate reported: 2026-09-15\nWhat happened: I hit a parked car. Damage to their car is $1,500 and damage to my own car is $2,000.\nAmount claimed: $3,500",
+  "expected": {
+    "policy_number": "TPO-1036",
+    "claimant_name": "Mia Foster",
+    "vehicle_reg": "LK56 KVQ",
+    "incident_date": "2026-09-14",
+    "report_date": "2026-09-15",
+    "incident_description": "I hit a parked car. Damage to their car is $1,500 and damage to my own car is $2,000.",
+    "claimed_amount": 3500.0
+  },
+  "expected_decision": "partial",
+  "expected_clauses": [
+    "C-1.1",
+    "C-4.1"
+  ],
+  "expected_flags": []
+}

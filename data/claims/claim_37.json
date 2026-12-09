@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_37",
+  "category": "hard",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CMP-1037\nName: Pavel Horak\nVehicle Reg: LK57 LWR\nDate of incident: 2026-04-01\nDate reported: 2026-05-01\nWhat happened: Scraped a gatepost. Wing and door damaged.\nAmount claimed: $1,900",
+  "expected": {
+    "policy_number": "CMP-1037",
+    "claimant_name": "Pavel Horak",
+    "vehicle_reg": "LK57 LWR",
+    "incident_date": "2026-04-01",
+    "report_date": "2026-05-01",
+    "incident_description": "Scraped a gatepost. Wing and door damaged.",
+    "claimed_amount": 1900.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "A-1.1"
+  ],
+  "expected_flags": []
+}

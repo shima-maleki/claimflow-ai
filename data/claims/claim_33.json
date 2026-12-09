@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_33",
+  "category": "hard",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CMP-1033\nName: Rosa Diaz\nVehicle Reg: LK53 HSN\nDate of incident: 2026-06-17\nDate reported: 2026-06-18\nWhat happened: I was giving a colleague a lift to work and he chips in for petrol each week. Another car hit us at a junction.\nAmount claimed: $3,100",
+  "expected": {
+    "policy_number": "CMP-1033",
+    "claimant_name": "Rosa Diaz",
+    "vehicle_reg": "LK53 HSN",
+    "incident_date": "2026-06-17",
+    "report_date": "2026-06-18",
+    "incident_description": "I was giving a colleague a lift to work and he chips in for petrol each week. Another car hit us at a junction.",
+    "claimed_amount": 3100.0
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [
+    "A-3.6"
+  ],
+  "expected_flags": []
+}

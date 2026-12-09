@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_35",
+  "category": "hard",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: LMC-1035\nName: Hugo Silva\nVehicle Reg: LK55 JUP\nDate of incident: 2026-07-10\nDate reported: 2026-07-12\nWhat happened: On holiday in Spain, collided with another car on a coast road. Rear damage.\nAmount claimed: $4,600",
+  "expected": {
+    "policy_number": "LMC-1035",
+    "claimant_name": "Hugo Silva",
+    "vehicle_reg": "LK55 JUP",
+    "incident_date": "2026-07-10",
+    "report_date": "2026-07-12",
+    "incident_description": "On holiday in Spain, collided with another car on a coast road. Rear damage.",
+    "claimed_amount": 4600.0
+  },
+  "expected_decision": "not_covered",
+  "expected_clauses": [
+    "E-3.7"
+  ],
+  "expected_flags": []
+}

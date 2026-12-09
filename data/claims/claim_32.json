@@ -1,0 +1,19 @@
+{
+  "claim_id": "claim_32",
+  "category": "hard",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: TPFT-1032\nName: Carl Jensen\nVehicle Reg: LK52 GRM\nDate of incident: 2026-03-09\nDate reported: 2026-03-10\nWhat happened: I left the keys in the ignition while I paid for fuel. When I came out the car was gone.\nAmount claimed: $8,500",
+  "expected": {
+    "policy_number": "TPFT-1032",
+    "claimant_name": "Carl Jensen",
+    "vehicle_reg": "LK52 GRM",
+    "incident_date": "2026-03-09",
+    "report_date": "2026-03-10",
+    "incident_description": "I left the keys in the ignition while I paid for fuel. When I came out the car was gone.",
+    "claimed_amount": 8500.0
+  },
+  "expected_decision": "not_covered",
+  "expected_clauses": [
+    "B-3.4"
+  ],
+  "expected_flags": []
+}
