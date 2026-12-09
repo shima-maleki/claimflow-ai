@@ -6,13 +6,21 @@ See [docs/prd.md](docs/prd.md), [docs/architecture.md](docs/architecture.md), [d
 ## Progress
 - [x] Step 0: PRD, architecture, review
 - [x] Step 1: schemas + synthetic data (5 policies, 30 labelled claims, policy register)
-- [ ] Step 2: extraction
+- [x] Step 2: extraction (100% field accuracy on 30 synthetic claims)
 - [ ] Step 3: validation and rules
 - [ ] Step 4: policy RAG
 - [ ] Step 5: assessment
 - [ ] Step 6: graph + human review
 - [ ] Step 7: evaluation
 - [ ] Step 8: UI and deploy
+
+## Setup
+Create `.env` with `ANTHROPIC_API_KEY=...` (git-ignored).
+
+## Evaluate extraction
+```
+.venv/bin/python -m eval.extraction_eval
+```
 
 ## Run tests
 ```
