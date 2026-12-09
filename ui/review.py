@@ -1,4 +1,4 @@
-"""Reviewer screen: submit a claim, inspect the AI recommendation, approve / reject / edit."""
+"""Reviewer screen: submit a claim, inspect the AI recommendation, accept / override / refer."""
 import json
 import os
 from pathlib import Path
@@ -7,7 +7,7 @@ import httpx
 import streamlit as st
 
 API = os.getenv("API_URL", "http://localhost:8000")
-DECISIONS = ["covered", "partial", "not_covered", "needs_info"]
+OUTCOMES = ["covered", "partial", "not_covered"]
 ICON = {"covered": "🟢", "partial": "🟡", "not_covered": "🔴", "needs_info": "🟠"}
 
 st.set_page_config(page_title="ClaimFlow AI", layout="wide")
@@ -93,19 +93,32 @@ with st.expander("Audit trail"):
 st.divider()
 if claim["status"] == "awaiting_review":
     st.subheader("Your decision")
+    ai_outcome = "referred" if a["decision"] == "needs_info" else a["decision"]
+    LABELS = {"accept": f"Accept the AI recommendation ({ai_outcome.replace('_', ' ')})",
+              "override": "Override: choose a different decision",
+              "refer": "Return for further investigation"}
     with st.form("decision"):
-        action = st.radio("Action", ["approve", "reject", "edit"], horizontal=True,
-                          captions=["Accept the AI decision", "Decline the claim", "Set a different decision"])
-        final = st.selectbox("Final decision (for edit)", DECISIONS, key="final")
-        note = st.text_input("Note", key="note")
+        action = st.radio("Action", list(LABELS), format_func=LABELS.get, key="action")
+        outcome = st.selectbox("Your decision (override only)", [o for o in OUTCOMES if o != ai_outcome], key="outcome")
+        why = st.text_area("Justification (required for override and return; say what is needed)", key="justification")
+        reviewer = st.text_input("Your name or ID", key="reviewer")
         if st.form_submit_button("Submit decision", type="primary"):
-            body = {"action": action, "note": note}
-            if action == "edit":
-                body["final_decision"] = final
-            api("POST", f"/claims/{cid}/decision", json=body)
-            st.rerun()
+            body = {"action": action, "reviewer": reviewer, "justification": why}
+            if action == "override":
+                body["outcome"] = outcome
+            try:
+                api("POST", f"/claims/{cid}/decision", json=body)
+                st.rerun()
+            except httpx.HTTPStatusError as e:
+                detail = e.response.json().get("detail")
+                if isinstance(detail, list):  # validation errors from the API
+                    detail = "; ".join(d.get("msg", "invalid input").removeprefix("Value error, ") for d in detail)
+                st.error(detail or str(e))
 elif claim.get("final"):
     f = claim["final"]
-    st.success(f"Closed: {f['decision']} ({f['action']})" + (" · overrode the AI" if f["overridden"] else ""))
-    if f["note"]:
-        st.caption(f"Note: {f['note']}")
+    st.success(f"Closed: {f['outcome'].replace('_', ' ')}  ·  {f['action']} by {f['reviewer']}")
+    st.caption(f"AI recommended: {f['ai_decision'].replace('_', ' ')}"
+               + ("  ·  human decision differs from the AI" if f["overridden"] else "")
+               + f"  ·  {f['decided_at'][:19].replace('T', ' ')} UTC")
+    if f["justification"]:
+        st.write(f"**Justification:** {f['justification']}")

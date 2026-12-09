@@ -1,5 +1,6 @@
 """Step 6: HTTP API. Submit a claim, inspect it, record the human decision."""
 import sqlite3
+import threading
 import uuid
 from contextlib import asynccontextmanager
 
@@ -15,7 +16,8 @@ from app.agents.validate import load_register
 from app.core.config import settings
 from app.core.llm import get_client
 from app.rag.policy_index import build_index, clauses_for_claim
-from app.schemas.claim import HumanDecision
+from app.agents.review import resolve_decision
+from app.schemas.claim import Decision, HumanDecision
 
 
 def default_graph():
@@ -47,6 +49,12 @@ def create_app(graph=None) -> FastAPI:
         yield
 
     app = FastAPI(title="ClaimFlow AI", lifespan=lifespan)
+    _locks: dict[str, threading.Lock] = {}
+    _guard = threading.Lock()
+
+    def lock_for(claim_id: str) -> threading.Lock:
+        with _guard:
+            return _locks.setdefault(claim_id, threading.Lock())
 
     def cfg(claim_id):
         return {"configurable": {"thread_id": claim_id}}
@@ -100,11 +108,20 @@ def create_app(graph=None) -> FastAPI:
 
     @app.post("/claims/{claim_id}/decision")
     def decide(claim_id: str, decision: HumanDecision):
-        if status_of(snapshot(claim_id)) != "awaiting_review":
-            raise HTTPException(409, "claim is not awaiting review")
-        app.state.graph.update_state(cfg(claim_id), {"human": decision.model_dump(mode="json")})
-        app.state.graph.invoke(None, cfg(claim_id))
-        return {"claim_id": claim_id, "status": "closed", **snapshot(claim_id).values["final"]}
+        # One finalisation at a time per claim; the status check happens inside the lock.
+        # (Process-local: with several workers a database-level constraint is needed.)
+        with lock_for(claim_id):
+            snap = snapshot(claim_id)
+            if status_of(snap) != "awaiting_review":
+                raise HTTPException(409, "claim is not awaiting review")
+            a = snap.values["assessment"]
+            try:  # dry run: reject an inconsistent decision before touching workflow state
+                resolve_decision(decision, Decision(a["decision"]), a.get("confidence"))
+            except ValueError as e:
+                raise HTTPException(422, str(e))
+            app.state.graph.update_state(cfg(claim_id), {"human": decision.model_dump(mode="json")})
+            app.state.graph.invoke(None, cfg(claim_id))
+            return {"claim_id": claim_id, "status": "closed", **snapshot(claim_id).values["final"]}
 
     return app
 

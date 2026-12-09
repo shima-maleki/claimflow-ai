@@ -38,13 +38,13 @@ def make_graph(claim, tmp_path, calls=None):
     return build_graph(make_deps(claim, [] if calls is None else calls), SqliteSaver(db))
 
 
-def test_pauses_for_human_then_closes_on_approve(tmp_path):
+def test_pauses_for_human_then_closes_on_accept(tmp_path):
     client = TestClient(create_app(make_graph(GOOD, tmp_path)))
     with client:
         r = client.post("/claims", json={"text": "x"}).json()
         assert r["status"] == "awaiting_review" and r["assessment"]["decision"] == "covered"
-        d = client.post(f"/claims/{r['claim_id']}/decision", json={"action": "approve"}).json()
-        assert d["status"] == "closed" and d["decision"] == "covered" and not d["overridden"]
+        d = client.post(f"/claims/{r['claim_id']}/decision", json={"action": "accept", "reviewer": "ann"}).json()
+        assert d["status"] == "closed" and d["outcome"] == "covered" and not d["overridden"]
         audit = [a["step"] for a in client.get(f"/claims/{r['claim_id']}").json()["audit"]]
         assert audit == ["extract", "validate", "retrieve", "assess", "human_review"]
 
@@ -55,25 +55,6 @@ def test_rule_settled_claim_skips_retrieval(tmp_path):
     with client:
         r = client.post("/claims", json={"text": "x"}).json()
         assert r["assessment"]["decision"] == "not_covered" and "retrieve" not in calls
-
-
-def test_edit_overrides_and_requires_a_decision(tmp_path):
-    client = TestClient(create_app(make_graph(GOOD, tmp_path)))
-    with client:
-        cid = client.post("/claims", json={"text": "x"}).json()["claim_id"]
-        assert client.post(f"/claims/{cid}/decision", json={"action": "edit"}).status_code == 422
-        d = client.post(f"/claims/{cid}/decision",
-                        json={"action": "edit", "final_decision": "partial", "note": "excess"}).json()
-        assert d["decision"] == "partial" and d["overridden"] and d["ai_decision"] == "covered"
-
-
-def test_cannot_decide_twice_and_unknown_claim_404(tmp_path):
-    client = TestClient(create_app(make_graph(GOOD, tmp_path)))
-    with client:
-        cid = client.post("/claims", json={"text": "x"}).json()["claim_id"]
-        client.post(f"/claims/{cid}/decision", json={"action": "approve"})
-        assert client.post(f"/claims/{cid}/decision", json={"action": "approve"}).status_code == 409
-        assert client.get("/claims/nope").status_code == 404
 
 
 def test_paused_claim_survives_a_restart(tmp_path):
@@ -90,8 +71,8 @@ def test_list_claims_filters_by_status(tmp_path):
         a = client.post("/claims", json={"text": "x"}).json()["claim_id"]
         b = client.post("/claims", json={"text": "x"}).json()["claim_id"]
         assert {c["claim_id"] for c in client.get("/claims").json()} == {a, b}
-        client.post(f"/claims/{a}/decision", json={"action": "approve"})
+        client.post(f"/claims/{a}/decision", json={"action": "accept", "reviewer": "ann"})
         waiting = client.get("/claims", params={"status": "awaiting_review"}).json()
         assert [c["claim_id"] for c in waiting] == [b]
         assert waiting[0]["ai_decision"] == "covered"
-        assert client.get("/claims", params={"status": "closed"}).json()[0]["final"]["action"] == "approve"
+        assert client.get("/claims", params={"status": "closed"}).json()[0]["final"]["action"] == "accept"

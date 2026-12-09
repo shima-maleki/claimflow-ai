@@ -12,6 +12,7 @@ from typing import Annotated, Callable, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
+from app.agents.review import resolve_decision
 from app.agents.validate import validate_claim
 from app.schemas.claim import (Assessment, Citation, Decision, ExtractedClaim,
                                HumanDecision, PolicyRecord, RuleResult)
@@ -72,12 +73,14 @@ def build_graph(deps: Deps, checkpointer):
         return {"assessment": a.model_dump(mode="json")}, f"{a.decision.value} ({a.confidence:.2f})"
 
     def human_review(s):
-        h = HumanDecision(**s["human"])
-        ai = Decision(s["assessment"]["decision"])
-        final = {"approve": ai, "reject": Decision.NOT_COVERED, "edit": h.final_decision}[h.action]
-        out = {"decision": final.value, "action": h.action, "note": h.note,
-               "ai_decision": ai.value, "overridden": final != ai}
-        return {"final": out}, f"{h.action}: {final.value}"
+        # The only place a claim is finalised, and it needs a human decision in state.
+        if s.get("final"):
+            raise ValueError("claim is already finalised")
+        if not s.get("human"):
+            raise ValueError("a human decision is required to finalise a claim")
+        a = s["assessment"]
+        out = resolve_decision(HumanDecision(**s["human"]), Decision(a["decision"]), a.get("confidence"))
+        return {"final": out}, f"{out['action']}: {out['outcome']}"
 
     def route(s) -> str:
         # A rule already settled the claim (e.g. expired policy): no need to search the policy.

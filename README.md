@@ -15,7 +15,7 @@ flowchart LR
     V --> R[Retrieve<br/>Chroma: coverage + all exclusions]
     R --> A[Assess<br/>Claude, cited clauses only]
     A --> H[/Human review<br/>graph pauses here/]
-    H -->|approve / reject / edit| D[(SQLite checkpoint<br/>+ audit trail)]
+    H -->|accept / override / refer| D[(SQLite checkpoint<br/>+ audit trail)]
     P[(Policy clauses)] --> R
 ```
 
@@ -25,7 +25,7 @@ flowchart LR
 | Validate | Plain-Python rules against a policy register | Facts are not up for LLM debate; free and instant |
 | Retrieve | Top coverage clauses + every exclusion/condition of the policy | Exclusions are never "similar" to an incident, but must always be checked |
 | Assess | Claude decides from the extracted fields and provided clauses only | Cannot cite a clause it was not given (guardrail + retry) |
-| Human review | LangGraph interrupt, state saved in SQLite | AI never finalises; paused claims survive restarts |
+| Human review | LangGraph interrupt, state saved in SQLite. Accept, override (explicit outcome + justification) or refer for investigation | AI never finalises; the original recommendation is always preserved; one finalisation per claim |
 
 ## Results
 
@@ -56,7 +56,7 @@ Or `docker compose up` (UI on :8501, API on :8000; see Limitations).
 POST /claims {"text": "..."}              process a claim, pauses for review
 GET  /claims?status=awaiting_review       the reviewer queue
 GET  /claims/{id}                         fields, assessment, audit trail
-POST /claims/{id}/decision                {"action": "approve|reject|edit", "final_decision": "...", "note": "..."}
+POST /claims/{id}/decision                {"action": "accept|override|refer", "reviewer": "...", "outcome": "covered|partial|not_covered" (override only), "justification": "..."}
 ```
 
 Tests (no API key or cost, LLM calls are faked): `.venv/bin/python -m pytest`
@@ -83,6 +83,9 @@ eval/         run_all (report), retrieval_eval        docs/  PRD, architecture, 
 - **Prompt-injection defence is layered but not proven:** schema-constrained output, the assessor never sees raw claim text, and a regex scan. It handled the injected test claim; a determined attacker is untested.
 - **Docker files are not build-tested** in this repo's author environment (daemon was off); compose syntax validates.
 - Claim listing reads the checkpoint store; a real system would keep a claims table.
+- **Referred claims cannot be reopened yet.** `refer` closes the claim with outcome `referred`; there is no endpoint to attach new information and re-run the assessment. Reopening is planned with the claims table.
+- **Locking is single-process.** The per-claim lock that prevents double finalisation lives in the API process. With several workers a database-level unique constraint is required.
+- **Reviewer identity is unauthenticated.** `reviewer` is a free-text name or ID supplied by the client, so it is recorded but not verified. Authentication and roles are future work.
 
 ## Next
 

@@ -90,19 +90,47 @@ class RuleResult(BaseModel):
     clauses: list[str] = []  # clause ids backing the decision/flags
 
 
+
+class FinalOutcome(str, Enum):
+    """What happens to the claim after human review (not the same as the AI's Decision)."""
+
+    COVERED = "covered"
+    PARTIAL = "partial"
+    NOT_COVERED = "not_covered"
+    REFERRED = "referred"  # returned for further investigation, no coverage decision yet
+
+
+def outcome_of(decision: Decision) -> FinalOutcome:
+    """The outcome that simply accepting an AI decision produces."""
+    return FinalOutcome.REFERRED if decision == Decision.NEEDS_INFO else FinalOutcome(decision.value)
+
+
+def _meaningful(text: str) -> bool:
+    return len(text.strip()) >= 20 and len(text.split()) >= 4
+
+
 class HumanDecision(BaseModel):
     """What the claims handler does with the AI recommendation.
 
-    approve: accept the AI decision. reject: decline the claim.
-    edit: the handler sets a different final decision (required) with a note.
+    accept:   agree with the AI recommendation (no outcome, justification optional).
+    override: disagree and choose a different covered/partial/not_covered outcome;
+              a meaningful justification is required.
+    refer:    return the claim for further investigation; say what is needed.
     """
 
-    action: Literal["approve", "reject", "edit"]
-    final_decision: Decision | None = None
-    note: str = ""
+    action: Literal["accept", "override", "refer"]
+    reviewer: str = Field(min_length=1, max_length=80)
+    outcome: FinalOutcome | None = None
+    justification: str = Field(default="", max_length=2000)
 
     @model_validator(mode="after")
-    def edit_needs_decision(self):
-        if self.action == "edit" and self.final_decision is None:
-            raise ValueError("final_decision is required when action is 'edit'")
+    def check_consistency(self):
+        if self.action == "override":
+            if self.outcome in (None, FinalOutcome.REFERRED):
+                raise ValueError("override needs an explicit outcome: covered, partial or not_covered "
+                                 "(use action 'refer' to return the claim for investigation)")
+        elif self.outcome is not None:
+            raise ValueError(f"outcome must not be set when action is '{self.action}'")
+        if self.action in ("override", "refer") and not _meaningful(self.justification):
+            raise ValueError("a meaningful justification is required (at least 20 characters, 4 words)")
         return self

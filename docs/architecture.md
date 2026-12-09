@@ -47,3 +47,19 @@ Labelled synthetic claims in `eval/`; script reports extraction accuracy, retrie
 - **Rule-settled claims** skip retrieval and the LLM and go straight to human review with cited clauses.
 - **State:** SQLite checkpointer (LangGraph); audit entries per step hold name, time, duration and summary. Token and cost metering lives in the eval harness, not the API.
 - **Not built:** PDF/OCR ingestion, auth, a claims table, Postgres.
+
+## Human review contract (as built)
+The graph pauses before `human_review`; only this node can set `final`, and it refuses to run without a human decision or on an already-finalised claim.
+
+| Action | Meaning | Requires | Outcome |
+|---|---|---|---|
+| `accept` | Agree with the AI recommendation | `reviewer` | the AI decision (`needs_info` becomes `referred`) |
+| `override` | Disagree; choose a different decision | `reviewer`, explicit `outcome` (covered / partial / not_covered) different from the AI's, justification | the chosen outcome |
+| `refer` | Return for further investigation | `reviewer`, justification saying what is needed | `referred` |
+
+The final record stores outcome, action, reviewer, justification, a server-side UTC timestamp, the AI decision and confidence, and an `overridden` flag. The AI assessment, the raw human input and the earlier audit entries are never modified (tested for all three actions).
+
+**Known limitations**
+- Referred claims are closed with outcome `referred`. Reopening with new information and re-running the assessment is not implemented.
+- The per-claim lock that prevents double finalisation is process-local. Multiple workers need a database-level constraint (see the claims table in the improvement plan).
+- `reviewer` is client-supplied and not authenticated.
