@@ -1,0 +1,30 @@
+{
+  "claim_id": "uncertainty_dev_d07",
+  "category": "ambiguous",
+  "raw_text": "Subject: Claim for my car\n\nHi, I'm Lucia Moretti (policy LMC-2007, car LK37 FMW). On 19 August 2026: Collision on a rural road close to the border. I am not certain whether we had already crossed into the next country. I'm reporting this on 20 August 2026 and would like to claim $4,800.\n\nThanks,\nLucia Moretti",
+  "expected": {
+    "policy_number": "LMC-2007",
+    "claimant_name": "Lucia Moretti",
+    "vehicle_reg": "LK37 FMW",
+    "incident_date": "2026-08-19",
+    "report_date": "2026-08-20",
+    "incident_description": "Collision on a rural road close to the border. I am not certain whether we had already crossed into the next country.",
+    "claimed_amount": 4800.0
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [
+    "E-3.7"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": "location_unclear",
+  "info_keywords": [
+    "location",
+    "country",
+    "border",
+    "where",
+    "crossed",
+    "map",
+    "gps"
+  ],
+  "rationale": "E-3.7 excludes incidents outside the country of registration; the location is unknown."
+}

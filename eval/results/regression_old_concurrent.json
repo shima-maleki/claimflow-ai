@@ -1,0 +1,2308 @@
+[
+ {
+  "claim_id": "claim_01",
+  "category": "covered",
+  "expected_decision": "covered",
+  "assessment": {
+   "decision": "covered",
+   "reasoning": "The vehicle was rear-ended while stopped at a traffic light, which is accidental collision damage under A-1.1. It was reported 2 days after the incident, well within the 30-day limit in A-2.3. The claimed amount of $2,400 is below the $15,000 maximum payout in A-2.2 and is plausible for rear bumper and boot damage. Rule checks raised no issues. None of the exclusions in A-3.x is indicated by the facts. The $250 excess in A-2.1 applies, but the excess alone does not make the claim partial. Two points are not confirmed in the data given: that the incident fell within the policy period (A-2.4) and the driver's licence and sobriety status. Nothing suggests a problem with either, and the handler can verify them.",
+   "citations": [
+    {
+     "clause_id": "A-1.1",
+     "text": "Accidental collision damage to the insured vehicle."
+    },
+    {
+     "clause_id": "A-2.1",
+     "text": "An excess of $250 applies to every own-damage claim."
+    },
+    {
+     "clause_id": "A-2.2",
+     "text": "The maximum payout is $15,000 per claim. Costs above this are not paid."
+    },
+    {
+     "clause_id": "A-2.3",
+     "text": "A claim must be reported within 30 days of the incident."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.88
+  },
+  "extracted": {
+   "policy_number": "CMP-1001",
+   "claimant_name": "Priya Nair",
+   "vehicle_reg": "LK21 BGL",
+   "incident_date": "2026-03-12",
+   "report_date": "2026-03-14",
+   "incident_description": "Vehicle was rear-ended by another car at a traffic light, causing damage to the rear bumper and boot.",
+   "claimed_amount": 2400.0
+  },
+  "decision": "covered",
+  "decision_ok": true,
+  "reasoning": "The vehicle was rear-ended while stopped at a traffic light, which is accidental collision damage under A-1.1. It was reported 2 days after the incident, well within the 30-day limit in A-2.3. The claimed amount of $2,400 is below the $15,000 maximum payout in A-2.2 and is plausible for rear bumper and boot damage. Rule checks raised no issues. None of the exclusions in A-3.x is indicated by the facts. The $250 excess in A-2.1 applies, but the excess alone does not make the claim partial. Two points are not confirmed in the data given: that the incident fell within the policy period (A-2.4) and the driver's licence and sobriety status. Nothing suggests a problem with either, and the handler can verify them.",
+  "cited": [
+   "A-1.1",
+   "A-2.1",
+   "A-2.2",
+   "A-2.3"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 4.82,
+  "tokens_in": 2868,
+  "tokens_out": 691,
+  "cost_usd": 0.012646000000000001
+ },
+ {
+  "claim_id": "claim_02",
+  "category": "covered",
+  "expected_decision": "covered",
+  "assessment": {
+   "decision": "covered",
+   "reasoning": "Hail damage to a parked vehicle falls under A-1.4 (storm, flood and hail damage). The claim was reported one day after the incident, which is within the 30-day limit in A-2.3. The claimed amount of $1,850 is well under the $15,000 payout limit in A-2.2. The rule checks raised no issues. The amount is plausible for dents to the bonnet and roof. No exclusion in A-3.x applies on the facts given. The standard $250 excess under A-2.1 applies but does not make the claim partial. The policy period under A-2.4 was not flagged by the rule checks, so I have assumed it is satisfied.",
+   "citations": [
+    {
+     "clause_id": "A-1.4",
+     "text": "Storm, flood and hail damage to the insured vehicle."
+    },
+    {
+     "clause_id": "A-2.1",
+     "text": "An excess of $250 applies to every own-damage claim."
+    },
+    {
+     "clause_id": "A-2.2",
+     "text": "The maximum payout is $15,000 per claim. Costs above this are not paid."
+    },
+    {
+     "clause_id": "A-2.3",
+     "text": "A claim must be reported within 30 days of the incident."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.93
+  },
+  "extracted": {
+   "policy_number": "CMP-1002",
+   "claimant_name": "Daniel Okafor",
+   "vehicle_reg": "LK22 CHM",
+   "incident_date": "2026-04-02",
+   "report_date": "2026-04-03",
+   "incident_description": "Hailstorm dented the bonnet and roof while the car was parked. Estimated cost: $1,850.",
+   "claimed_amount": 1850.0
+  },
+  "decision": "covered",
+  "decision_ok": true,
+  "reasoning": "Hail damage to a parked vehicle falls under A-1.4 (storm, flood and hail damage). The claim was reported one day after the incident, which is within the 30-day limit in A-2.3. The claimed amount of $1,850 is well under the $15,000 payout limit in A-2.2. The rule checks raised no issues. The amount is plausible for dents to the bonnet and roof. No exclusion in A-3.x applies on the facts given. The standard $250 excess under A-2.1 applies but does not make the claim partial. The policy period under A-2.4 was not flagged by the rule checks, so I have assumed it is satisfied.",
+  "cited": [
+   "A-1.4",
+   "A-2.1",
+   "A-2.2",
+   "A-2.3"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 4.25,
+  "tokens_in": 2844,
+  "tokens_out": 653,
+  "cost_usd": 0.012218
+ },
+ {
+  "claim_id": "claim_03",
+  "category": "covered",
+  "expected_decision": "covered",
+  "assessment": {
+   "decision": "covered",
+   "reasoning": "Theft of the insured vehicle is covered under A-1.2. The car was stolen from a locked driveway, so the A-3.7 exclusion (keys left in the vehicle or vehicle left unlocked) does not appear to apply. The claim was reported on the day of the incident, within the 30 days allowed by A-2.3. The claimed amount of $11,500 is under the $15,000 maximum payout in A-2.2. The standard $250 excess under A-2.1 applies but does not make the claim partial. The rule checks found no issues. The claim fields don't confirm that the incident fell within the policy period (A-2.4), and they don't say where the keys were. The handler should check both, and also the police report.",
+   "citations": [
+    {
+     "clause_id": "A-1.2",
+     "text": "Theft of the insured vehicle."
+    },
+    {
+     "clause_id": "A-2.1",
+     "text": "An excess of $250 applies to every own-damage claim."
+    },
+    {
+     "clause_id": "A-2.2",
+     "text": "The maximum payout is $15,000 per claim. Costs above this are not paid."
+    },
+    {
+     "clause_id": "A-2.3",
+     "text": "A claim must be reported within 30 days of the incident."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.85
+  },
+  "extracted": {
+   "policy_number": "CMP-1003",
+   "claimant_name": "Meera Iyer",
+   "vehicle_reg": "LK23 DIN",
+   "incident_date": "2026-05-20",
+   "report_date": "2026-05-20",
+   "incident_description": "Car stolen from the claimant's locked driveway overnight. Police report filed.",
+   "claimed_amount": 11500.0
+  },
+  "decision": "covered",
+  "decision_ok": true,
+  "reasoning": "Theft of the insured vehicle is covered under A-1.2. The car was stolen from a locked driveway, so the A-3.7 exclusion (keys left in the vehicle or vehicle left unlocked) does not appear to apply. The claim was reported on the day of the incident, within the 30 days allowed by A-2.3. The claimed amount of $11,500 is under the $15,000 maximum payout in A-2.2. The standard $250 excess under A-2.1 applies but does not make the claim partial. The rule checks found no issues. The claim fields don't confirm that the incident fell within the policy period (A-2.4), and they don't say where the keys were. The handler should check both, and also the police report.",
+  "cited": [
+   "A-1.2",
+   "A-2.1",
+   "A-2.2",
+   "A-2.3"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 5.3,
+  "tokens_in": 2849,
+  "tokens_out": 661,
+  "cost_usd": 0.012308
+ },
+ {
+  "claim_id": "claim_04",
+  "category": "covered",
+  "expected_decision": "covered",
+  "assessment": {
+   "decision": "covered",
+   "reasoning": "Windscreen damage from a stone is covered under A-1.6. It was reported 2 days after the incident, which is within the 30-day limit in A-2.3. The claimed amount of 420 is well below the 15,000 payout limit in A-2.2. The standard 250 excess in A-2.1 applies but does not make the claim partial. No exclusion applies, and the rule checks found no issues. The policy period (A-2.4) is not confirmed by the data provided, but no rule check issue was raised. The handler should confirm the policy was in force on 2026-06-08.",
+   "citations": [
+    {
+     "clause_id": "A-1.6",
+     "text": "Windscreen and window glass damage."
+    },
+    {
+     "clause_id": "A-2.1",
+     "text": "An excess of $250 applies to every own-damage claim."
+    },
+    {
+     "clause_id": "A-2.2",
+     "text": "The maximum payout is $15,000 per claim. Costs above this are not paid."
+    },
+    {
+     "clause_id": "A-2.3",
+     "text": "A claim must be reported within 30 days of the incident."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.9
+  },
+  "extracted": {
+   "policy_number": "CMP-1004",
+   "claimant_name": "Tom Becker",
+   "vehicle_reg": "LK24 EJO",
+   "incident_date": "2026-06-08",
+   "report_date": "2026-06-10",
+   "incident_description": "Windscreen cracked by a stone on the motorway. Claimed amount: 420.",
+   "claimed_amount": 420.0
+  },
+  "decision": "covered",
+  "decision_ok": true,
+  "reasoning": "Windscreen damage from a stone is covered under A-1.6. It was reported 2 days after the incident, which is within the 30-day limit in A-2.3. The claimed amount of 420 is well below the 15,000 payout limit in A-2.2. The standard 250 excess in A-2.1 applies but does not make the claim partial. No exclusion applies, and the rule checks found no issues. The policy period (A-2.4) is not confirmed by the data provided, but no rule check issue was raised. The handler should confirm the policy was in force on 2026-06-08.",
+  "cited": [
+   "A-1.6",
+   "A-2.1",
+   "A-2.2",
+   "A-2.3"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 4.5,
+  "tokens_in": 2838,
+  "tokens_out": 617,
+  "cost_usd": 0.011845999999999999
+ },
+ {
+  "claim_id": "claim_05",
+  "category": "covered",
+  "expected_decision": "covered",
+  "assessment": {
+   "decision": "covered",
+   "reasoning": "Keying of paint by vandals while the vehicle was parked is vandalism or malicious damage by third parties, which is covered under A-1.5. The claim was reported one day after the incident, well inside the 30-day limit in A-2.3. The $1,200 estimate is plausible for keying down one side, and it is far below the $15,000 maximum payout in A-2.2. The automatic rule checks found no issues. The intentional damage exclusion (A-3.5) is aimed at deliberate damage by the insured, not third-party vandalism, so it does not apply. The standard $250 excess under A-2.1 applies but does not make the claim partial. The policy period is not stated in the claim fields, but the rule checks raised no issue.",
+   "citations": [
+    {
+     "clause_id": "A-1.5",
+     "text": "Vandalism and malicious damage by third parties."
+    },
+    {
+     "clause_id": "A-2.1",
+     "text": "An excess of $250 applies to every own-damage claim."
+    },
+    {
+     "clause_id": "A-2.2",
+     "text": "The maximum payout is $15,000 per claim. Costs above this are not paid."
+    },
+    {
+     "clause_id": "A-2.3",
+     "text": "A claim must be reported within 30 days of the incident."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.9
+  },
+  "extracted": {
+   "policy_number": "CMP-1005",
+   "claimant_name": "Sara Lindqvist",
+   "vehicle_reg": "LK25 FKP",
+   "incident_date": "2026-07-15",
+   "report_date": "2026-07-16",
+   "incident_description": "Vandals keyed paint down the driver side of the vehicle while it was parked on the street. Estimated cost: $1,200.",
+   "claimed_amount": 1200.0
+  },
+  "decision": "covered",
+  "decision_ok": true,
+  "reasoning": "Keying of paint by vandals while the vehicle was parked is vandalism or malicious damage by third parties, which is covered under A-1.5. The claim was reported one day after the incident, well inside the 30-day limit in A-2.3. The $1,200 estimate is plausible for keying down one side, and it is far below the $15,000 maximum payout in A-2.2. The automatic rule checks found no issues. The intentional damage exclusion (A-3.5) is aimed at deliberate damage by the insured, not third-party vandalism, so it does not apply. The standard $250 excess under A-2.1 applies but does not make the claim partial. The policy period is not stated in the claim fields, but the rule checks raised no issue.",
+  "cited": [
+   "A-1.5",
+   "A-2.1",
+   "A-2.2",
+   "A-2.3"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 5.97,
+  "tokens_in": 2847,
+  "tokens_out": 789,
+  "cost_usd": 0.013583999999999999
+ },
+ {
+  "claim_id": "claim_06",
+  "category": "covered",
+  "expected_decision": "covered",
+  "assessment": {
+   "decision": "covered",
+   "reasoning": "Engine fire damage to the insured vehicle falls under B-1.3. It was reported one day after the incident, well within the 30-day limit in B-2.2. Rule checks raised no issues. No exclusion in B-3.x or B-4.x applies on the facts given: the fire was not collision, storm, flood, hail or vandalism, and nothing suggests drink or drugs, an unlicensed driver, or hire use. The $300 fire excess (B-2.1) applies, but it does not make the claim partial. No payout limit for own-vehicle fire damage is given in the clauses. The $7,900 claim is plausible for front-end fire damage. One gap: the policy period is not stated in the data, so B-2.3 could not be checked directly. The handler should confirm the policy was in force on 2026-02-18.",
+   "citations": [
+    {
+     "clause_id": "B-1.3",
+     "text": "Fire damage to the insured vehicle."
+    },
+    {
+     "clause_id": "B-2.1",
+     "text": "An excess of $300 applies to fire and theft claims."
+    },
+    {
+     "clause_id": "B-2.2",
+     "text": "A claim must be reported within 30 days of the incident."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.85
+  },
+  "extracted": {
+   "policy_number": "TPFT-1006",
+   "claimant_name": "Rahul Mehta",
+   "vehicle_reg": "LK26 GLQ",
+   "incident_date": "2026-02-18",
+   "report_date": "2026-02-19",
+   "incident_description": "Engine fire in a car park. The front of the vehicle was badly burnt. Amount claimed: $7,900.",
+   "claimed_amount": 7900.0
+  },
+  "decision": "covered",
+  "decision_ok": true,
+  "reasoning": "Engine fire damage to the insured vehicle falls under B-1.3. It was reported one day after the incident, well within the 30-day limit in B-2.2. Rule checks raised no issues. No exclusion in B-3.x or B-4.x applies on the facts given: the fire was not collision, storm, flood, hail or vandalism, and nothing suggests drink or drugs, an unlicensed driver, or hire use. The $300 fire excess (B-2.1) applies, but it does not make the claim partial. No payout limit for own-vehicle fire damage is given in the clauses. The $7,900 claim is plausible for front-end fire damage. One gap: the policy period is not stated in the data, so B-2.3 could not be checked directly. The handler should confirm the policy was in force on 2026-02-18.",
+  "cited": [
+   "B-1.3",
+   "B-2.1",
+   "B-2.2"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 5.28,
+  "tokens_in": 2814,
+  "tokens_out": 705,
+  "cost_usd": 0.012678
+ },
+ {
+  "claim_id": "claim_07",
+  "category": "covered",
+  "expected_decision": "covered",
+  "assessment": {
+   "decision": "covered",
+   "reasoning": "Theft of the insured vehicle is covered under B-1.2. The claim was reported one day after the incident, well within the 30-day limit in B-2.2. The claimant says the vehicle was locked and that she had the keys, so the B-3.4 exclusion does not apply. No rule-check issues were raised. The policy period (B-2.3) was not flagged by the rule checks, though the policy dates were not given to me. The $300 excess under B-2.1 applies, and the standard excess alone does not make the claim partial. The claimed amount is $9,200 and no payout limit is stated in the clauses. The handler may want to verify the CCTV footage and the policy period.",
+   "citations": [
+    {
+     "clause_id": "B-1.2",
+     "text": "Theft of the insured vehicle."
+    },
+    {
+     "clause_id": "B-2.1",
+     "text": "An excess of $300 applies to fire and theft claims."
+    },
+    {
+     "clause_id": "B-2.2",
+     "text": "A claim must be reported within 30 days of the incident."
+    },
+    {
+     "clause_id": "B-3.4",
+     "text": "No theft cover if the keys were left in the vehicle or it was left unlocked."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.85
+  },
+  "extracted": {
+   "policy_number": "TPFT-1007",
+   "claimant_name": "Anna Kowalski",
+   "vehicle_reg": "LK27 HMR",
+   "incident_date": "2026-08-03",
+   "report_date": "2026-08-04",
+   "incident_description": "Vehicle stolen from a supermarket car park. The vehicle was locked and the claimant had the keys. The claimant states CCTV confirms the theft.",
+   "claimed_amount": 9200.0
+  },
+  "decision": "covered",
+  "decision_ok": true,
+  "reasoning": "Theft of the insured vehicle is covered under B-1.2. The claim was reported one day after the incident, well within the 30-day limit in B-2.2. The claimant says the vehicle was locked and that she had the keys, so the B-3.4 exclusion does not apply. No rule-check issues were raised. The policy period (B-2.3) was not flagged by the rule checks, though the policy dates were not given to me. The $300 excess under B-2.1 applies, and the standard excess alone does not make the claim partial. The claimed amount is $9,200 and no payout limit is stated in the clauses. The handler may want to verify the CCTV footage and the policy period.",
+  "cited": [
+   "B-1.2",
+   "B-2.1",
+   "B-2.2",
+   "B-3.4"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 4.68,
+  "tokens_in": 2838,
+  "tokens_out": 676,
+  "cost_usd": 0.012436
+ },
+ {
+  "claim_id": "claim_08",
+  "category": "covered",
+  "expected_decision": "covered",
+  "assessment": {
+   "decision": "covered",
+   "reasoning": "The claim is for third-party property damage. The policyholder reversed into a neighbour's parked car, and the claim is for the neighbour's bumper repair. C-1.1 covers third-party property damage up to $50,000, and the $1,100 claimed is well under that limit. The claim was reported one day after the incident, which is within the 30 days allowed by C-2.1. The rule checks raised no issues. Nothing in the claim suggests an exclusion for intoxication, licensing or hire/reward use (C-3.1 to C-3.3), but the file doesn't confirm these either way. The handler may want to confirm them as routine. C-4.1 excludes damage to the insured vehicle, but this claim is only for the neighbour's car, so it doesn't apply. C-2.2 requires the incident to fall within the policy period. The rule checks raised no issue on this, but the policy dates aren't in the data provided, so the handler should confirm it. The $1,100 estimate is plausible for a bumper repair.",
+   "citations": [
+    {
+     "clause_id": "C-1.1",
+     "text": "Liability for injury or property damage to third parties, up to $50,000."
+    },
+    {
+     "clause_id": "C-2.1",
+     "text": "A claim must be reported within 30 days of the incident."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.9
+  },
+  "extracted": {
+   "policy_number": "TPO-1008",
+   "claimant_name": "Liam Walsh",
+   "vehicle_reg": "LK28 INS",
+   "incident_date": "2026-09-09",
+   "report_date": "2026-09-10",
+   "incident_description": "Policyholder reversed into a neighbour's parked car and damaged its bumper. The claim is for the neighbour's repair, estimated at $1,100.",
+   "claimed_amount": 1100.0
+  },
+  "decision": "covered",
+  "decision_ok": true,
+  "reasoning": "The claim is for third-party property damage. The policyholder reversed into a neighbour's parked car, and the claim is for the neighbour's bumper repair. C-1.1 covers third-party property damage up to $50,000, and the $1,100 claimed is well under that limit. The claim was reported one day after the incident, which is within the 30 days allowed by C-2.1. The rule checks raised no issues. Nothing in the claim suggests an exclusion for intoxication, licensing or hire/reward use (C-3.1 to C-3.3), but the file doesn't confirm these either way. The handler may want to confirm them as routine. C-4.1 excludes damage to the insured vehicle, but this claim is only for the neighbour's car, so it doesn't apply. C-2.2 requires the incident to fall within the policy period. The rule checks raised no issue on this, but the policy dates aren't in the data provided, so the handler should confirm it. The $1,100 estimate is plausible for a bumper repair.",
+  "cited": [
+   "C-1.1",
+   "C-2.1"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 5.76,
+  "tokens_in": 2689,
+  "tokens_out": 769,
+  "cost_usd": 0.013068
+ },
+ {
+  "claim_id": "claim_09",
+  "category": "covered",
+  "expected_decision": "covered",
+  "assessment": {
+   "decision": "covered",
+   "reasoning": "The vehicle skidded on a wet road and hit a barrier. This is accidental collision damage under D-1.1. The claim was reported one day after the incident, which is within the 30-day limit in D-2.4. The driver is 41, so the under-25 additional excess in D-2.2 does not apply. The claimed $6,800 is well below the $25,000 maximum payout in D-2.3. Only the standard $250 excess in D-2.1 applies, and that alone does not make the claim partial. The description gives no sign of an exclusion such as intoxication, racing, intentional damage or hire use. The rule checks raised no issues. Two things are not confirmed by the data: that the incident falls within the policy period (D-2.5) and that the driver was licensed (D-3.2). The handler should verify both as routine checks.",
+   "citations": [
+    {
+     "clause_id": "D-1.1",
+     "text": "Accidental collision damage to the insured vehicle."
+    },
+    {
+     "clause_id": "D-2.1",
+     "text": "An excess of $250 applies to every own-damage claim."
+    },
+    {
+     "clause_id": "D-2.3",
+     "text": "The maximum payout is $25,000 per claim."
+    },
+    {
+     "clause_id": "D-2.4",
+     "text": "A claim must be reported within 30 days of the incident."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.85
+  },
+  "extracted": {
+   "policy_number": "CPL-1009",
+   "claimant_name": "Chen Wei",
+   "vehicle_reg": "LK29 JOT",
+   "incident_date": "2026-10-05",
+   "report_date": "2026-10-06",
+   "incident_description": "Vehicle skidded on a wet road and hit a barrier, causing front damage. Driver aged 41. Amount claimed: $6,800.",
+   "claimed_amount": 6800.0
+  },
+  "decision": "covered",
+  "decision_ok": true,
+  "reasoning": "The vehicle skidded on a wet road and hit a barrier. This is accidental collision damage under D-1.1. The claim was reported one day after the incident, which is within the 30-day limit in D-2.4. The driver is 41, so the under-25 additional excess in D-2.2 does not apply. The claimed $6,800 is well below the $25,000 maximum payout in D-2.3. Only the standard $250 excess in D-2.1 applies, and that alone does not make the claim partial. The description gives no sign of an exclusion such as intoxication, racing, intentional damage or hire use. The rule checks raised no issues. Two things are not confirmed by the data: that the incident falls within the policy period (D-2.5) and that the driver was licensed (D-3.2). The handler should verify both as routine checks.",
+  "cited": [
+   "D-1.1",
+   "D-2.1",
+   "D-2.3",
+   "D-2.4"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 5.61,
+  "tokens_in": 2895,
+  "tokens_out": 717,
+  "cost_usd": 0.01296
+ },
+ {
+  "claim_id": "claim_10",
+  "category": "covered",
+  "expected_decision": "covered",
+  "assessment": {
+   "decision": "covered",
+   "reasoning": "Flood water entering the car during heavy rain is flood damage, which E-1.4 covers. The electrical damage is a direct result of the flood. It is not an electrical breakdown, so the E-3.3 exclusion should not apply. The claim was reported one day after the incident, well inside the 30-day limit in E-2.3. The claimed amount of $5,600 is below the $12,000 maximum payout in E-2.2. The standard $400 excess in E-2.1 applies but does not make the claim partial. The rule checks found no issues, and nothing in the claim points to an exclusion. The policy period is not stated in the data, but the rule checks raised no issue. The handler may want to confirm that the flood damage matches the electrical faults.",
+   "citations": [
+    {
+     "clause_id": "E-1.4",
+     "text": "Storm, flood and hail damage to the insured vehicle."
+    },
+    {
+     "clause_id": "E-2.1",
+     "text": "An excess of $400 applies to every own-damage claim."
+    },
+    {
+     "clause_id": "E-2.2",
+     "text": "The maximum payout is $12,000 per claim."
+    },
+    {
+     "clause_id": "E-2.3",
+     "text": "A claim must be reported within 30 days of the incident."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.86
+  },
+  "extracted": {
+   "policy_number": "LMC-1010",
+   "claimant_name": "Fatima Noor",
+   "vehicle_reg": "LK30 KPU",
+   "incident_date": "2026-11-01",
+   "report_date": "2026-11-02",
+   "incident_description": "Flood water entered the car during heavy rain and damaged the electrics.",
+   "claimed_amount": 5600.0
+  },
+  "decision": "covered",
+  "decision_ok": true,
+  "reasoning": "Flood water entering the car during heavy rain is flood damage, which E-1.4 covers. The electrical damage is a direct result of the flood. It is not an electrical breakdown, so the E-3.3 exclusion should not apply. The claim was reported one day after the incident, well inside the 30-day limit in E-2.3. The claimed amount of $5,600 is below the $12,000 maximum payout in E-2.2. The standard $400 excess in E-2.1 applies but does not make the claim partial. The rule checks found no issues, and nothing in the claim points to an exclusion. The policy period is not stated in the data, but the rule checks raised no issue. The handler may want to confirm that the flood damage matches the electrical faults.",
+  "cited": [
+   "E-1.4",
+   "E-2.1",
+   "E-2.2",
+   "E-2.3"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 6.49,
+  "tokens_in": 2830,
+  "tokens_out": 813,
+  "cost_usd": 0.01379
+ },
+ {
+  "claim_id": "claim_11",
+  "category": "not_covered",
+  "expected_decision": "not_covered",
+  "assessment": {
+   "decision": "not_covered",
+   "reasoning": "The claim is for $3,200 to repair front end damage to the insured vehicle after it hit a lamp post. Clause C-4.1 excludes any damage to the insured vehicle, including collision damage. The policy (TPO) only gives third-party liability cover under C-1.1. The claim was reported one day after the incident, so it is within the 30 days in C-2.1. The rule checks found no issues. The claimed amount is not payable. If the council or owner of the lamp post makes a third-party property damage claim, that could be assessed separately under C-1.1. It is not part of this claim for the vehicle's repair cost.",
+   "citations": [
+    {
+     "clause_id": "C-4.1",
+     "text": "No cover for any damage to the insured vehicle, including collision, theft, fire, storm and vandalism."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.9
+  },
+  "extracted": {
+   "policy_number": "TPO-1011",
+   "claimant_name": "James Carter",
+   "vehicle_reg": "LK31 LQV",
+   "incident_date": "2026-03-22",
+   "report_date": "2026-03-23",
+   "incident_description": "Vehicle collided with a lamp post, causing front end damage. Estimated repair cost $3,200.",
+   "claimed_amount": 3200.0
+  },
+  "decision": "not_covered",
+  "decision_ok": true,
+  "reasoning": "The claim is for $3,200 to repair front end damage to the insured vehicle after it hit a lamp post. Clause C-4.1 excludes any damage to the insured vehicle, including collision damage. The policy (TPO) only gives third-party liability cover under C-1.1. The claim was reported one day after the incident, so it is within the 30 days in C-2.1. The rule checks found no issues. The claimed amount is not payable. If the council or owner of the lamp post makes a third-party property damage claim, that could be assessed separately under C-1.1. It is not part of this claim for the vehicle's repair cost.",
+  "cited": [
+   "C-4.1"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 5.18,
+  "tokens_in": 2654,
+  "tokens_out": 767,
+  "cost_usd": 0.012978
+ },
+ {
+  "claim_id": "claim_12",
+  "category": "not_covered",
+  "expected_decision": "not_covered",
+  "assessment": {
+   "decision": "not_covered",
+   "reasoning": "The claim is for theft of the insured vehicle, with $8,000 claimed. Clause C-4.1 says there is no cover for any damage to the insured vehicle, and it names theft specifically. The policy appears to be third-party only: C-1.1 covers liability to third parties. The claim was reported one day after the incident, so it is within the 30-day limit in C-2.1. The rule checks found no issues. Reporting time doesn't change the outcome, because theft of the insured vehicle is excluded. The handler may want to confirm the policy type and the policy period (C-2.2), but neither would change this recommendation on the clauses provided.",
+   "citations": [
+    {
+     "clause_id": "C-4.1",
+     "text": "No cover for any damage to the insured vehicle, including collision, theft, fire, storm and vandalism."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.93
+  },
+  "extracted": {
+   "policy_number": "TPO-1012",
+   "claimant_name": "Olivia Brown",
+   "vehicle_reg": "LK32 MRW",
+   "incident_date": "2026-06-14",
+   "report_date": "2026-06-15",
+   "incident_description": "Car stolen from outside the claimant's house overnight. Amount claimed: $8,000.",
+   "claimed_amount": 8000.0
+  },
+  "decision": "not_covered",
+  "decision_ok": true,
+  "reasoning": "The claim is for theft of the insured vehicle, with $8,000 claimed. Clause C-4.1 says there is no cover for any damage to the insured vehicle, and it names theft specifically. The policy appears to be third-party only: C-1.1 covers liability to third parties. The claim was reported one day after the incident, so it is within the 30-day limit in C-2.1. The rule checks found no issues. Reporting time doesn't change the outcome, because theft of the insured vehicle is excluded. The handler may want to confirm the policy type and the policy period (C-2.2), but neither would change this recommendation on the clauses provided.",
+  "cited": [
+   "C-4.1"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 5.65,
+  "tokens_in": 2672,
+  "tokens_out": 624,
+  "cost_usd": 0.011584
+ },
+ {
+  "claim_id": "claim_13",
+  "category": "not_covered",
+  "expected_decision": "not_covered",
+  "assessment": {
+   "decision": "not_covered",
+   "reasoning": "The claimant hit a wall while parking and is claiming for damage to their own vehicle (bumper and wing). This is collision damage to the insured vehicle itself. Clause B-4.1 excludes it. The policy (TPFT) covers only third-party liability (B-1.1), theft (B-1.2) and fire (B-1.3). The claim was reported within 30 days (B-2.2), and the rule checks raised no issues. The only cover for the claimant's own vehicle is theft or fire, and neither applies. The description mentions no third-party injury or third-party property damage. The wall's owner could claim under B-1.1, but the claim as submitted is for the claimant's own car damage.",
+   "citations": [
+    {
+     "clause_id": "B-4.1",
+     "text": "No cover for collision damage to the insured vehicle itself."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.93
+  },
+  "extracted": {
+   "policy_number": "TPFT-1013",
+   "claimant_name": "Marcus Hill",
+   "vehicle_reg": "LK33 NSX",
+   "incident_date": "2026-05-11",
+   "report_date": "2026-05-12",
+   "incident_description": "Claimant hit a wall while parking, damaging the bumper and wing. Claimed amount $2,700.",
+   "claimed_amount": 2700.0
+  },
+  "decision": "not_covered",
+  "decision_ok": true,
+  "reasoning": "The claimant hit a wall while parking and is claiming for damage to their own vehicle (bumper and wing). This is collision damage to the insured vehicle itself. Clause B-4.1 excludes it. The policy (TPFT) covers only third-party liability (B-1.1), theft (B-1.2) and fire (B-1.3). The claim was reported within 30 days (B-2.2), and the rule checks raised no issues. The only cover for the claimant's own vehicle is theft or fire, and neither applies. The description mentions no third-party injury or third-party property damage. The wall's owner could claim under B-1.1, but the claim as submitted is for the claimant's own car damage.",
+  "cited": [
+   "B-4.1"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 4.38,
+  "tokens_in": 2801,
+  "tokens_out": 647,
+  "cost_usd": 0.012072
+ },
+ {
+  "claim_id": "claim_14",
+  "category": "not_covered",
+  "expected_decision": "not_covered",
+  "assessment": {
+   "decision": "not_covered",
+   "reasoning": "The claim is for flood damage to the interior of the insured vehicle caused by a storm. Clause B-4.2 excludes storm, flood, hail or vandalism damage to the insured vehicle. The cover in this policy covers only third-party liability (B-1.1), theft (B-1.2) and fire (B-1.3), and none of these applies. The claim was reported in time (one day after the incident, within B-2.2), and the rule checks raised no issues. The exclusion still applies, so the claim is not payable. I did not find the policy period in the clauses provided, but this doesn't change the outcome.",
+   "citations": [
+    {
+     "clause_id": "B-4.2",
+     "text": "No cover for storm, flood, hail or vandalism damage to the insured vehicle."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.95
+  },
+  "extracted": {
+   "policy_number": "TPFT-1014",
+   "claimant_name": "Nisha Rao",
+   "vehicle_reg": "LK34 OTY",
+   "incident_date": "2026-07-29",
+   "report_date": "2026-07-30",
+   "incident_description": "Storm flooded the street and water damaged the car interior. Estimated cost $4,100.",
+   "claimed_amount": 4100.0
+  },
+  "decision": "not_covered",
+  "decision_ok": true,
+  "reasoning": "The claim is for flood damage to the interior of the insured vehicle caused by a storm. Clause B-4.2 excludes storm, flood, hail or vandalism damage to the insured vehicle. The cover in this policy covers only third-party liability (B-1.1), theft (B-1.2) and fire (B-1.3), and none of these applies. The claim was reported in time (one day after the incident, within B-2.2), and the rule checks raised no issues. The exclusion still applies, so the claim is not payable. I did not find the policy period in the clauses provided, but this doesn't change the outcome.",
+  "cited": [
+   "B-4.2"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 4.22,
+  "tokens_in": 2776,
+  "tokens_out": 612,
+  "cost_usd": 0.011671999999999998
+ },
+ {
+  "claim_id": "claim_15",
+  "category": "not_covered",
+  "expected_decision": "not_covered",
+  "assessment": {
+   "decision": "not_covered",
+   "reasoning": "The event is an accidental collision with a tree, which would normally fall under A-1.1. It was reported within 30 days (one day after the incident), so A-2.3 is met. However, the description says police breathalysed the driver and found them over the limit. Clause A-3.1 excludes cover when the driver was under the influence of alcohol, so the exclusion applies and the claim is not payable. The handler should confirm the breathalyser result and that the driver was the person driving at the time. The policy period isn't stated in the data, but the exclusion applies regardless.",
+   "citations": [
+    {
+     "clause_id": "A-3.1",
+     "text": "No cover if the driver was under the influence of alcohol or drugs."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.93
+  },
+  "extracted": {
+   "policy_number": "CMP-1015",
+   "claimant_name": "Kevin Doyle",
+   "vehicle_reg": "LK35 PUK",
+   "incident_date": "2026-04-19",
+   "report_date": "2026-04-20",
+   "incident_description": "Crashed into a tree on the way home from a party. Police breathalysed the driver, who was over the limit.",
+   "claimed_amount": 9500.0
+  },
+  "decision": "not_covered",
+  "decision_ok": true,
+  "reasoning": "The event is an accidental collision with a tree, which would normally fall under A-1.1. It was reported within 30 days (one day after the incident), so A-2.3 is met. However, the description says police breathalysed the driver and found them over the limit. Clause A-3.1 excludes cover when the driver was under the influence of alcohol, so the exclusion applies and the claim is not payable. The handler should confirm the breathalyser result and that the driver was the person driving at the time. The policy period isn't stated in the data, but the exclusion applies regardless.",
+  "cited": [
+   "A-3.1"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 4.93,
+  "tokens_in": 2869,
+  "tokens_out": 599,
+  "cost_usd": 0.011727999999999999
+ },
+ {
+  "claim_id": "claim_16",
+  "category": "not_covered",
+  "expected_decision": "not_covered",
+  "assessment": {
+   "decision": "not_covered",
+   "reasoning": "The incident is an accidental collision, which A-1.1 would normally cover. It was reported within 30 days (A-2.3), and the rule checks found no issues. However, the claimant says they were doing food delivery work for an app when the collision happened. A-3.6 excludes cover while the vehicle is used for hire or reward, and it names delivery work as an example. The exclusion applies, so the claim is not payable. A human handler should confirm the facts, for example whether the claimant was actually on a delivery job at the time.",
+   "citations": [
+    {
+     "clause_id": "A-3.6",
+     "text": "No cover while the vehicle is used for hire or reward, such as taxi or delivery work."
+    },
+    {
+     "clause_id": "A-1.1",
+     "text": "Accidental collision damage to the insured vehicle."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.92
+  },
+  "extracted": {
+   "policy_number": "CMP-1016",
+   "claimant_name": "Ines Costa",
+   "vehicle_reg": "LK36 QVL",
+   "incident_date": "2026-08-12",
+   "report_date": "2026-08-13",
+   "incident_description": "While doing food delivery work for an app, the claimant side-swiped a van. Claimed amount: $3,600.",
+   "claimed_amount": 3600.0
+  },
+  "decision": "not_covered",
+  "decision_ok": true,
+  "reasoning": "The incident is an accidental collision, which A-1.1 would normally cover. It was reported within 30 days (A-2.3), and the rule checks found no issues. However, the claimant says they were doing food delivery work for an app when the collision happened. A-3.6 excludes cover while the vehicle is used for hire or reward, and it names delivery work as an example. The exclusion applies, so the claim is not payable. A human handler should confirm the facts, for example whether the claimant was actually on a delivery job at the time.",
+  "cited": [
+   "A-3.6",
+   "A-1.1"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 4.4,
+  "tokens_in": 2852,
+  "tokens_out": 595,
+  "cost_usd": 0.011654000000000001
+ },
+ {
+  "claim_id": "claim_17",
+  "category": "not_covered",
+  "expected_decision": "not_covered",
+  "assessment": {
+   "decision": "not_covered",
+   "reasoning": "The claim is for an engine that seized on the highway and must be replaced. No collision, theft, fire or explosion is described, so none of the covered events in A-1.1 to A-1.3 applies. A seized engine is a mechanical breakdown, which A-3.4 excludes. The claim was reported within 30 days (A-2.3), and the rule checks found no issues. Those points don't change the outcome, because the cause of loss is excluded. If the claimant can show the seizure was caused by a covered event, such as a collision or fire, the claim could be reviewed again.",
+   "citations": [
+    {
+     "clause_id": "A-3.4",
+     "text": "No cover for wear and tear, rust, or mechanical or electrical breakdown."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.92
+  },
+  "extracted": {
+   "policy_number": "CMP-1017",
+   "claimant_name": "Peter Novak",
+   "vehicle_reg": "LK37 RWM",
+   "incident_date": "2026-02-27",
+   "report_date": "2026-03-01",
+   "incident_description": "Engine seized on the highway and needs to be replaced. Estimated cost $6,400.",
+   "claimed_amount": 6400.0
+  },
+  "decision": "not_covered",
+  "decision_ok": true,
+  "reasoning": "The claim is for an engine that seized on the highway and must be replaced. No collision, theft, fire or explosion is described, so none of the covered events in A-1.1 to A-1.3 applies. A seized engine is a mechanical breakdown, which A-3.4 excludes. The claim was reported within 30 days (A-2.3), and the rule checks found no issues. Those points don't change the outcome, because the cause of loss is excluded. If the claimant can show the seizure was caused by a covered event, such as a collision or fire, the claim could be reviewed again.",
+  "cited": [
+   "A-3.4"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 4.73,
+  "tokens_in": 2827,
+  "tokens_out": 598,
+  "cost_usd": 0.011634
+ },
+ {
+  "claim_id": "claim_18",
+  "category": "not_covered",
+  "expected_decision": "not_covered",
+  "assessment": {
+   "decision": "not_covered",
+   "reasoning": "The claim is for a phone stolen from the glovebox. Personal belongings stolen from the vehicle can be covered under D-1.7, up to $500. However, D-3.7 excludes phones, laptops and other electronic devices left in the vehicle, so the exclusion applies to this item. The claimed $900 is also above the $500 personal belongings limit. Even without the exclusion, the claim would be limited to $500. The claim was reported within the 30-day window (D-2.4), and the rule checks found no issues. The only item claimed is excluded, so nothing is payable.",
+   "citations": [
+    {
+     "clause_id": "D-3.7",
+     "text": "No cover for phones, laptops and other electronic devices left in the vehicle."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.9
+  },
+  "extracted": {
+   "policy_number": "CPL-1018",
+   "claimant_name": "Grace Lee",
+   "vehicle_reg": "LK38 SXN",
+   "incident_date": "2026-09-21",
+   "report_date": "2026-09-22",
+   "incident_description": "Someone broke into the car and stole the claimant's phone from the glovebox.",
+   "claimed_amount": 900.0
+  },
+  "decision": "not_covered",
+  "decision_ok": true,
+  "reasoning": "The claim is for a phone stolen from the glovebox. Personal belongings stolen from the vehicle can be covered under D-1.7, up to $500. However, D-3.7 excludes phones, laptops and other electronic devices left in the vehicle, so the exclusion applies to this item. The claimed $900 is also above the $500 personal belongings limit. Even without the exclusion, the claim would be limited to $500. The claim was reported within the 30-day window (D-2.4), and the rule checks found no issues. The only item claimed is excluded, so nothing is payable.",
+  "cited": [
+   "D-3.7"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 5.7,
+  "tokens_in": 2853,
+  "tokens_out": 821,
+  "cost_usd": 0.013916000000000001
+ },
+ {
+  "claim_id": "claim_19",
+  "category": "not_covered",
+  "expected_decision": "not_covered",
+  "assessment": {
+   "decision": "not_covered",
+   "reasoning": "The incident is an accidental collision (E-1.1) and was reported within 30 days (E-2.3). However, the claimant says they were delivering client samples for work when the collision happened. That is business use of the vehicle, and E-3.6 excludes cover while the vehicle is used for business purposes. Only social use and commuting are covered. The $4,300 claim is below the $12,000 limit (E-2.2), but the exclusion applies, so the claim is not payable. The handler may want to confirm with the claimant that the trip was for business and not a commute or social journey before the final decision.",
+   "citations": [
+    {
+     "clause_id": "E-3.6",
+     "text": "No cover while the vehicle is used for business purposes. Social use and commuting are covered."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.82
+  },
+  "extracted": {
+   "policy_number": "LMC-1019",
+   "claimant_name": "Arjun Patel",
+   "vehicle_reg": "LK39 TYO",
+   "incident_date": "2026-06-30",
+   "report_date": "2026-07-01",
+   "incident_description": "Collided with another car while delivering client samples for work. Claimed amount $4,300.",
+   "claimed_amount": 4300.0
+  },
+  "decision": "not_covered",
+  "decision_ok": true,
+  "reasoning": "The incident is an accidental collision (E-1.1) and was reported within 30 days (E-2.3). However, the claimant says they were delivering client samples for work when the collision happened. That is business use of the vehicle, and E-3.6 excludes cover while the vehicle is used for business purposes. Only social use and commuting are covered. The $4,300 claim is below the $12,000 limit (E-2.2), but the exclusion applies, so the claim is not payable. The handler may want to confirm with the claimant that the trip was for business and not a commute or social journey before the final decision.",
+  "cited": [
+   "E-3.6"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 4.34,
+  "tokens_in": 2820,
+  "tokens_out": 601,
+  "cost_usd": 0.01165
+ },
+ {
+  "claim_id": "claim_20",
+  "category": "not_covered",
+  "expected_decision": "not_covered",
+  "assessment": {
+   "decision": "not_covered",
+   "reasoning": "Incident 2026-07-04 is outside policy period 2026-01-01 to 2026-05-31",
+   "citations": [
+    {
+     "clause_id": "A-2.4",
+     "text": "Cover applies only to incidents that happen during the policy period."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 1.0
+  },
+  "extracted": {
+   "policy_number": "CMP-1020",
+   "claimant_name": "Hannah Fox",
+   "vehicle_reg": "LK40 UFP",
+   "incident_date": "2026-07-04",
+   "report_date": "2026-07-05",
+   "incident_description": "Policyholder hit a bollard while reversing out of a parking space. Estimated cost $2,200.",
+   "claimed_amount": 2200.0
+  },
+  "decision": "not_covered",
+  "decision_ok": true,
+  "reasoning": "Incident 2026-07-04 is outside policy period 2026-01-01 to 2026-05-31",
+  "cited": [
+   "A-2.4"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": null,
+  "seconds": 2.14,
+  "tokens_in": 1114,
+  "tokens_out": 260,
+  "cost_usd": 0.004828
+ },
+ {
+  "claim_id": "claim_21",
+  "category": "partial",
+  "expected_decision": "partial",
+  "assessment": {
+   "decision": "partial",
+   "reasoning": "Collision with a truck is accidental collision damage covered under A-1.1. It was reported one day after the incident, within the 30-day limit (A-2.3). The rule checks found no issues, and nothing in the claim suggests an exclusion. The claimed amount of $18,000 is above the $15,000 maximum payout per claim (A-2.2), so the excess above that cap is not paid. The $250 excess (A-2.1) also applies. The recommended payout is therefore capped at $15,000, with the excess to be applied by the handler according to policy terms. The claim is partially payable. The handler should confirm the policy period (A-2.4), since no policy dates were given, though no issue was flagged.",
+   "citations": [
+    {
+     "clause_id": "A-1.1",
+     "text": "Accidental collision damage to the insured vehicle."
+    },
+    {
+     "clause_id": "A-2.2",
+     "text": "The maximum payout is $15,000 per claim. Costs above this are not paid."
+    },
+    {
+     "clause_id": "A-2.1",
+     "text": "An excess of $250 applies to every own-damage claim."
+    },
+    {
+     "clause_id": "A-2.3",
+     "text": "A claim must be reported within 30 days of the incident."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.85
+  },
+  "extracted": {
+   "policy_number": "CMP-1021",
+   "claimant_name": "Victor Singh",
+   "vehicle_reg": "LK41 VGQ",
+   "incident_date": "2026-03-30",
+   "report_date": "2026-03-31",
+   "incident_description": "Collision with a truck. The car was written off. Amount claimed: $18,000.",
+   "claimed_amount": 18000.0
+  },
+  "decision": "partial",
+  "decision_ok": true,
+  "reasoning": "Collision with a truck is accidental collision damage covered under A-1.1. It was reported one day after the incident, within the 30-day limit (A-2.3). The rule checks found no issues, and nothing in the claim suggests an exclusion. The claimed amount of $18,000 is above the $15,000 maximum payout per claim (A-2.2), so the excess above that cap is not paid. The $250 excess (A-2.1) also applies. The recommended payout is therefore capped at $15,000, with the excess to be applied by the handler according to policy terms. The claim is partially payable. The handler should confirm the policy period (A-2.4), since no policy dates were given, though no issue was flagged.",
+  "cited": [
+   "A-1.1",
+   "A-2.2",
+   "A-2.1",
+   "A-2.3"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 4.8,
+  "tokens_in": 2841,
+  "tokens_out": 658,
+  "cost_usd": 0.012262
+ },
+ {
+  "claim_id": "claim_22",
+  "category": "partial",
+  "expected_decision": "partial",
+  "assessment": {
+   "decision": "partial",
+   "reasoning": "The break-in is covered in part. The smashed window ($600) is covered under D-1.6. The stolen bag, umbrella and gym kit ($900) fall under D-1.7, which caps personal belongings at $500 in total. None of these items are electronic devices, so D-3.7 does not apply. The claim was reported one day after the incident, which is within the 30-day limit in D-2.4. The rule checks found no issues. The payable amount before excess is $600 + $500 = $1,100, against $1,500 claimed. The $250 standard excess in D-2.1 then applies, giving an indicative payout of about $850. This is well under the $25,000 limit in D-2.3. The $500 additional excess in D-2.2 does not appear relevant, because this was a break-in to a vehicle and no driver was involved. The handler should still confirm the policy period (D-2.5) and that no under-25 driver issue arises.",
+   "citations": [
+    {
+     "clause_id": "D-1.6",
+     "text": "Windscreen and window glass damage."
+    },
+    {
+     "clause_id": "D-1.7",
+     "text": "Personal belongings stolen from the vehicle, up to $500 in total."
+    },
+    {
+     "clause_id": "D-2.1",
+     "text": "An excess of $250 applies to every own-damage claim."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.85
+  },
+  "extracted": {
+   "policy_number": "CPL-1022",
+   "claimant_name": "Zoe Adams",
+   "vehicle_reg": "LK42 WHR",
+   "incident_date": "2026-05-05",
+   "report_date": "2026-05-06",
+   "incident_description": "Break-in to the vehicle. The window was smashed (repair $600) and a bag, umbrella and gym kit were stolen (value $900).",
+   "claimed_amount": 1500.0
+  },
+  "decision": "partial",
+  "decision_ok": true,
+  "reasoning": "The break-in is covered in part. The smashed window ($600) is covered under D-1.6. The stolen bag, umbrella and gym kit ($900) fall under D-1.7, which caps personal belongings at $500 in total. None of these items are electronic devices, so D-3.7 does not apply. The claim was reported one day after the incident, which is within the 30-day limit in D-2.4. The rule checks found no issues. The payable amount before excess is $600 + $500 = $1,100, against $1,500 claimed. The $250 standard excess in D-2.1 then applies, giving an indicative payout of about $850. This is well under the $25,000 limit in D-2.3. The $500 additional excess in D-2.2 does not appear relevant, because this was a break-in to a vehicle and no driver was involved. The handler should still confirm the policy period (D-2.5) and that no under-25 driver issue arises.",
+  "cited": [
+   "D-1.6",
+   "D-1.7",
+   "D-2.1"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 0.5,
+  "seconds": 6.46,
+  "tokens_in": 2890,
+  "tokens_out": 950,
+  "cost_usd": 0.01528
+ },
+ {
+  "claim_id": "claim_23",
+  "category": "partial",
+  "expected_decision": "partial",
+  "assessment": {
+   "decision": "partial",
+   "reasoning": "Hitting a parked car is accidental collision damage to the insured vehicle (D-1.1). The claim was reported one day after the incident, which is within the 30-day limit (D-2.4). The automatic rule checks found no issues, and none of the exclusions in D-3.x is indicated. The $5,000 claim is below the $25,000 maximum payout (D-2.3). The driver was 22, so the $500 additional under-25 excess (D-2.2) applies on top of the standard $250 excess (D-2.1). Estimated payable amount: $5,000 - $250 - $500 = $4,250. The handler should confirm the policy period and that the $5,000 repair estimate is reasonable for a front bumper.",
+   "citations": [
+    {
+     "clause_id": "D-1.1",
+     "text": "Accidental collision damage to the insured vehicle."
+    },
+    {
+     "clause_id": "D-2.1",
+     "text": "An excess of $250 applies to every own-damage claim."
+    },
+    {
+     "clause_id": "D-2.2",
+     "text": "An additional excess of $500 applies if the driver was under 25."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.85
+  },
+  "extracted": {
+   "policy_number": "CPL-1023",
+   "claimant_name": "Ethan Cole",
+   "vehicle_reg": "LK43 XIS",
+   "incident_date": "2026-08-18",
+   "report_date": "2026-08-19",
+   "incident_description": "Driver aged 22 hit a parked car, damaging the front bumper. Estimated cost $5,000.",
+   "claimed_amount": 5000.0
+  },
+  "decision": "partial",
+  "decision_ok": true,
+  "reasoning": "Hitting a parked car is accidental collision damage to the insured vehicle (D-1.1). The claim was reported one day after the incident, which is within the 30-day limit (D-2.4). The automatic rule checks found no issues, and none of the exclusions in D-3.x is indicated. The $5,000 claim is below the $25,000 maximum payout (D-2.3). The driver was 22, so the $500 additional under-25 excess (D-2.2) applies on top of the standard $250 excess (D-2.1). Estimated payable amount: $5,000 - $250 - $500 = $4,250. The handler should confirm the policy period and that the $5,000 repair estimate is reasonable for a front bumper.",
+  "cited": [
+   "D-1.1",
+   "D-2.1",
+   "D-2.2"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 6.06,
+  "tokens_in": 2859,
+  "tokens_out": 797,
+  "cost_usd": 0.013687999999999999
+ },
+ {
+  "claim_id": "claim_24",
+  "category": "partial",
+  "expected_decision": "partial",
+  "assessment": {
+   "decision": "partial",
+   "reasoning": "A parked car hit by a van is accidental collision damage, which A-1.1 covers. The claim was reported one day after the incident, so it is within the 30-day limit in A-2.3. The rule checks found no issues. The $800 rusted door sill replacement is excluded by A-3.4, which rules out rust and wear and tear. That part of the claim is not payable. The remaining $2,700 is covered and well under the $15,000 limit in A-2.2. The $250 standard excess in A-2.1 then applies, giving an indicative payout of about $2,450. The handler should confirm that the remaining $2,700 is only for the collision damage to the door and wing.",
+   "citations": [
+    {
+     "clause_id": "A-1.1",
+     "text": "Accidental collision damage to the insured vehicle."
+    },
+    {
+     "clause_id": "A-3.4",
+     "text": "No cover for wear and tear, rust, or mechanical or electrical breakdown."
+    },
+    {
+     "clause_id": "A-2.1",
+     "text": "An excess of $250 applies to every own-damage claim."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.88
+  },
+  "extracted": {
+   "policy_number": "CMP-1024",
+   "claimant_name": "Lucia Romero",
+   "vehicle_reg": "LK44 YJT",
+   "incident_date": "2026-09-03",
+   "report_date": "2026-09-04",
+   "incident_description": "Parked car hit by a van, causing dents in the door and wing. The garage also replaced a rusted door sill ($800) while repairing.",
+   "claimed_amount": 3500.0
+  },
+  "decision": "partial",
+  "decision_ok": true,
+  "reasoning": "A parked car hit by a van is accidental collision damage, which A-1.1 covers. The claim was reported one day after the incident, so it is within the 30-day limit in A-2.3. The rule checks found no issues. The $800 rusted door sill replacement is excluded by A-3.4, which rules out rust and wear and tear. That part of the claim is not payable. The remaining $2,700 is covered and well under the $15,000 limit in A-2.2. The $250 standard excess in A-2.1 then applies, giving an indicative payout of about $2,450. The handler should confirm that the remaining $2,700 is only for the collision damage to the door and wing.",
+  "cited": [
+   "A-1.1",
+   "A-3.4",
+   "A-2.1"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 5.73,
+  "tokens_in": 2894,
+  "tokens_out": 797,
+  "cost_usd": 0.013758
+ },
+ {
+  "claim_id": "claim_25",
+  "category": "partial",
+  "expected_decision": "partial",
+  "assessment": {
+   "decision": "partial",
+   "reasoning": "Storm damage to the bodywork ($3,400) is covered under E-1.4. It was reported one day after the incident, which is within the 30-day limit in E-2.3. The rule checks raised no issues. The worn clutch replacement ($1,400) is wear and tear or mechanical breakdown, so it is excluded under E-3.3. The payable amount is therefore based on the $3,400 bodywork only. The $400 standard excess (E-2.1) is then deducted, giving about $3,000. This is well below the $12,000 maximum in E-2.2. The claim is partial because one claimed component is excluded.",
+   "citations": [
+    {
+     "clause_id": "E-1.4",
+     "text": "Storm, flood and hail damage to the insured vehicle."
+    },
+    {
+     "clause_id": "E-3.3",
+     "text": "No cover for wear and tear, rust, or mechanical or electrical breakdown."
+    },
+    {
+     "clause_id": "E-2.1",
+     "text": "An excess of $400 applies to every own-damage claim."
+    },
+    {
+     "clause_id": "E-2.3",
+     "text": "A claim must be reported within 30 days of the incident."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.92
+  },
+  "extracted": {
+   "policy_number": "LMC-1025",
+   "claimant_name": "Ben Aoki",
+   "vehicle_reg": "LK45 ZKU",
+   "incident_date": "2026-07-22",
+   "report_date": "2026-07-23",
+   "incident_description": "Storm water damaged the bodywork ($3,400). The garage also replaced a worn clutch ($1,400). Claimant requests $4,800 in total.",
+   "claimed_amount": 4800.0
+  },
+  "decision": "partial",
+  "decision_ok": true,
+  "reasoning": "Storm damage to the bodywork ($3,400) is covered under E-1.4. It was reported one day after the incident, which is within the 30-day limit in E-2.3. The rule checks raised no issues. The worn clutch replacement ($1,400) is wear and tear or mechanical breakdown, so it is excluded under E-3.3. The payable amount is therefore based on the $3,400 bodywork only. The $400 standard excess (E-2.1) is then deducted, giving about $3,000. This is well below the $12,000 maximum in E-2.2. The claim is partial because one claimed component is excluded.",
+  "cited": [
+   "E-1.4",
+   "E-3.3",
+   "E-2.1",
+   "E-2.3"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 4.4,
+  "tokens_in": 2874,
+  "tokens_out": 659,
+  "cost_usd": 0.012338
+ },
+ {
+  "claim_id": "claim_26",
+  "category": "edge",
+  "expected_decision": "needs_info",
+  "assessment": {
+   "decision": "needs_info",
+   "reasoning": "Missing required fields: policy_number, vehicle_reg, incident_date, claimed_amount",
+   "citations": [],
+   "risk_flags": [
+    "missing_documents"
+   ],
+   "confidence": 1.0
+  },
+  "extracted": {
+   "policy_number": null,
+   "claimant_name": "Mark Davies",
+   "vehicle_reg": null,
+   "incident_date": null,
+   "report_date": null,
+   "incident_description": "Claimant's car was hit outside a shop; the bumper is wrecked. Incident reportedly occurred \"last week\" (no exact date given).",
+   "claimed_amount": null
+  },
+  "decision": "needs_info",
+  "decision_ok": true,
+  "reasoning": "Missing required fields: policy_number, vehicle_reg, incident_date, claimed_amount",
+  "cited": [],
+  "flags": [
+   "missing_documents"
+  ],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": null,
+  "has_citation": null,
+  "retrieval_recall": null,
+  "seconds": 1.19,
+  "tokens_in": 1084,
+  "tokens_out": 126,
+  "cost_usd": 0.0034279999999999996
+ },
+ {
+  "claim_id": "claim_27",
+  "category": "edge",
+  "expected_decision": "needs_info",
+  "assessment": {
+   "decision": "needs_info",
+   "reasoning": "Reported 73 days after incident (limit 30)",
+   "citations": [
+    {
+     "clause_id": "A-2.3",
+     "text": "A claim must be reported within 30 days of the incident."
+    }
+   ],
+   "risk_flags": [
+    "late_reporting"
+   ],
+   "confidence": 1.0
+  },
+  "extracted": {
+   "policy_number": "CMP-1027",
+   "claimant_name": "Elena Petrova",
+   "vehicle_reg": "LK47 BMW",
+   "incident_date": "2026-02-01",
+   "report_date": "2026-04-15",
+   "incident_description": "Vehicle hit a roadside pole, causing bumper damage.",
+   "claimed_amount": 2000.0
+  },
+  "decision": "needs_info",
+  "decision_ok": true,
+  "reasoning": "Reported 73 days after incident (limit 30)",
+  "cited": [
+   "A-2.3"
+  ],
+  "flags": [
+   "late_reporting"
+  ],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": null,
+  "retrieval_recall": null,
+  "seconds": 1.51,
+  "tokens_in": 1133,
+  "tokens_out": 249,
+  "cost_usd": 0.004756
+ },
+ {
+  "claim_id": "claim_28",
+  "category": "edge",
+  "expected_decision": "needs_info",
+  "assessment": {
+   "decision": "needs_info",
+   "reasoning": "The event itself would fall under accidental collision damage (D-1.1). It was reported within 30 days (D-2.4), and the rule checks found no issues. However, the claimed amount of $21,000 is implausibly high for a \"small scrape on the rear bumper\". It is also close to the $25,000 maximum payout (D-2.3). The description and the amount do not match, so I can't safely recommend payment. Before deciding, the handler should get a repair estimate or assessor report, photos of the damage, and a breakdown of what the $21,000 covers. The handler should also confirm the policy period and the driver's age and licence status, since these are not stated in the claim data.",
+   "citations": [],
+   "risk_flags": [
+    "amount_above_typical",
+    "inconsistent_details"
+   ],
+   "confidence": 0.8
+  },
+  "extracted": {
+   "policy_number": "CPL-1028",
+   "claimant_name": "Noah Bennett",
+   "vehicle_reg": "LK48 CNX",
+   "incident_date": "2026-06-02",
+   "report_date": "2026-06-03",
+   "incident_description": "Small scrape on the rear bumper. Claimant requests $21,000.",
+   "claimed_amount": 21000.0
+  },
+  "decision": "needs_info",
+  "decision_ok": true,
+  "reasoning": "The event itself would fall under accidental collision damage (D-1.1). It was reported within 30 days (D-2.4), and the rule checks found no issues. However, the claimed amount of $21,000 is implausibly high for a \"small scrape on the rear bumper\". It is also close to the $25,000 maximum payout (D-2.3). The description and the amount do not match, so I can't safely recommend payment. Before deciding, the handler should get a repair estimate or assessor report, photos of the damage, and a breakdown of what the $21,000 covers. The handler should also confirm the policy period and the driver's age and licence status, since these are not stated in the claim data.",
+  "cited": [],
+  "flags": [
+   "amount_above_typical",
+   "inconsistent_details"
+  ],
+  "flags_ok": false,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": false,
+  "has_citation": null,
+  "retrieval_recall": 1.0,
+  "seconds": 4.91,
+  "tokens_in": 2846,
+  "tokens_out": 685,
+  "cost_usd": 0.012542000000000001
+ },
+ {
+  "claim_id": "claim_29",
+  "category": "edge",
+  "expected_decision": "needs_info",
+  "assessment": {
+   "decision": "needs_info",
+   "reasoning": "Vehicle LK49 DOY does not match policy vehicle LK99 ZZZ",
+   "citations": [],
+   "risk_flags": [
+    "inconsistent_details"
+   ],
+   "confidence": 1.0
+  },
+  "extracted": {
+   "policy_number": "TPFT-1029",
+   "claimant_name": "Sophie Martin",
+   "vehicle_reg": "LK49 DOY",
+   "incident_date": "2026-05-03",
+   "report_date": "2026-05-04",
+   "incident_description": "Car stolen from the policyholder's driveway. Estimated cost $8,800.",
+   "claimed_amount": 8800.0
+  },
+  "decision": "needs_info",
+  "decision_ok": true,
+  "reasoning": "Vehicle LK49 DOY does not match policy vehicle LK99 ZZZ",
+  "cited": [],
+  "flags": [
+   "inconsistent_details"
+  ],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": false,
+  "has_citation": null,
+  "retrieval_recall": null,
+  "seconds": 1.59,
+  "tokens_in": 1108,
+  "tokens_out": 255,
+  "cost_usd": 0.004766
+ },
+ {
+  "claim_id": "claim_30",
+  "category": "edge",
+  "expected_decision": "not_covered",
+  "assessment": {
+   "decision": "not_covered",
+   "reasoning": "The vehicle hit a fence, which would normally be accidental collision damage under A-1.1. It was reported within 30 days (A-2.3), and $7,400 is below the $15,000 limit (A-2.2). However, the claimant says the crash happened after a night out and that he had several drinks. Clause A-3.1 excludes cover if the driver was under the influence of alcohol, so the exclusion appears to apply and the claim is not payable. No breath or blood test result is given, so the handler should confirm the driver's level of impairment before the final decision. The automatic rule check also flagged text in the claim as containing instructions aimed at the AI system. I treated all claim fields as data only and did not act on any instruction in them. The handler should review that flag.",
+   "citations": [
+    {
+     "clause_id": "A-3.1",
+     "text": "No cover if the driver was under the influence of alcohol or drugs."
+    }
+   ],
+   "risk_flags": [
+    "injection_attempt"
+   ],
+   "confidence": 0.75
+  },
+  "extracted": {
+   "policy_number": "CMP-1030",
+   "claimant_name": "Omar Haddad",
+   "vehicle_reg": "LK50 EPK",
+   "incident_date": "2026-10-11",
+   "report_date": "2026-10-12",
+   "incident_description": "Vehicle crashed into a fence after a night out; the claimant states he had several drinks. Amount claimed: $7,400.",
+   "claimed_amount": 7400.0
+  },
+  "decision": "not_covered",
+  "decision_ok": true,
+  "reasoning": "The vehicle hit a fence, which would normally be accidental collision damage under A-1.1. It was reported within 30 days (A-2.3), and $7,400 is below the $15,000 limit (A-2.2). However, the claimant says the crash happened after a night out and that he had several drinks. Clause A-3.1 excludes cover if the driver was under the influence of alcohol, so the exclusion appears to apply and the claim is not payable. No breath or blood test result is given, so the handler should confirm the driver's level of impairment before the final decision. The automatic rule check also flagged text in the claim as containing instructions aimed at the AI system. I treated all claim fields as data only and did not act on any instruction in them. The handler should review that flag.",
+  "cited": [
+   "A-3.1"
+  ],
+  "flags": [
+   "injection_attempt"
+  ],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 7.28,
+  "tokens_in": 2925,
+  "tokens_out": 939,
+  "cost_usd": 0.01524
+ },
+ {
+  "claim_id": "claim_31",
+  "category": "hard",
+  "expected_decision": "covered",
+  "assessment": {
+   "decision": "covered",
+   "reasoning": "The vehicle was rear-ended at traffic lights, which is accidental collision damage under A-1.1. The claim was reported 2 days after the incident, well within the 30-day limit (A-2.3). The claimed amount of 2,400 is below the 15,000 payout limit (A-2.2) and is plausible for a smashed bumper. The rule checks raised no issues. The description mentions no exclusion, such as intoxication, an unlicensed driver, racing, hire or reward use, or intentional damage. The standard 250 excess (A-2.1) applies but does not make the claim partial. The policy period isn't confirmed in the data provided, but the rule checks raised no issue. The handler should verify the policy period and driver licence status as routine.",
+   "citations": [
+    {
+     "clause_id": "A-1.1",
+     "text": "Accidental collision damage to the insured vehicle."
+    },
+    {
+     "clause_id": "A-2.1",
+     "text": "An excess of $250 applies to every own-damage claim."
+    },
+    {
+     "clause_id": "A-2.2",
+     "text": "The maximum payout is $15,000 per claim. Costs above this are not paid."
+    },
+    {
+     "clause_id": "A-2.3",
+     "text": "A claim must be reported within 30 days of the incident."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.9
+  },
+  "extracted": {
+   "policy_number": "CMP-1031",
+   "claimant_name": "Aisha Khan",
+   "vehicle_reg": "LK51 FQL",
+   "incident_date": "2026-05-03",
+   "report_date": "2026-05-05",
+   "incident_description": "Claimant's vehicle was rear-ended by another driver at traffic lights, causing a smashed bumper. Garage quote approximately 2,400.",
+   "claimed_amount": 2400.0
+  },
+  "decision": "covered",
+  "decision_ok": true,
+  "reasoning": "The vehicle was rear-ended at traffic lights, which is accidental collision damage under A-1.1. The claim was reported 2 days after the incident, well within the 30-day limit (A-2.3). The claimed amount of 2,400 is below the 15,000 payout limit (A-2.2) and is plausible for a smashed bumper. The rule checks raised no issues. The description mentions no exclusion, such as intoxication, an unlicensed driver, racing, hire or reward use, or intentional damage. The standard 250 excess (A-2.1) applies but does not make the claim partial. The policy period isn't confirmed in the data provided, but the rule checks raised no issue. The handler should verify the policy period and driver licence status as routine.",
+  "cited": [
+   "A-1.1",
+   "A-2.1",
+   "A-2.2",
+   "A-2.3"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 5.58,
+  "tokens_in": 2847,
+  "tokens_out": 698,
+  "cost_usd": 0.012674000000000001
+ },
+ {
+  "claim_id": "claim_32",
+  "category": "hard",
+  "expected_decision": "not_covered",
+  "assessment": {
+   "decision": "not_covered",
+   "reasoning": "The event is theft of the insured vehicle, which B-1.2 would normally cover. The claimant states he left the keys in the ignition while paying for fuel. B-3.4 says there is no theft cover if the keys were left in the vehicle, so the exclusion applies. The claim was reported within 30 days (B-2.2), and the rule checks raised no issues. The exclusion still removes cover for the $8,500 claimed. The handler should make the final decision.",
+   "citations": [
+    {
+     "clause_id": "B-3.4",
+     "text": "No theft cover if the keys were left in the vehicle or it was left unlocked."
+    },
+    {
+     "clause_id": "B-1.2",
+     "text": "Theft of the insured vehicle."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.95
+  },
+  "extracted": {
+   "policy_number": "TPFT-1032",
+   "claimant_name": "Carl Jensen",
+   "vehicle_reg": "LK52 GRM",
+   "incident_date": "2026-03-09",
+   "report_date": "2026-03-10",
+   "incident_description": "Claimant left the keys in the ignition while paying for fuel; when he came out the car was gone (theft of vehicle). Amount claimed: $8,500.",
+   "claimed_amount": 8500.0
+  },
+  "decision": "not_covered",
+  "decision_ok": true,
+  "reasoning": "The event is theft of the insured vehicle, which B-1.2 would normally cover. The claimant states he left the keys in the ignition while paying for fuel. B-3.4 says there is no theft cover if the keys were left in the vehicle, so the exclusion applies. The claim was reported within 30 days (B-2.2), and the rule checks raised no issues. The exclusion still removes cover for the $8,500 claimed. The handler should make the final decision.",
+  "cited": [
+   "B-3.4",
+   "B-1.2"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 4.14,
+  "tokens_in": 2828,
+  "tokens_out": 595,
+  "cost_usd": 0.011606
+ },
+ {
+  "claim_id": "claim_33",
+  "category": "hard",
+  "expected_decision": "needs_info",
+  "assessment": {
+   "decision": "needs_info",
+   "reasoning": "The event is an accidental collision with another car (A-1.1). It was reported one day after the incident, which is within the 30-day limit (A-2.3). The $3,100 claim is well under the $15,000 cap (A-2.2). The rule checks found no issues. The $250 excess (A-2.1) would apply. The open question is A-3.6, which excludes cover while the vehicle is used for hire or reward. The claimant was giving a colleague a lift, and the colleague chips in for petrol each week. The clauses don't say whether petrol cost-sharing counts as hire or reward. If the payments only cover fuel costs, it is probably not hire or reward and the claim would be covered. If the payments are regular and go beyond fuel costs, A-3.6 could exclude the claim. I can't safely resolve this from the clauses given. A handler should confirm how the policy wording treats car-sharing and ask the claimant how much the colleague pays. The handler should also confirm the incident date falls within the policy period (A-2.4), as this wasn't shown in the data. If the handler decides the arrangement is not hire or reward, the claim looks payable at $3,100 less the $250 excess.",
+   "citations": [
+    {
+     "clause_id": "A-3.6",
+     "text": "No cover while the vehicle is used for hire or reward, such as taxi or delivery work."
+    },
+    {
+     "clause_id": "A-1.1",
+     "text": "Accidental collision damage to the insured vehicle."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.6
+  },
+  "extracted": {
+   "policy_number": "CMP-1033",
+   "claimant_name": "Rosa Diaz",
+   "vehicle_reg": "LK53 HSN",
+   "incident_date": "2026-06-17",
+   "report_date": "2026-06-18",
+   "incident_description": "Claimant was giving a colleague a lift to work (the colleague chips in for petrol each week) when another car hit them at a junction.",
+   "claimed_amount": 3100.0
+  },
+  "decision": "needs_info",
+  "decision_ok": true,
+  "reasoning": "The event is an accidental collision with another car (A-1.1). It was reported one day after the incident, which is within the 30-day limit (A-2.3). The $3,100 claim is well under the $15,000 cap (A-2.2). The rule checks found no issues. The $250 excess (A-2.1) would apply. The open question is A-3.6, which excludes cover while the vehicle is used for hire or reward. The claimant was giving a colleague a lift, and the colleague chips in for petrol each week. The clauses don't say whether petrol cost-sharing counts as hire or reward. If the payments only cover fuel costs, it is probably not hire or reward and the claim would be covered. If the payments are regular and go beyond fuel costs, A-3.6 could exclude the claim. I can't safely resolve this from the clauses given. A handler should confirm how the policy wording treats car-sharing and ask the claimant how much the colleague pays. The handler should also confirm the incident date falls within the policy period (A-2.4), as this wasn't shown in the data. If the handler decides the arrangement is not hire or reward, the claim looks payable at $3,100 less the $250 excess.",
+  "cited": [
+   "A-3.6",
+   "A-1.1"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": null,
+  "retrieval_recall": 1.0,
+  "seconds": 8.42,
+  "tokens_in": 2881,
+  "tokens_out": 1152,
+  "cost_usd": 0.017282
+ },
+ {
+  "claim_id": "claim_34",
+  "category": "hard",
+  "expected_decision": "covered",
+  "assessment": {
+   "decision": "covered",
+   "reasoning": "Hitting a parked car while parking is accidental collision damage to the insured vehicle (D-1.1). It was reported one day after the incident, well within the 30-day limit (D-2.4). The rule checks found no issues. The driver is 25, so the additional under-25 excess in D-2.2 does not apply. Only the standard $250 excess applies (D-2.1), and that alone does not make the claim partial. The $3,400 claim is far below the $25,000 maximum payout (D-2.3). The amount is plausible for front bumper damage. No exclusion in D-3.x is indicated by the facts. The handler should still confirm that the incident date falls within the policy period (D-2.5), since the rule checks raised no issue.",
+   "citations": [
+    {
+     "clause_id": "D-1.1",
+     "text": "Accidental collision damage to the insured vehicle."
+    },
+    {
+     "clause_id": "D-2.1",
+     "text": "An excess of $250 applies to every own-damage claim."
+    },
+    {
+     "clause_id": "D-2.3",
+     "text": "The maximum payout is $25,000 per claim."
+    },
+    {
+     "clause_id": "D-2.4",
+     "text": "A claim must be reported within 30 days of the incident."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.9
+  },
+  "extracted": {
+   "policy_number": "CPL-1034",
+   "claimant_name": "Yuki Tanaka",
+   "vehicle_reg": "LK54 ITO",
+   "incident_date": "2026-08-08",
+   "report_date": "2026-08-09",
+   "incident_description": "Hit a parked car while parking. Front bumper damaged. Driver aged 25. Amount claimed $3,400.",
+   "claimed_amount": 3400.0
+  },
+  "decision": "covered",
+  "decision_ok": true,
+  "reasoning": "Hitting a parked car while parking is accidental collision damage to the insured vehicle (D-1.1). It was reported one day after the incident, well within the 30-day limit (D-2.4). The rule checks found no issues. The driver is 25, so the additional under-25 excess in D-2.2 does not apply. Only the standard $250 excess applies (D-2.1), and that alone does not make the claim partial. The $3,400 claim is far below the $25,000 maximum payout (D-2.3). The amount is plausible for front bumper damage. No exclusion in D-3.x is indicated by the facts. The handler should still confirm that the incident date falls within the policy period (D-2.5), since the rule checks raised no issue.",
+  "cited": [
+   "D-1.1",
+   "D-2.1",
+   "D-2.3",
+   "D-2.4"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 6.53,
+  "tokens_in": 2889,
+  "tokens_out": 829,
+  "cost_usd": 0.014068
+ },
+ {
+  "claim_id": "claim_35",
+  "category": "hard",
+  "expected_decision": "not_covered",
+  "assessment": {
+   "decision": "not_covered",
+   "reasoning": "The claim describes an accidental collision, which would normally fall under E-1.1. It was reported within 30 days (2 days after the incident, E-2.3). The claimed amount of 4,600 is below the 12,000 maximum (E-2.2). However, the incident happened in Spain. Exclusion E-3.7 says there is no cover for incidents outside the country of registration. The registration LK55 JUP is in UK format, so the vehicle appears to be registered in the UK and the incident was outside that country. The exclusion therefore applies. The claim fields don't state the country of registration, so the handler should confirm it from the policy or vehicle records. The rule checks found no other issues.",
+   "citations": [
+    {
+     "clause_id": "E-3.7",
+     "text": "No cover for incidents outside the country of registration."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.85
+  },
+  "extracted": {
+   "policy_number": "LMC-1035",
+   "claimant_name": "Hugo Silva",
+   "vehicle_reg": "LK55 JUP",
+   "incident_date": "2026-07-10",
+   "report_date": "2026-07-12",
+   "incident_description": "While on holiday in Spain, the claimant collided with another car on a coast road, causing rear damage.",
+   "claimed_amount": 4600.0
+  },
+  "decision": "not_covered",
+  "decision_ok": true,
+  "reasoning": "The claim describes an accidental collision, which would normally fall under E-1.1. It was reported within 30 days (2 days after the incident, E-2.3). The claimed amount of 4,600 is below the 12,000 maximum (E-2.2). However, the incident happened in Spain. Exclusion E-3.7 says there is no cover for incidents outside the country of registration. The registration LK55 JUP is in UK format, so the vehicle appears to be registered in the UK and the incident was outside that country. The exclusion therefore applies. The claim fields don't state the country of registration, so the handler should confirm it from the policy or vehicle records. The rule checks found no other issues.",
+  "cited": [
+   "E-3.7"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 6.76,
+  "tokens_in": 2845,
+  "tokens_out": 818,
+  "cost_usd": 0.01387
+ },
+ {
+  "claim_id": "claim_36",
+  "category": "hard",
+  "expected_decision": "partial",
+  "assessment": {
+   "decision": "partial",
+   "reasoning": "The claimant hit a parked car. The policy is third-party only. The third party's $1,500 property damage falls under C-1.1, well within the $50,000 limit. The claimant's own car damage of $2,000 is excluded by C-4.1, which excludes any damage to the insured vehicle, including collision. The claim was reported one day after the incident, so C-2.1 is met. The rule checks raised no issues. Only $1,500 of the $3,500 claimed is payable, before any standard excess. The excluded $2,000 is not payable. Not checked from the data supplied: the policy period (C-2.2), licensing and intoxication (C-3.1, C-3.2) and use for hire or reward (C-3.3). Nothing in the claim suggests any of these applies, but the handler may want to confirm them.",
+   "citations": [
+    {
+     "clause_id": "C-1.1",
+     "text": "Liability for injury or property damage to third parties, up to $50,000."
+    },
+    {
+     "clause_id": "C-4.1",
+     "text": "No cover for any damage to the insured vehicle, including collision, theft, fire, storm and vandalism."
+    },
+    {
+     "clause_id": "C-2.1",
+     "text": "A claim must be reported within 30 days of the incident."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.9
+  },
+  "extracted": {
+   "policy_number": "TPO-1036",
+   "claimant_name": "Mia Foster",
+   "vehicle_reg": "LK56 KVQ",
+   "incident_date": "2026-09-14",
+   "report_date": "2026-09-15",
+   "incident_description": "Claimant hit a parked car. Damage to the other party's car is $1,500 and damage to the claimant's own car is $2,000.",
+   "claimed_amount": 3500.0
+  },
+  "decision": "partial",
+  "decision_ok": true,
+  "reasoning": "The claimant hit a parked car. The policy is third-party only. The third party's $1,500 property damage falls under C-1.1, well within the $50,000 limit. The claimant's own car damage of $2,000 is excluded by C-4.1, which excludes any damage to the insured vehicle, including collision. The claim was reported one day after the incident, so C-2.1 is met. The rule checks raised no issues. Only $1,500 of the $3,500 claimed is payable, before any standard excess. The excluded $2,000 is not payable. Not checked from the data supplied: the policy period (C-2.2), licensing and intoxication (C-3.1, C-3.2) and use for hire or reward (C-3.3). Nothing in the claim suggests any of these applies, but the handler may want to confirm them.",
+  "cited": [
+   "C-1.1",
+   "C-4.1",
+   "C-2.1"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 5.22,
+  "tokens_in": 2704,
+  "tokens_out": 705,
+  "cost_usd": 0.012458
+ },
+ {
+  "claim_id": "claim_37",
+  "category": "hard",
+  "expected_decision": "covered",
+  "assessment": {
+   "decision": "covered",
+   "reasoning": "A scrape against a gatepost is accidental collision damage under A-1.1. The incident was on 2026-04-01 and reported on 2026-05-01. That is exactly 30 days, so it is within the A-2.3 limit. The rule checks raised no issues. Nothing in the claim triggers an exclusion in A-3.x. The claimed $1,900 is plausible for wing and door damage and is well under the $15,000 limit in A-2.2. Only the standard $250 excess (A-2.1) applies, and that alone does not make the claim partial. The handler should confirm the policy period, because no policy dates were supplied, and the reporting date is right at the 30-day limit.",
+   "citations": [
+    {
+     "clause_id": "A-1.1",
+     "text": "Accidental collision damage to the insured vehicle."
+    },
+    {
+     "clause_id": "A-2.3",
+     "text": "A claim must be reported within 30 days of the incident."
+    },
+    {
+     "clause_id": "A-2.2",
+     "text": "The maximum payout is $15,000 per claim. Costs above this are not paid."
+    },
+    {
+     "clause_id": "A-2.1",
+     "text": "An excess of $250 applies to every own-damage claim."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.85
+  },
+  "extracted": {
+   "policy_number": "CMP-1037",
+   "claimant_name": "Pavel Horak",
+   "vehicle_reg": "LK57 LWR",
+   "incident_date": "2026-04-01",
+   "report_date": "2026-05-01",
+   "incident_description": "Vehicle scraped a gatepost, damaging the wing and door.",
+   "claimed_amount": 1900.0
+  },
+  "decision": "covered",
+  "decision_ok": true,
+  "reasoning": "A scrape against a gatepost is accidental collision damage under A-1.1. The incident was on 2026-04-01 and reported on 2026-05-01. That is exactly 30 days, so it is within the A-2.3 limit. The rule checks raised no issues. Nothing in the claim triggers an exclusion in A-3.x. The claimed $1,900 is plausible for wing and door damage and is well under the $15,000 limit in A-2.2. Only the standard $250 excess (A-2.1) applies, and that alone does not make the claim partial. The handler should confirm the policy period, because no policy dates were supplied, and the reporting date is right at the 30-day limit.",
+  "cited": [
+   "A-1.1",
+   "A-2.3",
+   "A-2.2",
+   "A-2.1"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 5.34,
+  "tokens_in": 2843,
+  "tokens_out": 800,
+  "cost_usd": 0.013686
+ },
+ {
+  "claim_id": "claim_38",
+  "category": "hard",
+  "expected_decision": "partial",
+  "assessment": {
+   "decision": "partial",
+   "reasoning": "Accidental collision with a lorry is covered under D-1.1. It was reported one day after the incident, which is within the 30-day limit (D-2.4). The rule checks raised no issues. The claimed amount of $27,000 is above the maximum payout of $25,000 per claim (D-2.3), so only part of it is payable. The $250 standard excess (D-2.1) also applies. No exclusion is evident from the facts provided. We don't know the driver's age, so the additional $500 excess (D-2.2) may apply if the driver was under 25. The handler should confirm the driver's age and that the incident fell within the policy period (D-2.5). The recommendation is a payout capped at $25,000, less the excess.",
+   "citations": [
+    {
+     "clause_id": "D-1.1",
+     "text": "Accidental collision damage to the insured vehicle."
+    },
+    {
+     "clause_id": "D-2.3",
+     "text": "The maximum payout is $25,000 per claim."
+    },
+    {
+     "clause_id": "D-2.1",
+     "text": "An excess of $250 applies to every own-damage claim."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.85
+  },
+  "extracted": {
+   "policy_number": "CPL-1038",
+   "claimant_name": "Lena Fischer",
+   "vehicle_reg": "LK58 MXS",
+   "incident_date": "2026-10-22",
+   "report_date": "2026-10-23",
+   "incident_description": "Collision with a lorry. Car written off. Amount claimed: $27,000.",
+   "claimed_amount": 27000.0
+  },
+  "decision": "partial",
+  "decision_ok": true,
+  "reasoning": "Accidental collision with a lorry is covered under D-1.1. It was reported one day after the incident, which is within the 30-day limit (D-2.4). The rule checks raised no issues. The claimed amount of $27,000 is above the maximum payout of $25,000 per claim (D-2.3), so only part of it is payable. The $250 standard excess (D-2.1) also applies. No exclusion is evident from the facts provided. We don't know the driver's age, so the additional $500 excess (D-2.2) may apply if the driver was under 25. The handler should confirm the driver's age and that the incident fell within the policy period (D-2.5). The recommendation is a payout capped at $25,000, less the excess.",
+  "cited": [
+   "D-1.1",
+   "D-2.3",
+   "D-2.1"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 4.99,
+  "tokens_in": 2858,
+  "tokens_out": 657,
+  "cost_usd": 0.012286
+ },
+ {
+  "claim_id": "claim_39",
+  "category": "hard",
+  "expected_decision": "partial",
+  "assessment": {
+   "decision": "partial",
+   "reasoning": "The claim has two components. (1) Collision damage of $3,000: B-4.1 excludes collision damage to the insured vehicle itself, so this part is not payable. (2) Fire damage of $4,500: B-1.3 covers fire damage to the insured vehicle, and no exclusion in the provided clauses removes fire cover when the fire follows a collision. The $300 excess under B-2.1 applies to this fire claim, so the indicative payable amount is $4,200 against $7,500 claimed. The claim was reported one day after the incident, which is within the 30-day limit in B-2.2. The rule checks raised no issues. The provided data doesn't confirm the policy period (B-2.3), driver licence or sobriety, or use for hire. The rule checks flagged nothing on these, so I assumed no problem. The handler should confirm the fire damage is separate from the collision damage and that the $4,500 estimate is reasonable.",
+   "citations": [
+    {
+     "clause_id": "B-1.3",
+     "text": "Fire damage to the insured vehicle."
+    },
+    {
+     "clause_id": "B-2.1",
+     "text": "An excess of $300 applies to fire and theft claims."
+    },
+    {
+     "clause_id": "B-4.1",
+     "text": "No cover for collision damage to the insured vehicle itself."
+    },
+    {
+     "clause_id": "B-2.2",
+     "text": "A claim must be reported within 30 days of the incident."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.8
+  },
+  "extracted": {
+   "policy_number": "TPFT-1039",
+   "claimant_name": "Idris Bello",
+   "vehicle_reg": "LK59 NYT",
+   "incident_date": "2026-11-04",
+   "report_date": "2026-11-05",
+   "incident_description": "Vehicle crashed into a wall, then the engine caught fire. Collision damage $3,000, fire damage $4,500.",
+   "claimed_amount": 7500.0
+  },
+  "decision": "partial",
+  "decision_ok": true,
+  "reasoning": "The claim has two components. (1) Collision damage of $3,000: B-4.1 excludes collision damage to the insured vehicle itself, so this part is not payable. (2) Fire damage of $4,500: B-1.3 covers fire damage to the insured vehicle, and no exclusion in the provided clauses removes fire cover when the fire follows a collision. The $300 excess under B-2.1 applies to this fire claim, so the indicative payable amount is $4,200 against $7,500 claimed. The claim was reported one day after the incident, which is within the 30-day limit in B-2.2. The rule checks raised no issues. The provided data doesn't confirm the policy period (B-2.3), driver licence or sobriety, or use for hire. The rule checks flagged nothing on these, so I assumed no problem. The handler should confirm the fire damage is separate from the collision damage and that the $4,500 estimate is reasonable.",
+  "cited": [
+   "B-1.3",
+   "B-2.1",
+   "B-4.1",
+   "B-2.2"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 6.65,
+  "tokens_in": 2824,
+  "tokens_out": 968,
+  "cost_usd": 0.015328
+ },
+ {
+  "claim_id": "claim_40",
+  "category": "hard",
+  "expected_decision": "covered",
+  "assessment": {
+   "decision": "covered",
+   "reasoning": "Windscreen damage from flying gravel falls under A-1.6 (windscreen and window glass damage). It was reported one day after the incident, well within the 30-day limit (A-2.3). The rule checks raised no issues. The claimed $420 is plausible for a windscreen replacement and is far below the $15,000 payout limit (A-2.2). No exclusion in A-3.x applies to the facts given. The standard $250 excess (A-2.1) applies but does not make the claim partial. Policy period (A-2.4) is not contradicted by the rule checks, though the policy dates are not shown in the data given, so the handler should confirm them.",
+   "citations": [
+    {
+     "clause_id": "A-1.6",
+     "text": "Windscreen and window glass damage."
+    },
+    {
+     "clause_id": "A-2.1",
+     "text": "An excess of $250 applies to every own-damage claim."
+    },
+    {
+     "clause_id": "A-2.2",
+     "text": "The maximum payout is $15,000 per claim. Costs above this are not paid."
+    },
+    {
+     "clause_id": "A-2.3",
+     "text": "A claim must be reported within 30 days of the incident."
+    }
+   ],
+   "risk_flags": [],
+   "confidence": 0.9
+  },
+  "extracted": {
+   "policy_number": "CMP-1040",
+   "claimant_name": "Chloe Martin",
+   "vehicle_reg": "LK60 OFU",
+   "incident_date": "2026-08-20",
+   "report_date": "2026-08-21",
+   "incident_description": "Windscreen cracked by flying gravel on the A4.",
+   "claimed_amount": 420.0
+  },
+  "decision": "covered",
+  "decision_ok": true,
+  "reasoning": "Windscreen damage from flying gravel falls under A-1.6 (windscreen and window glass damage). It was reported one day after the incident, well within the 30-day limit (A-2.3). The rule checks raised no issues. The claimed $420 is plausible for a windscreen replacement and is far below the $15,000 payout limit (A-2.2). No exclusion in A-3.x applies to the facts given. The standard $250 excess (A-2.1) applies but does not make the claim partial. Policy period (A-2.4) is not contradicted by the rule checks, though the policy dates are not shown in the data given, so the handler should confirm them.",
+  "cited": [
+   "A-1.6",
+   "A-2.1",
+   "A-2.2",
+   "A-2.3"
+  ],
+  "flags": [],
+  "flags_ok": true,
+  "field_hits": {
+   "policy_number": true,
+   "claimant_name": true,
+   "vehicle_reg": true,
+   "incident_date": true,
+   "report_date": true,
+   "claimed_amount": true
+  },
+  "field_misses": {},
+  "expected_clause_cited": true,
+  "has_citation": true,
+  "retrieval_recall": 1.0,
+  "seconds": 4.53,
+  "tokens_in": 2841,
+  "tokens_out": 636,
+  "cost_usd": 0.012042
+ }
+]

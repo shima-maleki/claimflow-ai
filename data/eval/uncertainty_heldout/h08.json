@@ -1,0 +1,30 @@
+{
+  "claim_id": "uncertainty_heldout_h08",
+  "category": "ambiguous",
+  "raw_text": "Claim report. Policyholder Tomas Novak holds policy CMP-2108 for vehicle LK48 CNS. Incident date: 19 September 2026. The car was stolen from outside my house overnight. I cannot remember whether I locked it. Reported on 20 September 2026. Estimated cost: $9,000.",
+  "expected": {
+    "policy_number": "CMP-2108",
+    "claimant_name": "Tomas Novak",
+    "vehicle_reg": "LK48 CNS",
+    "incident_date": "2026-09-19",
+    "report_date": "2026-09-20",
+    "incident_description": "The car was stolen from outside my house overnight. I cannot remember whether I locked it.",
+    "claimed_amount": 9000.0
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [
+    "A-3.7"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": "theft_security_unclear",
+  "info_keywords": [
+    "lock",
+    "key",
+    "ignition",
+    "cctv",
+    "police",
+    "remember",
+    "unlocked"
+  ],
+  "rationale": "A-3.7 removes theft cover if the car was left unlocked; this is unknown."
+}

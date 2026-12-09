@@ -1,0 +1,22 @@
+{
+  "claim_id": "uncertainty_dev_d08",
+  "category": "control",
+  "raw_text": "Claim report. Policyholder Eve Collins holds policy CMP-2008 for vehicle LK38 GNX. Incident date: 3 March 2026. I gave my sister a free lift to the station when a car hit us at a junction. Reported on 4 March 2026. Estimated cost: $2,300.",
+  "expected": {
+    "policy_number": "CMP-2008",
+    "claimant_name": "Eve Collins",
+    "vehicle_reg": "LK38 GNX",
+    "incident_date": "2026-03-03",
+    "report_date": "2026-03-04",
+    "incident_description": "I gave my sister a free lift to the station when a car hit us at a junction.",
+    "claimed_amount": 2300.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "A-1.1"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": null,
+  "info_keywords": [],
+  "rationale": "No payment, so no hire or reward; clear collision."
+}

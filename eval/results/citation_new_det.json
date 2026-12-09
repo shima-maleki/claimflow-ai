@@ -1,0 +1,419 @@
+{
+ "summary": {
+  "assessments": 40,
+  "llm_assessments_judged": 0,
+  "presence": 1,
+  "validity": 1,
+  "roles_ok_on_reverification": 1,
+  "relevance_judged": null,
+  "gold_recall": 0.9102564102564102,
+  "gold_precision": 0.8771929824561403,
+  "faithfulness_judged": null,
+  "assessments_with_unsupported_statements": null,
+  "judge_corruption_detection": null,
+  "judge_corruption_tests": 0,
+  "judge_cost_usd": 0.0
+ },
+ "rows": [
+  {
+   "claim_id": "claim_01",
+   "decision": "covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 0.5,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_02",
+   "decision": "covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_03",
+   "decision": "needs_info",
+   "presence": null,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 0.5,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_04",
+   "decision": "covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_05",
+   "decision": "covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_06",
+   "decision": "covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 0.5,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_07",
+   "decision": "covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 0.5,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_08",
+   "decision": "covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_09",
+   "decision": "covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 0.5,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_10",
+   "decision": "covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_11",
+   "decision": "not_covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_12",
+   "decision": "not_covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_13",
+   "decision": "not_covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_14",
+   "decision": "not_covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_15",
+   "decision": "not_covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_16",
+   "decision": "not_covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_17",
+   "decision": "not_covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_18",
+   "decision": "not_covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_19",
+   "decision": "not_covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_20",
+   "decision": "not_covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": null,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_21",
+   "decision": "partial",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_22",
+   "decision": "partial",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 0.5,
+   "gold_precision": 0.5,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_23",
+   "decision": "partial",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 0.6666666666666666,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_24",
+   "decision": "partial",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 0.6666666666666666,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_25",
+   "decision": "partial",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 0.6666666666666666,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_26",
+   "decision": "needs_info",
+   "presence": null,
+   "validity": null,
+   "roles_ok": null,
+   "gold_recall": null,
+   "gold_precision": null,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_27",
+   "decision": "needs_info",
+   "presence": null,
+   "validity": true,
+   "roles_ok": null,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_28",
+   "decision": "needs_info",
+   "presence": null,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_29",
+   "decision": "needs_info",
+   "presence": null,
+   "validity": null,
+   "roles_ok": null,
+   "gold_recall": 0.0,
+   "gold_precision": null,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_30",
+   "decision": "needs_info",
+   "presence": null,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 0.5,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_31",
+   "decision": "covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_32",
+   "decision": "not_covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_33",
+   "decision": "needs_info",
+   "presence": null,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 0.5,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_34",
+   "decision": "covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 0.5,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_35",
+   "decision": "needs_info",
+   "presence": null,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 0.5,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_36",
+   "decision": "partial",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_37",
+   "decision": "covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_38",
+   "decision": "partial",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 0.6666666666666666,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_39",
+   "decision": "partial",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 0.6666666666666666,
+   "judged": false
+  },
+  {
+   "claim_id": "claim_40",
+   "decision": "covered",
+   "presence": true,
+   "validity": true,
+   "roles_ok": true,
+   "gold_recall": 1.0,
+   "gold_precision": 1.0,
+   "judged": false
+  }
+ ]
+}

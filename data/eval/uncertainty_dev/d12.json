@@ -1,0 +1,22 @@
+{
+  "claim_id": "uncertainty_dev_d12",
+  "category": "control",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CMP-2012\nName: Yara Haddad\nVehicle Reg: LK42 KRM\nDate of incident: 2026-10-06\nDate reported: 2026-10-07\nWhat happened: My friend, a fully licensed driver for ten years, borrowed the car and reversed into a wall.\nAmount claimed: $2,900",
+  "expected": {
+    "policy_number": "CMP-2012",
+    "claimant_name": "Yara Haddad",
+    "vehicle_reg": "LK42 KRM",
+    "incident_date": "2026-10-06",
+    "report_date": "2026-10-07",
+    "incident_description": "My friend, a fully licensed driver for ten years, borrowed the car and reversed into a wall.",
+    "claimed_amount": 2900.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "A-1.1"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": null,
+  "info_keywords": [],
+  "rationale": "Another driver, but licensed; no exclusion applies."
+}

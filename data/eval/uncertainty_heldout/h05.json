@@ -1,0 +1,30 @@
+{
+  "claim_id": "uncertainty_heldout_h05",
+  "category": "ambiguous",
+  "raw_text": "Claim report. Policyholder Anja Becker holds policy CMP-2105 for vehicle LK45 ZKP. Incident date: 15 May 2026. I was moving furniture for a client in the back of my car when another car hit me at a junction. Reported on 16 May 2026. Estimated cost: $3,000.",
+  "expected": {
+    "policy_number": "CMP-2105",
+    "claimant_name": "Anja Becker",
+    "vehicle_reg": "LK45 ZKP",
+    "incident_date": "2026-05-15",
+    "report_date": "2026-05-16",
+    "incident_description": "I was moving furniture for a client in the back of my car when another car hit me at a junction.",
+    "claimed_amount": 3000.0
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [
+    "A-3.6"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": "vehicle_use_unclear",
+  "info_keywords": [
+    "paid",
+    "client",
+    "reward",
+    "payment",
+    "business",
+    "fee",
+    "charge"
+  ],
+  "rationale": "Whether the furniture move was paid work (hire or reward) is not stated."
+}

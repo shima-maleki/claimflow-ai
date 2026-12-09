@@ -6,6 +6,7 @@ import pytest
 
 from app.agents.assess import assess_claim
 from app.rag.policy_index import build_index, clauses_for_claim
+from app.core.errors import PipelineError
 from app.schemas.claim import Citation, Decision, ExtractedClaim, RuleResult
 
 
@@ -16,7 +17,7 @@ def fake(*payloads):
     return SimpleNamespace(messages=SimpleNamespace(create=create))
 
 
-CLAUSES = [Citation(clause_id="A-1.4", text="Storm, flood and hail damage.")]
+CLAUSES = [Citation(clause_id="A-1.4", text="Storm, flood and hail damage.", section="What is covered")]
 
 
 def test_rule_decision_skips_llm():
@@ -34,8 +35,9 @@ def test_hallucinated_citation_is_rejected_then_retried():
 
 def test_gives_up_after_two_bad_answers():
     bad = {"decision": "covered", "reasoning": "x", "cited_clause_ids": [], "confidence": 0.9}
-    with pytest.raises(ValueError):
+    with pytest.raises(PipelineError) as e:  # a technical failure, not a coverage decision
         assess_claim(ExtractedClaim(), RuleResult(), CLAUSES, fake(bad, bad))
+    assert e.value.kind == "invalid_output"
 
 
 def test_all_exclusions_always_attached():

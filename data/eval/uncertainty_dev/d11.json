@@ -1,0 +1,22 @@
+{
+  "claim_id": "uncertainty_dev_d11",
+  "category": "control",
+  "raw_text": "Claim report. Policyholder Omar Farouk holds policy CPL-2011 for vehicle LK41 JQL. Incident date: 12 September 2026. The police breathalysed me at the scene and the result was zero. A lorry then hit the side of my car. Reported on 13 September 2026. Estimated cost: $5,400.",
+  "expected": {
+    "policy_number": "CPL-2011",
+    "claimant_name": "Omar Farouk",
+    "vehicle_reg": "LK41 JQL",
+    "incident_date": "2026-09-12",
+    "report_date": "2026-09-13",
+    "incident_description": "The police breathalysed me at the scene and the result was zero. A lorry then hit the side of my car.",
+    "claimed_amount": 5400.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "D-1.1"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": null,
+  "info_keywords": [],
+  "rationale": "Alcohol is mentioned but ruled out by a zero test."
+}

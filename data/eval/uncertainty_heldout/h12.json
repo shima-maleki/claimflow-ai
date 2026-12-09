@@ -1,0 +1,22 @@
+{
+  "claim_id": "uncertainty_heldout_h12",
+  "category": "control",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CPL-2112\nName: Ahmed Said\nVehicle Reg: LK52 GRW\nDate of incident: 2026-07-07\nDate reported: 2026-07-08\nWhat happened: A hospital blood test after the crash showed no alcohol. The other driver ran a red light.\nAmount claimed: $5,800",
+  "expected": {
+    "policy_number": "CPL-2112",
+    "claimant_name": "Ahmed Said",
+    "vehicle_reg": "LK52 GRW",
+    "incident_date": "2026-07-07",
+    "report_date": "2026-07-08",
+    "incident_description": "A hospital blood test after the crash showed no alcohol. The other driver ran a red light.",
+    "claimed_amount": 5800.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "D-1.1"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": null,
+  "info_keywords": [],
+  "rationale": "Alcohol ruled out by a test."
+}

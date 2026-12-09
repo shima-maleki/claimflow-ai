@@ -1,0 +1,22 @@
+{
+  "claim_id": "uncertainty_heldout_h10",
+  "category": "control",
+  "raw_text": "Subject: Claim for my car\n\nHi, I'm Hugo Lambert (policy CMP-2110, car LK50 EPU). On 16 April 2026: The garage confirmed the engine failed due to wear and tear and I am claiming for a replacement. I'm reporting this on 17 April 2026 and would like to claim $5,200.\n\nThanks,\nHugo Lambert",
+  "expected": {
+    "policy_number": "CMP-2110",
+    "claimant_name": "Hugo Lambert",
+    "vehicle_reg": "LK50 EPU",
+    "incident_date": "2026-04-16",
+    "report_date": "2026-04-17",
+    "incident_description": "The garage confirmed the engine failed due to wear and tear and I am claiming for a replacement.",
+    "claimed_amount": 5200.0
+  },
+  "expected_decision": "not_covered",
+  "expected_clauses": [
+    "A-3.4"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": null,
+  "info_keywords": [],
+  "rationale": "Wear and tear and breakdown are clearly excluded."
+}

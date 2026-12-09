@@ -1,0 +1,32 @@
+{
+  "claim_id": "uncertainty_heldout_h07",
+  "category": "ambiguous",
+  "raw_text": "Subject: Claim for my car\n\nHi, I'm Clara Dupont (policy CMP-2107, car LK47 BMR). On 28 July 2026: Rear bumper damage is claimed at $2,800. The garage says some of that comes from an earlier scrape but did not say how much. I'm reporting this on 28 July 2026 and would like to claim $2,800.\n\nThanks,\nClara Dupont",
+  "expected": {
+    "policy_number": "CMP-2107",
+    "claimant_name": "Clara Dupont",
+    "vehicle_reg": "LK47 BMR",
+    "incident_date": "2026-07-28",
+    "report_date": "2026-07-28",
+    "incident_description": "Rear bumper damage is claimed at $2,800. The garage says some of that comes from an earlier scrape but did not say how much.",
+    "claimed_amount": 2800.0
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [
+    "A-1.1"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": "prior_damage_split",
+  "info_keywords": [
+    "breakdown",
+    "itemis",
+    "invoice",
+    "previous",
+    "earlier",
+    "existing",
+    "split",
+    "garage",
+    "portion"
+  ],
+  "rationale": "Only the damage from this incident is covered; the split is unknown."
+}

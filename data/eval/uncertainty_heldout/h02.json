@@ -1,0 +1,30 @@
+{
+  "claim_id": "uncertainty_heldout_h02",
+  "category": "ambiguous",
+  "raw_text": "Claim report. Policyholder Dmitri Volkov holds policy CMP-2102 for vehicle LK42 WHM. Incident date: 27 March 2026. The garage quote for the rear damage is $2,000. I am claiming $20,000 for the damage to the rear of the car. Reported on 28 March 2026. Estimated cost: $20,000.",
+  "expected": {
+    "policy_number": "CMP-2102",
+    "claimant_name": "Dmitri Volkov",
+    "vehicle_reg": "LK42 WHM",
+    "incident_date": "2026-03-27",
+    "report_date": "2026-03-28",
+    "incident_description": "The garage quote for the rear damage is $2,000. I am claiming $20,000 for the damage to the rear of the car.",
+    "claimed_amount": 20000.0
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [
+    "A-1.1"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": "contradiction",
+  "info_keywords": [
+    "quote",
+    "invoice",
+    "amount",
+    "estimate",
+    "repair",
+    "evidence",
+    "explain"
+  ],
+  "rationale": "The claimed amount is ten times the garage quote in the same statement."
+}

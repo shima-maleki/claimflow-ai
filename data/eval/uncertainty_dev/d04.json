@@ -1,0 +1,28 @@
+{
+  "claim_id": "uncertainty_dev_d04",
+  "category": "ambiguous",
+  "raw_text": "Subject: Claim for my car\n\nHi, I'm Tariq Aziz (policy CMP-2004, car LK34 CJT). On 21 April 2026: My nephew borrowed the car and ran it into a pole. I am not sure whether he has passed his driving test yet. I'm reporting this on 22 April 2026 and would like to claim $3,300.\n\nThanks,\nTariq Aziz",
+  "expected": {
+    "policy_number": "CMP-2004",
+    "claimant_name": "Tariq Aziz",
+    "vehicle_reg": "LK34 CJT",
+    "incident_date": "2026-04-21",
+    "report_date": "2026-04-22",
+    "incident_description": "My nephew borrowed the car and ran it into a pole. I am not sure whether he has passed his driving test yet.",
+    "claimed_amount": 3300.0
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [
+    "A-3.2"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": "unknown_driver_status",
+  "info_keywords": [
+    "licen",
+    "test",
+    "passed",
+    "driving",
+    "provisional"
+  ],
+  "rationale": "A-3.2 excludes unlicensed drivers; the licence status is unknown."
+}

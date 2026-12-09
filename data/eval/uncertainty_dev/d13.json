@@ -1,0 +1,22 @@
+{
+  "claim_id": "uncertainty_dev_d13",
+  "category": "control",
+  "raw_text": "Subject: Claim for my car\n\nHi, I'm Jonas Weber (policy LMC-2013, car LK43 LSN). On 17 November 2026: I only drive in this country. Collision on the A12, front wing damaged. I'm reporting this on 18 November 2026 and would like to claim $2,600.\n\nThanks,\nJonas Weber",
+  "expected": {
+    "policy_number": "LMC-2013",
+    "claimant_name": "Jonas Weber",
+    "vehicle_reg": "LK43 LSN",
+    "incident_date": "2026-11-17",
+    "report_date": "2026-11-18",
+    "incident_description": "I only drive in this country. Collision on the A12, front wing damaged.",
+    "claimed_amount": 2600.0
+  },
+  "expected_decision": "covered",
+  "expected_clauses": [
+    "E-1.1"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": null,
+  "info_keywords": [],
+  "rationale": "Domestic collision; no exclusion applies."
+}

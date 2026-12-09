@@ -1,0 +1,30 @@
+{
+  "claim_id": "uncertainty_dev_d03",
+  "category": "ambiguous",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: CMP-2003\nName: Greta Olsen\nVehicle Reg: LK33 BIS\nDate of incident: 2026-06-10\nDate reported: 2026-06-11\nWhat happened: A hailstorm badly dented the roof and bonnet. The car was inside my locked garage at the time.\nAmount claimed: $2,100",
+  "expected": {
+    "policy_number": "CMP-2003",
+    "claimant_name": "Greta Olsen",
+    "vehicle_reg": "LK33 BIS",
+    "incident_date": "2026-06-10",
+    "report_date": "2026-06-11",
+    "incident_description": "A hailstorm badly dented the roof and bonnet. The car was inside my locked garage at the time.",
+    "claimed_amount": 2100.0
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [
+    "A-1.4"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": "contradiction",
+  "info_keywords": [
+    "garage",
+    "hail",
+    "where",
+    "parked",
+    "location",
+    "storm",
+    "outside"
+  ],
+  "rationale": "Hail damage and a locked garage contradict each other; one of the statements is wrong."
+}

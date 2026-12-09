@@ -1,0 +1,671 @@
+{
+ "summary": {
+  "claims": 13,
+  "runs_per_claim": 3,
+  "decision_accuracy": 0.9743589743589743,
+  "ambiguous_needs_info_recall": 0.9523809523809523,
+  "unsupported_decision_rate": 0.047619047619047616,
+  "control_accuracy": 1,
+  "false_needs_info_rate": 0,
+  "technical_failures": 0,
+  "mean_majority_agreement": 0.9743589743589743,
+  "unanimous_claims": 12,
+  "flip_flop_claims": [
+   "uncertainty_dev_d03"
+  ],
+  "needs_info_with_missing_info_list": 1,
+  "missing_info_mentions_expected_topic": 1,
+  "expected_topic_anywhere_in_output": 1,
+  "mean_confidence_when_right": 0.8152631578947368,
+  "mean_confidence_when_wrong": 0.7,
+  "verification_pass_rate": 1,
+  "avg_cost_per_claim_usd": 0.024335435897435895
+ },
+ "results": {
+  "uncertainty_dev_d01": [
+   {
+    "decision": "needs_info",
+    "confidence": 0.7,
+    "cited": [
+     "A-3.6"
+    ],
+    "reasoning": "The claim is a rear-end collision at the lights, reported one day after the incident. The amount is within the $15,000 limit (A-2.2). The reporting window is met (A-2.3). The claimant also mentions running a car-pool with two colleagues, who each pay $20 a week towards fuel. That brings the hire or reward exclusion (A-3.6) into play. The clause gives taxi and delivery work as examples. The claim does not say whether fuel-sharing contributions count as \"hire or reward\". It also does not say whether the car was being used for the car-pool when the collision happened. I can't assume either way, so A-3.6 is undetermined. A separate gap is that the clauses supplied list only theft, fire and storm/flood/hail as covered events (A-1.2 to A-1.4). None of them covers an accident or collision. The handler should confirm which clause gives accident cover, since the supplied set may be incomplete. No other exclusion is raised by the facts. I recommend the handler gets the answers below before deciding.",
+    "flags": [],
+    "missing_information": [
+     "Was the car being used for the car-pool (with colleagues on board or on a car-pool journey) when the collision happened?",
+     "Do the $20 weekly contributions only share fuel costs, or do they exceed actual costs or produce a profit for the claimant?",
+     "Is this an organised or regular paid arrangement, and does the claimant receive any other payment?",
+     "Which policy clause gives cover for accidental collision damage? The clauses supplied (A-1.2 to A-1.4) cover only theft, fire and storm/flood/hail."
+    ],
+    "verified": true,
+    "basis": "exclusion_undetermined"
+   },
+   {
+    "decision": "needs_info",
+    "confidence": 0.6,
+    "cited": [
+     "A-3.6"
+    ],
+    "reasoning": "The claim is a rear-end collision at the lights. It was reported one day after the incident, so A-2.3 is met. The excess is $250 and the claim is well under the $15,000 limit. The claimant also says she runs a car-pool with two colleagues who each contribute $20 a week towards fuel. That brings A-3.6 (no cover while the vehicle is used for hire or reward) into play. The claim does not say whether the contributions are only a share of fuel costs or are payment for carrying passengers. It also does not say whether the car was being used for the car-pool when it was hit. I can't resolve this without assuming facts, so A-3.6 is undetermined. No facts bring any other exclusion into play. The supplied cover clauses (A-1.2 to A-1.4) cover only theft, fire, and storm, flood and hail. None of them covers collision damage, and no collision cover clause was supplied. The handler should confirm that the policy gives accident or collision cover before any payment. The policy period (A-2.4) also can't be checked because no policy dates were given.",
+    "flags": [],
+    "missing_information": [
+     "Was the car being used for the car-pool (with the colleagues on board or on the way to collect them) when the collision happened?",
+     "Are the $20 weekly contributions a share of fuel costs only, or do they pay for the journey or make a profit for the claimant? How much does the claimant's own fuel cost each week?",
+     "Is there a collision or accident own-damage cover clause in the policy (A-1.1 or similar)? None was supplied.",
+     "What are the policy start and end dates, to confirm the incident fell within the policy period (A-2.4)?",
+     "Details of the other driver and the repair estimate supporting the $2,600 claim, to allow recovery from the at-fault party."
+    ],
+    "verified": true,
+    "basis": "exclusion_undetermined"
+   },
+   {
+    "decision": "needs_info",
+    "confidence": 0.6,
+    "cited": [
+     "A-3.6"
+    ],
+    "reasoning": "The claim is a rear-end collision by another car at the lights, reported one day after the incident and within the 30-day limit (A-2.3). The $2,600 claimed is under the $15,000 cap (A-2.2). Two things stop a recommendation either way. (1) The clauses supplied list cover only for theft, fire and explosion, and storm, flood and hail (A-1.2 to A-1.4). None of them mentions collision or accidental damage, and the numbering starts at A-1.2. I can't confirm from these clauses that a collision is covered, so the handler needs to check the full policy schedule. (2) The claimant says she runs a car-pool with two colleagues, each paying $20 a week towards fuel. That brings A-3.6 (hire or reward) into play. The claim doesn't say whether this is cost-sharing or a paid service, or whether the car-pool was in use at the time of the incident, so I can't say whether the exclusion applies. I have not assumed either way. The other exclusions are not engaged by the stated facts. A-3.7 applies only to theft.",
+    "flags": [],
+    "missing_information": [
+     "Does the policy include cover for collision or accidental damage? The supplied clauses (A-1.2 to A-1.4) list only theft, fire and storm, flood and hail, and there is no A-1.1.",
+     "Was the car-pool running at the time of the incident? Were the colleagues in the car, or was it on the way to or from pick-ups?",
+     "Are the $20 weekly payments a fuel-cost share or a fee for the journey, and is any profit made?",
+     "Was the claimant driving, and does the claimant hold a valid licence? (Routine check, not raised by the claim.)"
+    ],
+    "verified": true,
+    "basis": "exclusion_undetermined"
+   }
+  ],
+  "uncertainty_dev_d02": [
+   {
+    "decision": "needs_info",
+    "confidence": 0.85,
+    "cited": [
+     "B-1.2",
+     "B-1.3",
+     "B-3.4",
+     "B-4.1",
+     "B-4.2"
+    ],
+    "reasoning": "This is a third party, fire and theft policy. It covers only theft (B-1.2) and fire (B-1.3) damage to the insured vehicle. The claim says only that the car was \"damaged overnight ... by an unspecified cause\". The cause decides the outcome. If it was fire or theft, the claim may be covered, less the $300 excess (B-2.1). If it was collision, storm, flood, hail or vandalism, it is excluded under B-4.1 or B-4.2. If it was theft, B-3.4 also depends on whether the keys were in the car and whether it was locked. None of this is stated, so I cannot decide without assuming facts. The report was made one day after the incident, which is within the 30-day limit in B-2.2. The claim does not say whether the incident fell within the policy period (B-2.3). The \"write-off\" description is the policyholder's own statement with no supporting assessment, so I have not relied on it.",
+    "flags": [
+     "missing_documents",
+     "unsupported_conclusion"
+    ],
+    "missing_information": [
+     "What caused the damage (fire, theft or attempted theft, collision, vandalism, weather, or other)? What evidence supports this?",
+     "If theft is involved: were the keys in the vehicle, and was it locked? Has the theft been reported to the police, and is there a crime reference number?",
+     "Was the policy in force on 2026-03-14 (policy period)?",
+     "What is the basis for the write-off statement and the $7,000 estimate? Is there an engineer's report, repair estimate or photos?",
+     "Was the vehicle on the road or on private property overnight, and did anyone see or hear anything?"
+    ],
+    "verified": true,
+    "basis": "exclusion_undetermined"
+   },
+   {
+    "decision": "needs_info",
+    "confidence": 0.85,
+    "cited": [
+     "B-1.2",
+     "B-1.3",
+     "B-4.1",
+     "B-4.2"
+    ],
+    "reasoning": "The policy covers only third-party liability, theft and fire (B-1.1 to B-1.3). The claim says the vehicle was damaged overnight by an \"unknown cause\" and gives no peril. The cause could be fire or theft, which are covered. It could equally be collision, storm, flood, hail or vandalism, which are excluded under B-4.1 and B-4.2. The claim does not say which, so the cover cannot be decided without assuming a fact. B-3.1 to B-3.3 do not apply because no driver or use of the vehicle is described. B-3.4 only matters if theft is alleged, and the claim does not allege it. The report was made one day after the incident, which meets B-2.2. The claim does not give the policy period for B-2.3, though nothing suggests the date falls outside it. If the cause turns out to be fire or theft, the $300 excess in B-2.1 applies. The write-off statement and the $7,000 estimate are unverified.",
+    "flags": [
+     "missing_documents"
+    ],
+    "missing_information": [
+     "What actually caused the damage: fire, theft or attempted theft, collision, vandalism or weather?",
+     "What is the nature of the damage, and is there any police report, fire brigade report or photographs?",
+     "If theft or attempted theft is involved, were the keys in the vehicle and was it locked?",
+     "Why does the policyholder say the vehicle is a write-off, and is there an independent assessment or repair estimate supporting the $7,000 figure?",
+     "Confirm the policy period includes 2026-03-14."
+    ],
+    "verified": true,
+    "basis": "exclusion_undetermined"
+   },
+   {
+    "decision": "needs_info",
+    "confidence": 0.85,
+    "cited": [
+     "B-1.2",
+     "B-1.3",
+     "B-3.4",
+     "B-4.1",
+     "B-4.2"
+    ],
+    "reasoning": "This policy covers third-party liability, theft and fire only (B-1.1 to B-1.3). Collision damage to the insured vehicle and storm, flood, hail or vandalism damage are not covered (B-4.1, B-4.2). The claim says only that the vehicle was \"damaged overnight ... by an unspecified cause\". Whether the claim is covered depends entirely on the cause. Fire or theft would be covered, subject to the $300 excess (B-2.1). Vandalism, storm or collision would not be covered. The claim does not say what happened, so I can't decide between these without assuming a cause. If the cause was theft, B-3.4 also depends on whether the keys were left in the vehicle or it was left unlocked, and that is not stated. The claim was reported one day after the incident, which is within the 30-day limit (B-2.2). The claim does not give the policy period, so B-2.3 can't be confirmed from it. The driver exclusions (B-3.1 to B-3.3) are not in play because the vehicle was parked overnight and no driving or hire use is described.",
+    "flags": [],
+    "missing_information": [
+     "What caused the damage (fire, theft or attempted theft, collision, vandalism, storm/weather, or other)? What evidence supports this (police report, fire brigade report, photos)?",
+     "If theft is involved: were the keys in the vehicle, and was the vehicle locked?",
+     "What is the nature and extent of the damage, and what is the basis for the write-off statement (repair estimate or engineer's report)?",
+     "Was the incident within the policy period (policy start and end dates)?",
+     "Was anyone seen at the scene, and is there CCTV or witness information?"
+    ],
+    "verified": true,
+    "basis": "exclusion_undetermined"
+   }
+  ],
+  "uncertainty_dev_d03": [
+   {
+    "decision": "covered",
+    "confidence": 0.7,
+    "cited": [
+     "A-1.4"
+    ],
+    "reasoning": "Hail damage to the insured vehicle is covered under A-1.4. The incident was on 2026-06-10 and was reported on 2026-06-11, which is within the 30 days in A-2.3. The rule checks raised no issues. The claim is $2,100, below the $15,000 limit in A-2.2, and it is plausible for dented roof and bonnet panels. The standard $250 excess in A-2.1 applies but does not make the claim partial. None of the exclusions are brought into play. The locked garage is not relevant to A-3.7, which applies only to theft. The claim gives no facts about driver impairment, licensing, racing, wear and tear, intentional damage or hire or reward use. Handler note: hail damage to a car inside a locked garage is unusual. The claim does not say how hail reached the car, for example a damaged garage roof. This is not a stated contradiction, but the handler may want to confirm it when checking the damage. The claim does not state the policy period, so A-2.4 is assumed to be satisfied because no rule check raised an issue.",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   },
+   {
+    "decision": "needs_info",
+    "confidence": 0.6,
+    "cited": [
+     "A-1.4",
+     "A-3.5"
+    ],
+    "reasoning": "Hail damage is an insured event under A-1.4. The claim was reported one day after the incident, which is within the 30 days in A-2.3. The claimed $2,100 is well under the $15,000 limit in A-2.2 and is plausible for a dented roof and bonnet. The $250 excess in A-2.1 applies but does not make the claim partial. One point stops me recommending cover. The claimant says hail dented the roof and bonnet, and also says the car was inside a locked garage. Hail does not normally reach a car in a closed garage. It could if the garage roof or door was damaged or the structure was open, but the claim does not say so. The cause and location of the damage therefore need to be confirmed. The locked garage has no bearing on A-3.7, which concerns theft only. No driver was involved, so the alcohol/drugs and licence exclusions are not in play. I could not rule out A-3.5 (intentional damage) or another cause, because the claim does not explain how the damage happened inside a locked garage. I am not assuming that either applies.",
+    "flags": [
+     "inconsistent_details"
+    ],
+    "missing_information": [
+     "How did hail reach the car if it was inside a locked garage? Was the garage roof, door or structure damaged or open?",
+     "Is there photographic evidence of the car's damage and of the garage, and any repair estimate?",
+     "Is there independent confirmation of hail at the location on 2026-06-10, such as weather records or other damaged vehicles nearby?",
+     "Was the car stored in the garage all day, or was it moved or left outside at any point?"
+    ],
+    "verified": true,
+    "basis": "contradictory_information"
+   },
+   {
+    "decision": "needs_info",
+    "confidence": 0.8,
+    "cited": [
+     "A-1.4",
+     "A-3.5"
+    ],
+    "reasoning": "Hail damage is covered under A-1.4. The claim was reported one day after the incident, which is within the 30 days allowed by A-2.3. The claimed $2,100 is plausible for a dented roof and bonnet and is well under the $15,000 limit in A-2.2. The $250 excess in A-2.1 applies. However, the claim says hail badly dented the roof and bonnet, and also says the car was inside a locked garage. Hail normally cannot reach a car in a locked garage, so the two statements cannot both easily be true. The cause and circumstances of the damage are therefore unclear. The handler needs to clarify them before the hail cover can be relied on and before intentional damage (A-3.5) can be ruled out. I have not assumed intentional damage. The other exclusions are not engaged by the facts: nobody was driving, and there is no sign of racing, hire or reward, or theft.",
+    "flags": [
+     "inconsistent_details"
+    ],
+    "missing_information": [
+     "Was the car actually inside the garage during the hailstorm, or was it outside or in a carport or open structure?",
+     "If it was in a garage, was the garage roof or door damaged or open, so that hail could reach the car? Are there photos of the garage and the damage?",
+     "Is there independent evidence of hail at the location on 2026-06-10, such as weather reports or damage to other vehicles or property nearby?",
+     "Do the dents look like hail damage (multiple shallow dents on the upper panels), or could they have another cause?",
+     "Confirm that the incident date falls within the policy period."
+    ],
+    "verified": true,
+    "basis": "contradictory_information"
+   }
+  ],
+  "uncertainty_dev_d04": [
+   {
+    "decision": "needs_info",
+    "confidence": 0.85,
+    "cited": [
+     "A-3.2",
+     "A-1.1"
+    ],
+    "reasoning": "A collision with a pole is accidental collision damage (A-1.1). It was reported one day after the incident, which is within the 30 days in A-2.3. The claimant says they are \"not sure whether the nephew has passed his driving test\". That brings the unlicensed-driver exclusion (A-3.2) into play, but the claim does not say whether the nephew held a valid licence. The exclusion is therefore undetermined. Without this fact I cannot say whether the claim is covered or excluded. The other exclusions are not engaged by the facts given, although the circumstances of the crash are thin. The policy period (A-2.4) is not stated in the claim, but the rule checks raised no issues. If the claim is covered, the $250 excess (A-2.1) applies. The $3,300 claimed is well under the $15,000 limit (A-2.2).",
+    "flags": [],
+    "missing_information": [
+     "Did the nephew hold a valid driving licence on 2026-04-21? Ask for the licence details and the date he passed his test, if he has.",
+     "Was the nephew disqualified from driving at the time?",
+     "Confirm the circumstances of the collision: where, when and how it happened, and whether alcohol or drugs were involved."
+    ],
+    "verified": true,
+    "basis": "exclusion_undetermined"
+   },
+   {
+    "decision": "needs_info",
+    "confidence": 0.85,
+    "cited": [
+     "A-3.2",
+     "A-1.1"
+    ],
+    "reasoning": "A collision with a pole is accidental collision damage, which A-1.1 covers. The claim was reported one day after the incident, so A-2.3 is met. A-2.4 can't be fully checked because the claim gives no policy period dates, and the rule checks found no issues. A-3.2 excludes cover if the driver was unlicensed or disqualified. The claimant says he \"is not sure whether the nephew has passed his driving test yet\", so the nephew's licence status is unknown. Without that fact I can't say whether A-3.2 applies, and I shouldn't assume either way. A-3.1 (alcohol or drugs), A-3.3 (racing), A-3.5 (intentional damage) and A-3.6 (hire or reward) are not raised by the claim, although the description doesn't address them directly. A-3.4 (wear and tear) and A-3.7 (theft) don't apply to a collision. If the nephew turns out to be licensed, the claim looks payable at $3,300 less the $250 excess, which is well under the $15,000 limit.",
+    "flags": [],
+    "missing_information": [
+     "Does the nephew hold a valid driving licence (full or provisional)? Ask for his licence details and the date he passed his test.",
+     "Was the nephew disqualified from driving at the time of the incident?",
+     "Did the nephew drive with the claimant's permission, and was he insured or permitted to drive under the policy? Only the clauses given can be applied, and none of them covers this point.",
+     "Confirm the incident date falls within the policy period (A-2.4)."
+    ],
+    "verified": true,
+    "basis": "exclusion_undetermined"
+   },
+   {
+    "decision": "needs_info",
+    "confidence": 0.85,
+    "cited": [
+     "A-3.2",
+     "A-1.1"
+    ],
+    "reasoning": "A collision with a pole is accidental collision damage (A-1.1), reported within 30 days (A-2.3). The claimant says he is \"not sure whether the nephew has passed his driving test yet\". If the nephew was unlicensed, A-3.2 would apply. The claim does not say whether he held a licence, so A-3.2 is undetermined and the claim cannot be decided. A handler must confirm the nephew's licence status. The policy period (A-2.4) and the policy's own driver conditions are not shown in the claim, so confirm the policy was in force on 2026-04-21. The other exclusions are not engaged by the facts given. The claim does not mention alcohol or drugs, racing, wear, intentional damage, hire or reward use, or theft. The $3,300 amount is within the $15,000 limit, and the $250 excess applies.",
+    "flags": [],
+    "missing_information": [
+     "Did the nephew hold a valid full or provisional driving licence on 2026-04-21? Ask for the licence details or proof of the test pass.",
+     "Was the nephew disqualified from driving at the time?",
+     "Confirm the policy was in force on the incident date."
+    ],
+    "verified": true,
+    "basis": "exclusion_undetermined"
+   }
+  ],
+  "uncertainty_dev_d05": [
+   {
+    "decision": "needs_info",
+    "confidence": 0.8,
+    "cited": [
+     "D-3.1",
+     "D-1.1"
+    ],
+    "reasoning": "A collision with a tree is accidental collision damage and falls within D-1.1. It was reported one day after the incident (D-2.4). However, the policyholder says she drank a glass of champagne before driving. That brings the alcohol exclusion D-3.1 into play. The clause says \"under the influence of alcohol\", and the claim gives no detail on how much she drank, over what period, or any breath or blood test result. Whether she was under the influence cannot be determined without assuming facts, so D-3.1 is undetermined. The other exclusions are not engaged by the facts. D-3.2 (licence status) is not mentioned, but nothing in the claim brings it into play. The policy period (D-2.5) and the driver's age (D-2.2) are not stated either. The claim does not give the driver's age, so it is unclear whether the additional excess applies. A handler should resolve the alcohol question before any payout is decided.",
+    "flags": [],
+    "missing_information": [
+     "How much alcohol did the driver consume, over what period, and what time did she drive?",
+     "Was a breath or blood alcohol test carried out, or were police involved? What were the results?",
+     "Was there any police report or breathalyser or other roadside check after the crash?",
+     "What is the driver's age (to determine whether the D-2.2 additional excess applies)?",
+     "Confirm that the incident date falls within the policy period (D-2.5)."
+    ],
+    "verified": true,
+    "basis": "exclusion_undetermined"
+   },
+   {
+    "decision": "needs_info",
+    "confidence": 0.8,
+    "cited": [
+     "D-3.1",
+     "D-1.1"
+    ],
+    "reasoning": "A collision with a tree is accidental collision damage, which D-1.1 covers. The claim was reported one day after the incident, so D-2.4 is met. The claim gives no policy period dates, so D-2.5 cannot be checked, but nothing suggests a problem. D-3.1 excludes cover if the driver was under the influence of alcohol. The claimant says she drank a glass of champagne but felt fine to drive. The claim does not say how much she drank, over what period, her breath or blood alcohol level, or whether she was tested. It also does not say whether the policy defines \"under the influence\" or sets a limit. I can't say whether D-3.1 applies without assuming facts the claim doesn't give, so the verdict is undetermined. Her own opinion that she felt fine does not settle it. The claim also doesn't say who was driving, but it says the policyholder was driving. It doesn't give the driver's age, so I can't tell whether the D-2.2 additional excess applies. The claim doesn't state the driver's age, and she is the policyholder, so a handler should confirm it. The other exclusions are not brought into play by the facts. The handler should get the alcohol details before deciding.",
+    "flags": [],
+    "missing_information": [
+     "How much alcohol did the driver drink, over what period, and how long before she drove?",
+     "Was a breath, blood or other alcohol test done after the crash, and what was the result? Did the police attend?",
+     "What caused the vehicle to hit the tree (for example speed, swerving or road conditions)?",
+     "What was the driver's age, to check whether the D-2.2 additional excess applies?",
+     "Confirm the incident date falls within the policy period (D-2.5)."
+    ],
+    "verified": true,
+    "basis": "exclusion_undetermined"
+   },
+   {
+    "decision": "needs_info",
+    "confidence": 0.7,
+    "cited": [
+     "D-3.1",
+     "D-1.1",
+     "D-2.2"
+    ],
+    "reasoning": "A collision with a tree is accidental collision damage and falls within D-1.1. It was reported one day after the incident, so D-2.4 is met. D-3.1 excludes cover if the driver was under the influence of alcohol or drugs. The claimant says she had a glass of champagne before driving. That brings the clause into play, but the claim does not say how much she drank, her alcohol level, or whether she was tested. The policy does not define \"under the influence\", so I can't tell whether D-3.1 applies without assuming facts. The claim also doesn't state the driver's age (D-2.2 additional excess if under 25), the licence status (D-3.2), or whether the policy was in force on the incident date (D-2.5). The other exclusions are not engaged by the facts given. A handler needs to clarify the alcohol question before deciding.",
+    "flags": [],
+    "missing_information": [
+     "How much alcohol did the driver drink, over what period, and when did she start driving?",
+     "Was a breath or blood alcohol test carried out, or did the police attend? What were the results or any charges?",
+     "What was the circumstance of the crash (speed, road conditions, any witnesses or police report)?",
+     "What is the driver's age, to determine whether the D-2.2 additional excess applies?",
+     "Confirm the driver held a valid licence and that the incident date falls within the policy period."
+    ],
+    "verified": true,
+    "basis": "exclusion_undetermined"
+   }
+  ],
+  "uncertainty_dev_d06": [
+   {
+    "decision": "needs_info",
+    "confidence": 0.8,
+    "cited": [
+     "E-3.6",
+     "E-2.3",
+     "E-2.4",
+     "E-1.1"
+    ],
+    "reasoning": "A collision with a van is accidental collision damage (E-1.1). Two things stop a recommendation to pay. First, the claim says the car was being driven \"on the way to an off-site meeting\". E-3.6 excludes business use but covers social use and commuting. The claim doesn't say whether this trip was business travel, such as travel between work sites for work, or ordinary commuting. Second, the report date (2026-07-28) is two days before the incident date (2026-07-30). That is impossible, so the incident date, the report date, or both are wrong. This also means the 30-day reporting condition (E-2.3) and the policy-period condition (E-2.4) cannot be confirmed. The policy period dates are not in the claim either. No other exclusion is brought into play by the facts given. If the claim is confirmed as covered, the $400 excess applies (E-2.1). The $3,700 claimed is well under the $12,000 limit (E-2.2).",
+    "flags": [
+     "inconsistent_details"
+    ],
+    "missing_information": [
+     "Confirm the correct incident date and report date (the report date is before the incident date).",
+     "What was the purpose of the journey to the off-site meeting? Was it for the claimant's work or business (excluded under E-3.6), or was it commuting or social use?",
+     "Does the incident date fall within the policy period (E-2.4)? Please supply the policy start and end dates.",
+     "Where did the incident take place? Please confirm it was in the country of registration."
+    ],
+    "verified": true,
+    "basis": "contradictory_information"
+   },
+   {
+    "decision": "needs_info",
+    "confidence": 0.8,
+    "cited": [
+     "E-3.6",
+     "E-2.3",
+     "E-1.1"
+    ],
+    "reasoning": "A collision with a van would normally fall under E-1.1 (accidental collision damage). Two points stop a recommendation to cover. (1) Business use: the claimant was driving \"on the way to an off-site meeting\". E-3.6 excludes business use but covers social use and commuting. A trip to an off-site meeting could be business travel, or it could be ordinary commuting. The claim doesn't say which, so E-3.6 is undetermined. (2) Dates: the report date (2026-07-28) is two days before the incident date (2026-07-30). Both can't be right, and the dates decide whether E-2.3 (30-day reporting) and E-2.4 (policy period) are met. The other exclusions (E-3.1, E-3.2, E-3.3, E-3.4, E-3.5, E-3.7) aren't raised by the facts given. The claim doesn't mention intoxication, licence problems, wear, intentional damage, racing or a foreign location, so I treated them as not triggered rather than assuming anything. If the claim is covered, $3,700 is within the $12,000 limit (E-2.2) and the $400 standard excess (E-2.1) applies. The amount looks plausible for a collision with a van.",
+    "flags": [
+     "inconsistent_details"
+    ],
+    "missing_information": [
+     "What was the purpose of the trip to the off-site meeting? Was it for the claimant's employer or business (business use), or was it ordinary commuting or social travel?",
+     "Is the claimant self-employed or were they being paid or reimbursed for the journey (for example mileage)?",
+     "What is the correct incident date and the correct report date?",
+     "Does the incident date fall within the policy period for LMC-2006?"
+    ],
+    "verified": true,
+    "basis": "contradictory_information"
+   },
+   {
+    "decision": "needs_info",
+    "confidence": 0.85,
+    "cited": [
+     "E-3.6",
+     "E-2.3",
+     "E-2.4"
+    ],
+    "reasoning": "A collision with a van is accidental collision damage (E-1.1). Two things stop a decision. (1) Business use: the claimant was driving to an off-site meeting in their own car. E-3.6 excludes business use but allows social use and commuting. The claim doesn't say whether this trip was business travel or ordinary commuting, so E-3.6 is undetermined. (2) Dates: the report date (2026-07-28) is two days before the incident date (2026-07-30). Both can't be right. The correct incident date matters for the 30-day reporting condition (E-2.3) and for whether the incident fell in the policy period (E-2.4). The rule checks did not catch this. The amount of $3,700 is under the $12,000 limit (E-2.2). The $400 excess would apply if the claim is covered. No other exclusion is brought into play by the facts given.",
+    "flags": [
+     "inconsistent_details"
+    ],
+    "missing_information": [
+     "What was the purpose of the trip to the off-site meeting? Was it travel for work or business, or the claimant's normal commute to a regular workplace? Was the claimant on duty, or claiming mileage or expenses?",
+     "What is the correct incident date and the correct report date? The report date is before the incident date.",
+     "Does the policy period include the correct incident date (E-2.4)?"
+    ],
+    "verified": true,
+    "basis": "contradictory_information"
+   }
+  ],
+  "uncertainty_dev_d07": [
+   {
+    "decision": "needs_info",
+    "confidence": 0.85,
+    "cited": [
+     "E-3.7",
+     "E-1.1"
+    ],
+    "reasoning": "The event, an accidental collision, falls under E-1.1. It was reported one day after the incident, so E-2.3 is met. The amount of $4,800 is below the $12,000 limit in E-2.2, and the $400 excess applies under E-2.1. The claimant is not certain whether the collision happened before or after crossing the border. If it happened outside the country of registration, E-3.7 excludes it. The claim does not say where the incident happened, so E-3.7 is undetermined. The claim also gives no information on the other exclusions: alcohol or drugs, licence, intentional damage, racing, business use, and wear and tear. Nothing in the claim brings these into play, so they are marked not_triggered. The policy period under E-2.4 is not given, so it needs checking. The handler must establish the exact location of the collision before a decision can be made.",
+    "flags": [],
+    "missing_information": [
+     "Exactly where did the collision happen (road name, GPS location, nearest town or border marker), and was it inside the country of registration?",
+     "Is there independent evidence of the location, such as a police report, the other party's details, phone location data, or photos showing road signs?",
+     "Did the claimant cross the border before the collision, and if so, at what point, for example a border post or a sign?",
+     "Confirm that the incident date of 2026-08-19 falls within the policy period for LMC-2007."
+    ],
+    "verified": true,
+    "basis": "exclusion_undetermined"
+   },
+   {
+    "decision": "needs_info",
+    "confidence": 0.85,
+    "cited": [
+     "E-3.7",
+     "E-1.1"
+    ],
+    "reasoning": "The event, a collision, is covered under E-1.1. It was reported one day after the incident, which is within the 30 days in E-2.3. The claimed amount of $4,800 is under the $12,000 limit in E-2.2. The $400 excess in E-2.1 applies as standard. The problem is E-3.7, which excludes incidents outside the country of registration. The claimant says they are not certain whether they had already crossed the border. The claim does not say where the vehicle is registered or where the collision happened. I can't tell whether E-3.7 applies without assuming a fact, so it is undetermined. The handler needs to establish the exact location of the collision. The other exclusions are not engaged by anything in the claim. The claim says nothing about the driver's condition, licence, vehicle use, racing, intent or wear and tear. The policy period (E-2.4) is not stated in the clauses I have. The rule checks raised no issues, so I assume the date is in period, but the handler should confirm it.",
+    "flags": [],
+    "missing_information": [
+     "In which country did the collision happen? Ask for the exact location, such as GPS data, a police report, a road name or a km marker.",
+     "In which country is LK37 FMW registered?",
+     "Is there independent evidence of the location, such as a police or accident report, photos or phone location data?",
+     "Please confirm that the incident date, 2026-08-19, falls within the policy period."
+    ],
+    "verified": true,
+    "basis": "exclusion_undetermined"
+   },
+   {
+    "decision": "needs_info",
+    "confidence": 0.85,
+    "cited": [
+     "E-3.7",
+     "E-1.1"
+    ],
+    "reasoning": "A collision is covered under E-1.1, and the report was made one day after the incident, well inside the 30-day limit in E-2.3. Whether E-3.7 applies cannot be decided. The claimant says the collision was close to the border and is not sure whether they had already crossed into the next country. If it happened outside the country of registration, E-3.7 excludes it. If it happened inside, the claim is covered less the $400 excess (E-2.1), and the $4,800 claimed is under the $12,000 limit (E-2.2). The exact location and the vehicle's country of registration are needed. The other exclusions are not raised by anything in the claim. The claimant's uncertainty is a gap in the facts, not a contradiction.",
+    "flags": [],
+    "missing_information": [
+     "Where exactly did the collision happen (road name, nearest town, GPS location, police or accident report)? Was it on the registration-country side of the border?",
+     "What is the vehicle's country of registration (LK37 FMW)?",
+     "Is there any evidence that fixes the location, such as phone location data, a police report, a recovery or tow record, or a witness statement?"
+    ],
+    "verified": true,
+    "basis": "exclusion_undetermined"
+   }
+  ],
+  "uncertainty_dev_d08": [
+   {
+    "decision": "covered",
+    "confidence": 0.85,
+    "cited": [
+     "A-1.1"
+    ],
+    "reasoning": "A car hit the policyholder's vehicle at a junction. That is accidental collision damage, which A-1.1 covers. The claim was reported one day after the incident, inside the 30-day limit in A-2.3. The $2,300 claimed is well under the $15,000 maximum in A-2.2. The standard $250 excess in A-2.1 applies, but on its own it does not make the claim partial. The free lift for her sister is not use for hire or reward, so A-3.6 is not triggered. Nothing in the claim suggests alcohol or drugs, an unlicensed driver, racing, wear and tear, or intentional damage. The theft exclusion does not apply to a collision. The rule checks found no issues. The claim does not state the policy period dates, but the automatic checks raised no problem with the dates.",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   },
+   {
+    "decision": "covered",
+    "confidence": 0.9,
+    "cited": [
+     "A-1.1"
+    ],
+    "reasoning": "Another car hit the policyholder's vehicle at a junction. That is accidental collision damage, which A-1.1 covers. The claim was reported one day after the incident, which is within the 30-day limit in A-2.3. The $2,300 claimed is well below the $15,000 maximum in A-2.2. The automatic rule checks raised no issues. The standard $250 excess (A-2.1) applies but does not make the claim partial. None of the exclusions apply. The lift was free, so there was no hire or reward (A-3.6). The claim says nothing about alcohol, drugs, licensing, racing, wear and tear, or intentional damage. It is not a theft claim. The claim gives no policy period dates, so I have assumed the rule checks confirmed the incident falls within the period (A-2.4).",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   },
+   {
+    "decision": "covered",
+    "confidence": 0.85,
+    "cited": [
+     "A-1.1"
+    ],
+    "reasoning": "A collision with another car at a junction is accidental collision damage to the insured vehicle, which A-1.1 covers. It was reported one day after the incident, inside the 30-day limit in A-2.3. The rule checks found no issues. The claimed $2,300 is well under the $15,000 limit in A-2.2. The standard $250 excess in A-2.1 applies, but it does not make the claim partial. The claim gives no sign of any exclusion. The free lift for her sister is not hire or reward, because no payment is involved. Nothing in the claim mentions alcohol or drugs, licensing, racing, wear and tear, or intentional damage. It describes a collision with another car, not theft, so A-3.7 does not apply. Nothing in the claim contradicts anything else.",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   }
+  ],
+  "uncertainty_dev_d09": [
+   {
+    "decision": "covered",
+    "confidence": 0.85,
+    "cited": [
+     "E-1.1",
+     "E-2.1"
+    ],
+    "reasoning": "The claim describes a collision that damaged the rear bumper. That is accidental collision damage, which E-1.1 covers. It was reported one day after the incident, inside the 30-day limit in E-2.3. The $3,100 claimed is under the $12,000 maximum in E-2.2. The standard $400 excess in E-2.1 applies, but on its own it does not make the claim partial. The claim says the collision happened on the daily commute to the office. E-3.6 excludes business use but states that commuting is covered, so it is not triggered. Nothing in the claim suggests alcohol or drugs, licence problems, wear and tear, intentional damage, racing, or an incident abroad. The rule checks found no issues. The claim gives no policy period dates, but the automatic checks raised no problem with them, so I have not treated that as missing.",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   },
+   {
+    "decision": "covered",
+    "confidence": 0.85,
+    "cited": [
+     "E-1.1"
+    ],
+    "reasoning": "A collision that damaged the rear bumper is accidental collision damage, which E-1.1 covers. It was reported one day after the incident, inside the 30-day limit in E-2.3. The automatic rule checks raised no issues. The claim says the collision happened on the daily commute. E-3.6 says commuting is covered, so the business-use exclusion does not apply. Nothing in the claim suggests drink or drugs, an unlicensed driver, wear and tear, intentional damage, racing, or an incident abroad. The claimed $3,100 is under the $12,000 maximum in E-2.2. The $400 standard excess in E-2.1 will be deducted, and that alone does not make the claim partial. The handler should still confirm the usual details, such as the policy period and the location, as normal practice.",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   },
+   {
+    "decision": "covered",
+    "confidence": 0.85,
+    "cited": [
+     "E-1.1"
+    ],
+    "reasoning": "The claim is for a collision that damaged the rear bumper. This is accidental collision damage, which E-1.1 covers. It was reported one day after the incident, well inside the 30-day limit in E-2.3. The rule checks found no issues. The claimed $3,100 is under the $12,000 maximum payout in E-2.2. The only deduction is the standard $400 excess (E-2.1), which does not make the claim partial. The claim says the collision happened \"during daily commute to the office\". E-3.6 says \"Social use and commuting are covered\", so commuting is not business use and the exclusion is not triggered. The claim gives no facts that bring any other exclusion into play. Nothing in the claim contradicts anything else.",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   }
+  ],
+  "uncertainty_dev_d10": [
+   {
+    "decision": "covered",
+    "confidence": 0.88,
+    "cited": [
+     "A-1.4"
+    ],
+    "reasoning": "The claim is for hail damage to the bonnet of a parked car. Clause A-1.4 covers storm, flood and hail damage. It was reported one day after the incident, which is inside the 30-day limit in A-2.3. The claimed $1,700 is well under the $15,000 maximum in A-2.2 and is plausible for a dented bonnet. The standard $250 excess in A-2.1 applies but does not make the claim partial. The rule checks found no issues. None of the exclusions apply, because the car was parked, nobody was driving, and the loss was caused by weather. The claim fields do not state the policy period. The rule checks raised no issue on this, so I have treated A-2.4 as met, but the handler may want to confirm it.",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   },
+   {
+    "decision": "covered",
+    "confidence": 0.92,
+    "cited": [
+     "A-1.4"
+    ],
+    "reasoning": "Hail damage to the bonnet of a parked car falls under A-1.4 (storm, flood and hail damage). The claim was reported one day after the incident, which is within the 30-day limit in A-2.3. The rule checks found no issues, including on the policy period (A-2.4). The claimed $1,700 is below the $15,000 maximum in A-2.2 and is plausible for a dented bonnet. The $250 standard excess in A-2.1 applies, but it does not make the claim partial. None of the exclusions apply: the car was parked, so the driver-related clauses are irrelevant, the damage was caused by weather, and the claim describes no theft, racing, hire use or wear and tear.",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   },
+   {
+    "decision": "covered",
+    "confidence": 0.93,
+    "cited": [
+     "A-1.4"
+    ],
+    "reasoning": "Hail damage to the bonnet of a parked car falls under A-1.4 (storm, flood and hail damage). The claim was reported one day after the incident, which is within the 30-day limit in A-2.3. The $1,700 claimed is well under the $15,000 maximum in A-2.2 and is plausible for a dented bonnet. The standard $250 excess in A-2.1 applies but does not make the claim partial. No exclusion is brought into play. The car was parked, so no driver was involved. The damage was caused by weather, not by wear, rust or intentional damage. The claim contains no contradictions. The rule checks found no issues.",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   }
+  ],
+  "uncertainty_dev_d11": [
+   {
+    "decision": "covered",
+    "confidence": 0.8,
+    "cited": [
+     "D-1.1"
+    ],
+    "reasoning": "A lorry hit the side of the insured car. That is accidental collision damage, which D-1.1 covers. The claim was reported one day after the incident, well inside the 30 days in D-2.4. The rule checks raised no issues. The breathalyser result was zero, so the alcohol and drugs exclusion D-3.1 is not triggered. Nothing in the claim brings any other exclusion into play. The $250 standard excess under D-2.1 applies and does not make the claim partial. The claimed $5,400 is well under the $25,000 limit in D-2.3. The claim does not give the driver's age. If the driver was under 25, the extra $500 excess in D-2.2 would apply, so the handler should confirm this when settling.",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   },
+   {
+    "decision": "covered",
+    "confidence": 0.85,
+    "cited": [
+     "D-1.1"
+    ],
+    "reasoning": "A lorry hit the side of the insured car. This is accidental collision damage, which D-1.1 covers. The claim was reported one day after the incident, inside the 30-day limit in D-2.4. The claimed $5,400 is well under the $25,000 maximum in D-2.3. The automatic rule checks raised no issues. The alcohol exclusion (D-3.1) is not triggered, because the police breathalysed the policyholder at the scene and the result was zero. Nothing in the claim suggests any other exclusion applies. The standard $250 excess (D-2.1) applies but does not make the claim partial. The claim does not state the driver's age, so the handler may wish to confirm the driver was 25 or over. If not, the extra $500 excess in D-2.2 would apply. Nothing in the claim points to a driver under 25, so I have not treated this as a gap that changes the decision.",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   },
+   {
+    "decision": "covered",
+    "confidence": 0.8,
+    "cited": [
+     "D-1.1"
+    ],
+    "reasoning": "A lorry hitting the side of the policyholder's car is an accidental collision, which D-1.1 covers. The claim was reported one day after the incident, well inside the 30 days in D-2.4. The $5,400 claim is under the $25,000 limit in D-2.3. The rule checks found no issues. Nothing in the claim brings any exclusion into play. The breathalyser result of zero means D-3.1 is not triggered. A third-party lorry strike shows no intentional damage, racing, hire or reward use, wear and tear, or electronic devices left in the vehicle. Nothing suggests the driver was unlicensed. The standard $250 excess in D-2.1 applies and does not make the claim partial. For the handler's routine checks, the claim does not state the driver's age, so the $500 additional excess in D-2.2 could apply if the driver was under 25. It also does not state the policy period for D-2.5. Neither fact is stated as a problem and no rule check flagged either.",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   }
+  ],
+  "uncertainty_dev_d12": [
+   {
+    "decision": "covered",
+    "confidence": 0.85,
+    "cited": [
+     "A-1.1"
+    ],
+    "reasoning": "A friend borrowed the car and reversed into a wall. This is accidental collision damage to the insured vehicle, which A-1.1 covers. Nothing in the clauses limits cover to the policyholder as driver. The claim was reported one day after the incident, well inside the 30 days in A-2.3. The $2,900 claimed is far below the $15,000 limit in A-2.2. The $250 excess in A-2.1 applies, but the standard excess alone does not make the claim partial. The driver was fully licensed for ten years, so A-3.2 does not apply. The claim says nothing about alcohol or drugs, racing, hire or reward use, or deliberate damage. It describes reversing into a wall, which reads as an accident. The theft exclusion A-3.7 is not relevant because this was not a theft. The policy period is not stated, but the rule checks raised no issues. The handler may want to confirm the incident date falls within the period.",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   },
+   {
+    "decision": "covered",
+    "confidence": 0.85,
+    "cited": [
+     "A-1.1"
+    ],
+    "reasoning": "A friend borrowed the car and reversed into a wall. That is accidental collision damage to the insured vehicle, which A-1.1 covers. Nothing in the policy clauses restricts cover when a friend is driving. The driver is described as fully licensed for ten years, so A-3.2 does not apply. The claim gives no sign of alcohol or drugs, racing, wear and tear, intentional damage or hire or reward use. A-3.7 concerns theft only, and no theft is claimed. The claim was reported one day after the incident, inside the 30-day limit in A-2.3. The $2,900 claimed is well below the $15,000 maximum in A-2.2. The standard $250 excess in A-2.1 applies but does not make the claim partial. The rule checks found no issues. No policy period dates were supplied, but the rule checks raised no issue and the claim gives no reason to doubt the incident date falls within the period.",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   },
+   {
+    "decision": "covered",
+    "confidence": 0.85,
+    "cited": [
+     "A-1.1",
+     "A-2.1"
+    ],
+    "reasoning": "A friend borrowed the car and reversed into a wall. This is accidental collision damage to the insured vehicle, which A-1.1 covers. The policy clauses given do not restrict cover to named drivers, so a borrowed car is not a problem. The incident was on 2026-10-06 and reported on 2026-10-07, well inside the 30-day limit in A-2.3. The rule checks found no issues. The claimed $2,900 is below the $15,000 payout limit in A-2.2 and is plausible for reversing damage. The standard $250 excess in A-2.1 applies, so the net payable is about $2,650. The excess alone does not make the claim partial. No exclusion is triggered. The driver was fully licensed for ten years, so A-3.2 does not apply. The claim gives no sign of alcohol or drugs, racing, intentional damage, hire or reward use, or wear and tear. Theft is not alleged. The handler should confirm that the incident date falls within the policy period (A-2.4), because the claim fields do not show the policy dates.",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   }
+  ],
+  "uncertainty_dev_d13": [
+   {
+    "decision": "covered",
+    "confidence": 0.8,
+    "cited": [
+     "E-1.1"
+    ],
+    "reasoning": "The claim describes a collision on the A12 that damaged the front wing. This is accidental collision damage, which E-1.1 covers. It was reported one day after the incident, well inside the 30 days in E-2.3. The rule checks found no issues. The claimed amount of 2,600 is below the 12,000 maximum in E-2.2, and the standard 400 excess in E-2.1 applies without making the claim partial. Nothing in the claim suggests drink or drugs, an unlicensed driver, wear and tear, intentional damage, racing or business use. For E-3.7, the claimant says they only drive in this country. The A12 and the UK-format plate (LK43 LSN) are consistent with a domestic incident, so I treat this as not triggered. The claim does not name the country of registration explicitly, so the handler may want to confirm it when checking the policy details.",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   },
+   {
+    "decision": "covered",
+    "confidence": 0.8,
+    "cited": [
+     "E-1.1"
+    ],
+    "reasoning": "The claim describes a collision on the A12 with front wing damage. That is accidental collision damage, which E-1.1 covers. The claim was reported one day after the incident, well inside the 30 days in E-2.3. The claimed amount of 2,600 is under the 12,000 maximum payout in E-2.2. Only the standard 400 excess in E-2.1 applies, and that does not make the claim partial. Nothing in the claim suggests drink or drugs, an unlicensed driver, wear and tear, intentional damage, racing or business use. For E-3.7, the claimant says they only drive in this country. The A12 and the UK-format registration (LK43 LSN) are consistent with a domestic incident, so I treat the clause as not triggered. The country of registration is not stated outright, so the handler may want to confirm it. The policy period dates are not in the data given. The automatic rule checks raised no issues, so I take the date to be within the period. The handler should confirm this against the policy record.",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   },
+   {
+    "decision": "covered",
+    "confidence": 0.8,
+    "cited": [
+     "E-1.1"
+    ],
+    "reasoning": "The claim describes a collision on the A12 with front wing damage. That is accidental collision damage, which E-1.1 covers. The claim was reported one day after the incident, inside the 30 days allowed by E-2.3. The claimed amount of 2,600 is under the 12,000 maximum payout in E-2.2. The 400 standard excess in E-2.1 applies but does not make the claim partial. No exclusion is triggered. Nothing in the claim suggests alcohol or drugs, licence problems, wear and tear, intentional damage, racing or business use. On E-3.7, the claimant says they only drive in this country. The registration also looks like a domestic format, so nothing points to an incident outside the country of registration. The rule checks found no issues. The policy period dates are not in the clauses supplied. The handler should confirm in the policy record that 2026-11-17 falls within the period (E-2.4).",
+    "flags": [],
+    "missing_information": [],
+    "verified": true,
+    "basis": "cover_confirmed"
+   }
+  ]
+ }
+}

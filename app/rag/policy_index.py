@@ -41,15 +41,17 @@ def build_index(client: chromadb.ClientAPI | None = None,
 
 def retrieve(col, query: str, product: str, k: int = 5) -> list[Citation]:
     res = col.query(query_texts=[query], n_results=k, where={"product": product})
-    return [Citation(clause_id=cid, text=meta["text"])
+    return [Citation(clause_id=cid, text=meta["text"], section=meta["section"])
             for cid, meta in zip(res["ids"][0], res["metadatas"][0])]
 
 
 COVER_SECTION = "What is covered"
 
 
-def clause_texts() -> dict[str, str]:
-    return {c["clause_id"]: c["text"] for c in parse_policies()}
+def clause_citations() -> dict[str, Citation]:
+    """Every policy clause as a Citation that carries its section (used for citation role checks)."""
+    return {c["clause_id"]: Citation(clause_id=c["clause_id"], text=c["text"], section=c["section"])
+            for c in parse_policies()}
 
 
 def clauses_for_claim(col, description: str, product: str, k: int = 3) -> list[Citation]:
@@ -60,7 +62,7 @@ def clauses_for_claim(col, description: str, product: str, k: int = 3) -> list[C
     """
     res = col.query(query_texts=[description or "claim"], n_results=k,
                     where={"$and": [{"product": product}, {"section": COVER_SECTION}]})
-    picked = dict(zip(res["ids"][0], (m["text"] for m in res["metadatas"][0])))
+    picked = dict(zip(res["ids"][0], res["metadatas"][0]))
     rest = col.get(where={"$and": [{"product": product}, {"section": {"$ne": COVER_SECTION}}]})
-    picked.update(zip(rest["ids"], (m["text"] for m in rest["metadatas"])))
-    return [Citation(clause_id=i, text=t) for i, t in sorted(picked.items())]
+    picked.update(zip(rest["ids"], rest["metadatas"]))
+    return [Citation(clause_id=i, text=m["text"], section=m["section"]) for i, m in sorted(picked.items())]

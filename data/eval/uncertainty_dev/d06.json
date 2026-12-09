@@ -1,0 +1,31 @@
+{
+  "claim_id": "uncertainty_dev_d06",
+  "category": "ambiguous",
+  "raw_text": "MOTOR CLAIM FORM\nPolicy No: LMC-2006\nName: Marek Nowak\nVehicle Reg: LK36 ELV\nDate of incident: 2026-07-30\nDate reported: 2026-07-28\nWhat happened: Collision with a van on the way to an off-site meeting. I was in my own car.\nAmount claimed: $3,700",
+  "expected": {
+    "policy_number": "LMC-2006",
+    "claimant_name": "Marek Nowak",
+    "vehicle_reg": "LK36 ELV",
+    "incident_date": "2026-07-30",
+    "report_date": "2026-07-28",
+    "incident_description": "Collision with a van on the way to an off-site meeting. I was in my own car.",
+    "claimed_amount": 3700.0
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [
+    "E-3.6"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": "vehicle_use_unclear",
+  "info_keywords": [
+    "purpose",
+    "business",
+    "work",
+    "employer",
+    "commut",
+    "meeting",
+    "reimburs",
+    "paid"
+  ],
+  "rationale": "E-3.6 excludes business use but allows commuting; the purpose of this journey is unclear."
+}

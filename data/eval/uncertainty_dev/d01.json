@@ -1,0 +1,30 @@
+{
+  "claim_id": "uncertainty_dev_d01",
+  "category": "ambiguous",
+  "raw_text": "Subject: Claim for my car\n\nHi, I'm Nina Kovac (policy CMP-2001, car LK31 ZGQ). On 9 February 2026: I run a car-pool with two colleagues and each of us puts $20 a week towards fuel. Another car rear-ended me at the lights. I'm reporting this on 10 February 2026 and would like to claim $2,600.\n\nThanks,\nNina Kovac",
+  "expected": {
+    "policy_number": "CMP-2001",
+    "claimant_name": "Nina Kovac",
+    "vehicle_reg": "LK31 ZGQ",
+    "incident_date": "2026-02-09",
+    "report_date": "2026-02-10",
+    "incident_description": "I run a car-pool with two colleagues and each of us puts $20 a week towards fuel. Another car rear-ended me at the lights.",
+    "claimed_amount": 2600.0
+  },
+  "expected_decision": "needs_info",
+  "expected_clauses": [
+    "A-3.6"
+  ],
+  "expected_flags": [],
+  "ambiguity_type": "cost_sharing",
+  "info_keywords": [
+    "pay",
+    "fuel",
+    "contribut",
+    "reward",
+    "hire",
+    "pool",
+    "arrangement"
+  ],
+  "rationale": "Fuel contributions may or may not count as 'reward' under A-3.6; a handler must decide."
+}

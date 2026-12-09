@@ -1,0 +1,10 @@
+{
+ "summary": {
+  "assessments": 40,
+  "presence": 1,
+  "validity": 1,
+  "roles": 1,
+  "recall": 0.9358974358974359,
+  "precision": 0.6193693693693694
+ }
+}
