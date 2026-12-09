@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 from fastapi.testclient import TestClient
 
+from app.core.errors import StepFailure
 from app.schemas.claim import ExtractedClaim
 from tests.test_graph import EXPIRED, GOOD, make_graph
 from app.main import create_app
@@ -95,8 +96,9 @@ def test_ai_cannot_finalise_without_a_human_decision(tmp_path):
     g = make_graph(GOOD, tmp_path)
     cfg = {"configurable": {"thread_id": "t"}}
     g.invoke({"claim_id": "t", "raw_text": "x"}, cfg)
-    with pytest.raises(ValueError, match="human decision is required"):
+    with pytest.raises(StepFailure) as e:
         g.invoke(None, cfg)  # try to resume the workflow without any human input
+    assert "human decision is required" in str(e.value.__cause__)
     assert not g.get_state(cfg).values.get("final")
     assert g.get_state(cfg).next == ("human_review",)
 

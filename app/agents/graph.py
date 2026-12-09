@@ -4,15 +4,22 @@ extract -> validate -> (retrieve) -> assess -> [PAUSE] human_review
 
 State holds plain dicts (not pydantic objects) so it serialises cleanly into the checkpoint.
 """
+import logging
 import operator
+import sqlite3
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Annotated, Callable, TypedDict
 
+from chromadb.errors import ChromaError
+from langgraph.errors import GraphBubbleUp
 from langgraph.graph import END, START, StateGraph
 
 from app.agents.review import resolve_decision
+from app.core.errors import PipelineError, StepFailure, translate
+from app.core.log import claim_id_var, log_event
+from app.core.retry import retry_call
 from app.agents.validate import validate_claim
 from app.schemas.claim import (Assessment, Citation, Decision, ExtractedClaim,
                                HumanDecision, PolicyRecord, RuleResult)
@@ -27,6 +34,8 @@ class ClaimState(TypedDict, total=False):
     assessment: dict
     human: dict
     final: dict
+    failure: dict | None  # set by the API when a step fails; never a Decision or Assessment
+    retries: int  # manual retries used so far
     audit: Annotated[list[dict], operator.add]  # each node appends; nothing is overwritten
 
 
@@ -38,13 +47,32 @@ class Deps:
     extract: Callable[[str], ExtractedClaim]
     retrieve: Callable[[ExtractedClaim, str], list[Citation]]  # (claim, product)
     assess: Callable[[ExtractedClaim, RuleResult, list[Citation]], Assessment]
+    sleep: Callable[[float], None] = time.sleep  # injectable so tests need not wait on backoff
+
+
+RETRIEVAL_TRANSIENT = (OSError, sqlite3.OperationalError, ChromaError)
 
 
 def audited(step: str, fn):
-    """Run a node, time it, and append an audit entry with a short summary."""
+    """Run a node, time it, append an audit entry. Any failure becomes a classified StepFailure.
+
+    The graph stops there with its state intact, so the claim can be resumed at this step.
+    """
     def node(state: ClaimState) -> dict:
+        token = claim_id_var.set(state.get("claim_id"))
         t = time.perf_counter()
-        update, summary = fn(state)
+        try:
+            update, summary = fn(state)
+        except GraphBubbleUp:  # LangGraph control flow, not an error
+            raise
+        except Exception as e:
+            ms = round((time.perf_counter() - t) * 1000)
+            err = translate(e)
+            log_event("step_failed", logging.ERROR, step=step, kind=err.kind,
+                      retryable=err.retryable, exception=type(e).__name__, ms=ms)
+            raise StepFailure(step, err, ms) from e
+        finally:
+            claim_id_var.reset(token)
         entry = {"step": step, "at": datetime.now(timezone.utc).isoformat(),
                  "ms": round((time.perf_counter() - t) * 1000), "summary": summary}
         return {**update, "audit": [entry]}
@@ -64,7 +92,16 @@ def build_graph(deps: Deps, checkpointer):
     def retrieve(s):
         c = ExtractedClaim(**s["extracted"])
         pol = deps.register.get(c.policy_number or "")
-        cl = deps.retrieve(c, pol.product) if pol else []
+        cl = []
+        if pol:
+            try:
+                cl = retry_call(
+                    lambda: deps.retrieve(c, pol.product), attempts=3, base=0.2, cap=2.0,
+                    retry_on=RETRIEVAL_TRANSIENT, sleep=deps.sleep,
+                    on_retry=lambda n, e, d: log_event("retrieval_retry", logging.WARNING, attempt=n,
+                                                       exception=type(e).__name__, delay_s=round(d, 2)))
+            except RETRIEVAL_TRANSIENT as e:
+                raise PipelineError("retrieval_failed", True, type(e).__name__) from e
         return {"clauses": [x.model_dump() for x in cl]}, f"{len(cl)} clauses"
 
     def assess(s):

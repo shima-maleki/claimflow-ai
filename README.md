@@ -53,8 +53,9 @@ echo "ANTHROPIC_API_KEY=your-key" > .env          # git-ignored
 Or `docker compose up` (UI on :8501, API on :8000; see Limitations).
 
 ```
-POST /claims {"text": "..."}              process a claim, pauses for review
-GET  /claims?status=awaiting_review       the reviewer queue
+POST /claims {"text": "..."}              process a claim; 200 + awaiting_review, or 503/500 + status "failed" (an explicit failure, never a decision)
+POST /claims/{id}/retry                   resume a failed or interrupted claim at the step that failed (bounded, default 3)
+GET  /claims?status=awaiting_review       the reviewer queue (statuses: awaiting_review, closed, failed, interrupted, processing)
 GET  /claims/{id}                         fields, assessment, audit trail
 POST /claims/{id}/decision                {"action": "accept|override|refer", "reviewer": "...", "outcome": "covered|partial|not_covered" (override only), "justification": "..."}
 ```
@@ -62,6 +63,40 @@ POST /claims/{id}/decision                {"action": "accept|override|refer", "r
 Tests (no API key or cost, LLM calls are faked): `.venv/bin/python -m pytest`
 Full evaluation (real LLM, about $0.50): `.venv/bin/python -m eval.run_all`
 Retrieval only (free): `.venv/bin/python -m eval.retrieval_eval`
+
+## Reliability and error handling
+
+A technical failure is **never** turned into an insurance decision: it is stored on the claim as `status: failed` with a classified `failure` (step, kind, retryable, safe message) and no assessment. Failed claims cannot be finalised.
+
+| Failure | Handled by | Outcome |
+|---|---|---|
+| Timeout, 429, 5xx/529, network error | The Anthropic SDK retries with exponential backoff + jitter and honours `Retry-After` (`LLM_MAX_RETRIES`, default 2; `LLM_TIMEOUT_S`, default 60 s instead of the SDK's 600 s). We do not add a second retry layer, because the attempts would multiply. | If it still fails: `failed`, retryable (HTTP 503 + `Retry-After`) |
+| 401/403, 400/404/422 | Not retried (retrying cannot help) | `failed`, not retryable (HTTP 500): needs a configuration fix |
+| Invalid structured output, missing tool call | Bounded content retry (2 attempts, the model is told what was wrong) | `failed` as `invalid_output`, never `needs_info` |
+| Retrieval error (Chroma, I/O) | Up to 3 attempts, exponential backoff with full jitter | `failed` as `retrieval_failed`; the assessor never runs without policy evidence |
+| SQLite busy or unavailable | 30 s busy timeout and WAL mode; API returns 503 `storage_error` | nothing is guessed |
+| Bug / unexpected exception | Classified `internal_error`, not retryable, raw text never exposed | `failed` |
+
+**Status codes and responses**
+
+| Endpoint | Code | Meaning |
+|---|---|---|
+| `POST /claims` | 200 | processed, `status: awaiting_review`, with `assessment` |
+| | 503 | a retryable step failure: `{"claim_id", "status": "failed", "failure": {step, kind, retryable, message, at}}` plus `Retry-After: 30` |
+| | 500 | a non-retryable step failure (same body, no `Retry-After`) |
+| | 503 `{"error": "storage_error"}` | database unavailable (`Retry-After: 10`) |
+| `POST /claims/{id}/retry` | 200 / 503 / 500 | same as above, resumes at the failed step |
+| | 409 | not failed or interrupted, retry limit reached, or the claim is currently being processed |
+| | 404 | unknown claim |
+| `POST /claims/{id}/decision` | 409 | claim is not `awaiting_review` (failed, interrupted, processing and closed claims cannot be decided) |
+
+`failure.message` is a fixed text per `kind`; raw exception text is never returned.
+
+**Guarantees, each covered by a test** ([tests/test_resilience_guarantees.py](tests/test_resilience_guarantees.py)): retry loops never exceed their limits (SDK attempts, content attempts, retrieval attempts, manual retries, even under concurrent requests); a failure never produces an assessment, final outcome or any decision value, and a failed claim cannot be finalised; the audit trail is append-only across failures, retries, restart and the final decision; secrets and claim text never reach logs or error responses (checked with exception messages that contain them); concurrent retries run the workflow exactly once.
+
+**Recovery.** LangGraph keeps the state after the last completed step, so `POST /claims/{id}/retry` resumes at the failed step (completed steps, and their cost, are not repeated). Retries are bounded (`MAX_CLAIM_RETRIES`, default 3). A claim left half-done by a crash or restart is reported as `interrupted` and can be retried the same way. The UI shows failed claims in a "Needs attention" queue with a retry button.
+
+**Logging.** One JSON line per event (`step_failed`, `llm_output_rejected`, `retrieval_retry`, `claim_retry`, `storage_error`) with the claim id, step, error kind and timings. Claim text, names and validation error values are never logged (tested). Settings are environment variables, e.g. `LLM_TIMEOUT_S=30`.
 
 ## Repo map
 
@@ -85,6 +120,13 @@ eval/         run_all (report), retrieval_eval        docs/  PRD, architecture, 
 - Claim listing reads the checkpoint store; a real system would keep a claims table.
 - **Referred claims cannot be reopened yet.** `refer` closes the claim with outcome `referred`; there is no endpoint to attach new information and re-run the assessment. Reopening is planned with the claims table.
 - **Locking is single-process.** The per-claim lock that prevents double finalisation lives in the API process. With several workers a database-level unique constraint is required.
+- **Retries are manual.** There is no background queue or automatic re-processing; a person or caller triggers `/retry`. There is no circuit breaker.
+- **No manual-handling path for failed claims.** If the AI step cannot be recovered, the handler cannot finalise the claim without an AI recommendation (the extracted fields are shown, but the claim is not decidable).
+- **Concurrency control is single-process.** The per-claim locks (finalisation and retry) and the set of "claims being processed" live in the API process. With several workers a database-level constraint is required.
+- **Interrupted-claim detection is single-process.** A claim is "interrupted" if it is part-way through and this process is not running it. In a multi-worker deployment, a claim running in another worker would look interrupted and could be retried twice.
+- **No input size limit.** `POST /claims` accepts text of any length, so one huge submission could cost a lot. A limit is planned with the input-validation work.
+- **Duplicate LLM calls are possible.** The workflow checkpoints after a step completes. If the process dies, or the checkpoint write fails, after the LLM replied but before the checkpoint was saved, that step runs again on retry and is billed twice. Worst case per claim: each LLM step makes at most 2 content attempts x 3 HTTP attempts (1 + `LLM_MAX_RETRIES`), and a claim can be retried `MAX_CLAIM_RETRIES` times, so at most 12 + 3 x 6 = 30 requests across its life (failed HTTP requests are mostly not billed).
+- **Simulated versus real failures.** Failure handling is verified at three levels: (1) fake exceptions in unit tests; (2) the real Anthropic SDK against a local stub server that returns 500/529/429/401/400 (the exact number of HTTP attempts is asserted); (3) the real Anthropic API, only for a 401 (invalid key) and an unreachable endpoint. A real 429, 5xx or timeout from Anthropic was never observed, only simulated.
 - **Reviewer identity is unauthenticated.** `reviewer` is a free-text name or ID supplied by the client, so it is recorded but not verified. Authentication and roles are future work.
 
 ## Next

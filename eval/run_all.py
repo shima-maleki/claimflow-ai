@@ -74,7 +74,7 @@ def main():
             row["retrieval_recall"] = (len(want & {x.clause_id for x in r.clauses}) / len(want)
                                        if want and r.clauses else None)
         except Exception as e:  # a crash counts as a failed claim, not a stopped evaluation
-            row.update(decision="ERROR", decision_ok=False, error=str(e)[:200], flags_ok=False,
+            row.update(decision="ERROR", decision_ok=False, error=getattr(e, "kind", type(e).__name__), flags_ok=False,
                        field_hits={f: False for f in FIELDS}, field_misses={})
         row["seconds"] = round(time.perf_counter() - t, 2)
         row["tokens_in"], row["tokens_out"] = client.tin - in0, client.tout - out0

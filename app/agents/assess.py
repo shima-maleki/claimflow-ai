@@ -3,7 +3,7 @@ import json
 
 from pydantic import BaseModel, Field
 
-from app.core.llm import call_tool, get_client
+from app.core.llm import OutputRejected, call_tool, get_client
 from app.rag.policy_index import clause_texts
 from app.schemas.claim import (Assessment, Citation, Decision, ExtractedClaim,
                                RiskFlag, RuleResult)
@@ -63,9 +63,9 @@ def assess_claim(claim: ExtractedClaim, rules: RuleResult, clauses: list[Citatio
         draft = AssessmentDraft.model_validate(raw)
         unknown = [c for c in draft.cited_clause_ids if c not in allowed]
         if unknown:
-            raise ValueError(f"Cited clauses not in the provided list: {unknown}")
+            raise OutputRejected("unknown_citation", f"Cited clauses not in the provided list: {unknown}")
         if draft.decision != Decision.NEEDS_INFO and not draft.cited_clause_ids:
-            raise ValueError("Cite at least one clause")
+            raise OutputRejected("missing_citation", "Cite at least one clause")
         return draft
 
     user = "\n".join([

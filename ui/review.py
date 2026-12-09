@@ -8,21 +8,28 @@ import streamlit as st
 
 API = os.getenv("API_URL", "http://localhost:8000")
 OUTCOMES = ["covered", "partial", "not_covered"]
-ICON = {"covered": "🟢", "partial": "🟡", "not_covered": "🔴", "needs_info": "🟠"}
+ICON = {"failed": "⚠️", "interrupted": "⚠️", "covered": "🟢", "partial": "🟡", "not_covered": "🔴", "needs_info": "🟠"}
 
 st.set_page_config(page_title="ClaimFlow AI", layout="wide")
 
 
 def api(method: str, path: str, **kw):
     r = httpx.request(method, f"{API}{path}", timeout=120, **kw)
+    if r.status_code in (500, 503):  # an explicit processing failure is shown on the claim page
+        try:
+            body = r.json()
+        except ValueError:
+            body = None
+        if isinstance(body, dict) and body.get("status") == "failed":
+            return body
     r.raise_for_status()
     return r.json()
 
 
 try:
-    queue = api("GET", "/claims", params={"status": "awaiting_review"})
+    all_claims = api("GET", "/claims")
 except httpx.HTTPError as e:
-    st.error(f"Cannot reach the API at {API}: {e}")
+    st.error(f"API error ({API}): {e}")
     st.stop()
 
 # ---------- sidebar: submit + queue
@@ -44,6 +51,13 @@ with st.sidebar:
         st.session_state["selected"] = res["claim_id"]
         st.rerun()
 
+    queue = [c for c in all_claims if c["status"] == "awaiting_review"]
+    broken = [c for c in all_claims if c["status"] in ("failed", "interrupted")]
+    if broken:
+        st.subheader(f"Needs attention ({len(broken)})")
+        for c in broken:
+            if st.button(f"⚠️ Processing {c['status']} · {c['claim_id'][:8]}", key=f"q_{c['claim_id']}", width="stretch"):
+                st.session_state["selected"] = c["claim_id"]
     st.subheader(f"Awaiting review ({len(queue)})")
     for c in queue:
         label = f"{ICON.get(c['ai_decision'], '')} {c['claimant'] or 'Unknown'} · {c['policy_number'] or 'no policy'}"
@@ -57,13 +71,30 @@ if not cid:
     st.stop()
 
 claim = api("GET", f"/claims/{cid}")
-ex, rules, a = claim["extracted"], claim["rules"], claim["assessment"]
+ex, rules, a = claim.get("extracted") or {}, claim.get("rules") or {"issues": []}, claim.get("assessment")
 st.header(f"Claim {cid[:8]}  ·  {claim['status'].replace('_', ' ')}")
+
+if claim["status"] in ("failed", "interrupted"):
+    f = claim.get("failure") or {"step": "unknown", "kind": "interrupted", "retryable": True,
+                                 "message": "Processing was interrupted (for example a server restart)."}
+    st.error(f"Processing stopped at step **{f['step']}**: {f['message']} (`{f['kind']}`). "
+             "This is a technical failure, **not** a coverage decision. No AI recommendation was produced.")
+    st.caption(f"Retries used: {claim.get('retries', 0)}. Completed steps are kept and will not be repeated.")
+    if st.button("Retry processing", type="primary", key="retry"):
+        try:
+            with st.spinner("Resuming..."):
+                api("POST", f"/claims/{cid}/retry")
+            st.rerun()
+        except httpx.HTTPStatusError as e:
+            st.error(e.response.json().get("detail", str(e)))
 
 left, right = st.columns(2)
 with left:
     st.subheader("Extracted fields")
-    st.table({k.replace("_", " "): [v if v is not None else "—"] for k, v in ex.items()})
+    if ex:
+        st.table({k.replace("_", " "): [v if v is not None else "—"] for k, v in ex.items()})
+    else:
+        st.caption("Nothing was extracted yet.")
     if rules["issues"]:
         st.subheader("Rule checks")
         for issue in rules["issues"]:
@@ -72,19 +103,22 @@ with left:
         st.text(claim["raw_text"])
 
 with right:
-    st.subheader("AI recommendation")
-    st.markdown(f"### {ICON.get(a['decision'], '')} {a['decision'].replace('_', ' ').title()}")
-    st.progress(a["confidence"], text=f"Confidence {a['confidence']:.0%}")
-    if a["confidence"] < 0.7:
-        st.error("Low confidence: review carefully.")
-    st.write(a["reasoning"])
-    for f in a["risk_flags"]:
-        st.warning(f"Risk flag: {f.replace('_', ' ')}")
-    st.markdown("**Policy evidence**")
-    for c in a["citations"]:
-        st.markdown(f"- **{c['clause_id']}**: {c['text']}")
-    if not a["citations"]:
-        st.caption("No clause cited.")
+    if a is None:
+        st.info("No AI recommendation available.")
+    else:
+        st.subheader("AI recommendation")
+        st.markdown(f"### {ICON.get(a['decision'], '')} {a['decision'].replace('_', ' ').title()}")
+        st.progress(a["confidence"], text=f"Confidence {a['confidence']:.0%}")
+        if a["confidence"] < 0.7:
+            st.error("Low confidence: review carefully.")
+        st.write(a["reasoning"])
+        for f in a["risk_flags"]:
+            st.warning(f"Risk flag: {f.replace('_', ' ')}")
+        st.markdown("**Policy evidence**")
+        for c in a["citations"]:
+            st.markdown(f"- **{c['clause_id']}**: {c['text']}")
+        if not a["citations"]:
+            st.caption("No clause cited.")
 
 with st.expander("Audit trail"):
     st.dataframe([{"step": e["step"], "ms": e["ms"], "summary": e["summary"], "at": e["at"]}
