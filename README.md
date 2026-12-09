@@ -8,7 +8,7 @@ See [docs/prd.md](docs/prd.md), [docs/architecture.md](docs/architecture.md), [d
 - [x] Step 1: schemas + synthetic data (5 policies, 30 labelled claims, policy register)
 - [x] Step 2: extraction (100% field accuracy on 30 synthetic claims)
 - [x] Step 3: validation and rules (deterministic, 6 tests across all 30 claims)
-- [ ] Step 4: policy RAG
+- [x] Step 4: policy RAG (baseline: recall@5 78%, any-right-clause@3 89%; see eval/retrieval_eval.py)
 - [ ] Step 5: assessment
 - [ ] Step 6: graph + human review
 - [ ] Step 7: evaluation
@@ -20,6 +20,11 @@ Create `.env` with `ANTHROPIC_API_KEY=...` (git-ignored).
 ## Evaluate extraction
 ```
 .venv/bin/python -m eval.extraction_eval
+```
+
+## Evaluate retrieval
+```
+.venv/bin/python -m eval.retrieval_eval
 ```
 
 ## Run tests
