@@ -1,6 +1,7 @@
 """Reviewer screen: submit a claim, inspect the AI recommendation, accept / override / refer."""
 import json
 import os
+import re
 from pathlib import Path
 
 import httpx
@@ -11,6 +12,15 @@ OUTCOMES = ["covered", "partial", "not_covered"]
 ICON = {"failed": "⚠️", "interrupted": "⚠️", "covered": "🟢", "partial": "🟡", "not_covered": "🔴", "needs_info": "🟠"}
 
 st.set_page_config(page_title="ClaimFlow AI", layout="wide")
+
+
+def plain(text) -> str:
+    """Show text that came from a claim (or from the model reading a claim) as PLAIN text.
+
+    Streamlit renders Markdown, so a claim containing an image or a link could load a remote picture or show
+    a clickable link in the reviewer's browser. Escaping the Markdown, HTML and math characters stops that.
+    """
+    return re.sub(r"([\\`*_{}\[\]()#+!<>|~$])", r"\\\1", str(text))
 
 
 def api(method: str, path: str, **kw):
@@ -98,7 +108,19 @@ with left:
     if rules["issues"]:
         st.subheader("Rule checks")
         for issue in rules["issues"]:
-            st.warning(issue)
+            st.warning(plain(issue))
+    facts = (a or {}).get("facts") or rules.get("facts") or []
+    for f in facts:  # a contradiction found by the rules is always shown, whatever the AI said
+        if f["status"] == "contradictory":
+            st.warning(f"Contradiction found by the rules ({f['key']}): {plain(f['detail'])}")
+    if facts:
+        with st.expander("What the rules checked (source and method)"):
+            st.caption("'verified' means the rule ran and has a result. It means checked, not true in the world: "
+                       "most inputs are stated by the claimant.")
+            st.dataframe([{"fact": f["key"], "status": f["status"],
+                           "check": "" if f.get("holds") is None else ("passed" if f["holds"] else "FAILED"),
+                           "detail": f.get("detail", ""), "source": f["source"], "method": f["method"]}
+                          for f in facts], width="stretch")
     with st.expander("Original claim text"):
         st.text(claim["raw_text"])
 
@@ -108,10 +130,41 @@ with right:
     else:
         st.subheader("AI recommendation")
         st.markdown(f"### {ICON.get(a['decision'], '')} {a['decision'].replace('_', ' ').title()}")
-        st.progress(a["confidence"], text=f"Confidence {a['confidence']:.0%}")
-        if a["confidence"] < 0.7:
-            st.error("Low confidence: review carefully.")
-        st.write(a["reasoning"])
+        BASIS = {"cover_confirmed": "Cover confirmed", "partial_cover": "Covered in part",
+                 "exclusion_applies": "An exclusion applies", "no_cover_for_event": "The event is not covered",
+                 "insufficient_information": "Uncertain: information is missing",
+                 "contradictory_information": "Uncertain: the claim contradicts itself",
+                 "policy_period": "Policy not in force", "verification_failed": "AI answer failed verification"}
+        SOURCE = {"rules": "the deterministic rules (no AI)", "llm": "the AI model",
+                  "fallback": "the fallback: the AI answer failed verification"}
+        if a.get("basis"):
+            st.caption(f"Basis: {BASIS.get(a['basis'], a['basis'])}")
+        st.caption(f"Produced by: {SOURCE.get(a.get('source'), 'unknown (saved before this was recorded)')}")
+        v = a.get("verification")
+        if v and not v["passed"]:
+            st.error("The AI draft failed automatic verification (" + ", ".join(v["failed_checks"]) +
+                     "). It is NOT a recommendation: assess this claim yourself.")
+            with st.expander("Rejected AI draft (for transparency only)"):
+                st.json(a.get("unverified_draft") or {})
+        if a.get("confidence") is not None:
+            st.caption(f"Model confidence {a['confidence']:.0%}: self-reported and uncalibrated. "
+                       "It is never used to accept, reject or route an answer.")
+        st.markdown(plain(a["reasoning"]))
+        KIND = {"fact": "rule fact", "exclusion": "exclusion", "contradiction": "contradiction",
+                "amount": "amount", "other": "weak link"}
+        def qline(q):  # tolerate older records where a question was a plain string
+            if isinstance(q, str):
+                return f"- {plain(q)}"
+            tag = KIND.get(q.get("kind", "other"), "other") + (f", {q['clause_id']}" if q.get("clause_id") else "")
+            return f"- {plain(q['question'])} _({tag})_"
+        if a.get("missing_information"):
+            st.info("**Needed to decide** (uncertainty, not an exclusion). The tag says why each question is asked; "
+                    "it does not prove the question is necessary:\n" + "\n".join(qline(q) for q in a["missing_information"]))
+        if a.get("contradictions"):
+            st.warning("**The claim contradicts itself:**\n" + "\n".join(f"- {plain(x)}" for x in a["contradictions"]))
+        if a.get("suppressed_questions"):
+            with st.expander(f"Questions not asked ({len(a['suppressed_questions'])}): the rules had already verified the fact"):
+                st.markdown("\n".join(qline(q) for q in a["suppressed_questions"]))
         for f in a["risk_flags"]:
             st.warning(f"Risk flag: {f.replace('_', ' ')}")
         st.markdown("**Policy evidence**")
