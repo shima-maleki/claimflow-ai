@@ -43,3 +43,24 @@ def retrieve(col, query: str, product: str, k: int = 5) -> list[Citation]:
     res = col.query(query_texts=[query], n_results=k, where={"product": product})
     return [Citation(clause_id=cid, text=meta["text"])
             for cid, meta in zip(res["ids"][0], res["metadatas"][0])]
+
+
+COVER_SECTION = "What is covered"
+
+
+def clause_texts() -> dict[str, str]:
+    return {c["clause_id"]: c["text"] for c in parse_policies()}
+
+
+def clauses_for_claim(col, description: str, product: str, k: int = 3) -> list[Citation]:
+    """Top-k coverage clauses by similarity + ALL exclusions/conditions of the product.
+
+    Why: exclusions are never semantically close to an incident description, but an
+    assessor must always check every one of them.
+    """
+    res = col.query(query_texts=[description or "claim"], n_results=k,
+                    where={"$and": [{"product": product}, {"section": COVER_SECTION}]})
+    picked = dict(zip(res["ids"][0], (m["text"] for m in res["metadatas"][0])))
+    rest = col.get(where={"$and": [{"product": product}, {"section": {"$ne": COVER_SECTION}}]})
+    picked.update(zip(rest["ids"], (m["text"] for m in rest["metadatas"])))
+    return [Citation(clause_id=i, text=t) for i, t in sorted(picked.items())]

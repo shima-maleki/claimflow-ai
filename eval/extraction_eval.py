@@ -3,7 +3,8 @@ import json
 import sys
 from pathlib import Path
 
-from app.agents.extract import extract_claim, get_client
+from app.agents.extract import extract_claim
+from app.core.llm import get_client
 from app.schemas.claim import LabelledClaim
 
 # incident_description is free text, so it is not exact-match scored.
