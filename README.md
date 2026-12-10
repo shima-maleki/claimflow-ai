@@ -40,7 +40,19 @@ Each row is something a reviewer can check in the code or the docs, not a claim 
 | **Finding and fixing my own defects** | A final review found that the question filter could hide a contradiction and that the UI rendered claim text as Markdown. Both are fixed and covered by tests. An earlier CI failure (tests that secretly needed an API key) was also found and fixed. |
 | **Knowing the limits** | A long, specific limitations list, with the most important points at the top of this page. |
 
-> **Read this first.** This implementation has **not been evaluated**: there is no measured accuracy, citation faithfulness, latency or cost, and no claim of improvement. A confident `covered` that hides an arguable exclusion cannot be caught deterministically. The UI was not tested in a real browser, and the prompts were never run against the real model. There is no authentication, locking is single-process, there is no input-size limit, and the Docker build was never verified. Full list: [Limitations](#limitations-honest).
+## Evidence you can check
+
+| What | Result | Where |
+|---|---|---|
+| **Offline tests** | 297 pass with no API key and no network; CI runs them on every push | badge above, [`tests/`](tests/) |
+| **Retrieval (local, free)** | Recall@1 / @3 / @5 = **51% / 70% / 78%** for similarity alone; **96%** with the app's "attach all exclusions and conditions" step. 37 synthetic claims, `main` at `f6a8120`. This is an easy test (about 13 clauses per claim); see its limits | [docs/verification.md](docs/verification.md), [raw output](docs/evidence/retrieval_main_f6a8120.txt) |
+| **Docker** | Both images build; `/health` and `/claims` return 200; the UI container reaches the API. No claim was processed and no key was used | [docs/verification.md](docs/verification.md#2-docker-build-and-runtime-no-api-calls) |
+| **Offline end-to-end demo** | 31 checks drive the real API, workflow, rules and UI on a **scripted** model | [Quick start](#3-try-the-offline-demo-scripted-model) |
+| **Original MVP results** | Single run of the first version, **not this code**. Preserved with provenance and checksums | [results below](#results-of-the-original-mvp-not-this-implementation), [manifest](eval/results/MANIFEST.md) |
+| **Real-model evaluation of this code** | **None.** Paused by an API spending cap until 2027-01-01 | [docs/evaluation-status.md](docs/evaluation-status.md) |
+| **Security and scalability** | What exists, what does not, what production would need | [docs/security-and-scalability.md](docs/security-and-scalability.md) |
+
+> **Read this first.** This implementation has **not been evaluated**: there is no measured accuracy, citation faithfulness, latency or cost, and no claim of improvement. A confident `covered` that hides an arguable exclusion cannot be caught deterministically. The UI was not tested in a real browser, and the prompts were never run against the real model. There is no authentication, locking is single-process, there is no input-size limit, and the Docker build was verified only to the point of starting and answering health and list requests (no claim processed). Full list: [Limitations](#limitations-honest).
 
 ## Quick start
 
@@ -99,7 +111,7 @@ python -m uvicorn app.main:app --port 8000        # terminal 1: the API
 python -m streamlit run ui/review.py              # terminal 2: the reviewer UI
 ```
 
-> This path has **not been run with the current implementation**: no API calls were made while preparing it. Or use `docker compose up` (UI on :8501, API on :8000); the Docker build has never been verified.
+> This path has **not been run with the current implementation**: no API calls were made while preparing it. Or use `docker compose up` (UI on :8501, API on :8000). The build and the health and list endpoints were verified (see [verification](docs/verification.md#2-docker-build-and-runtime-no-api-calls)); processing a claim in Docker was not, as it needs a real key.
 
 ### API at a glance
 
@@ -169,7 +181,7 @@ Synthetic, labelled data: 5 policies, 40 claims (clean cases plus 10 hard ones w
 | Latency (avg / p95) | 5.2 s / 7.2 s | < 30 s |
 | Cost per claim | $0.012 | < $0.10 |
 
-Retrieval alone: top-5 similarity gave 78% recall; adding "always attach exclusions and conditions" gave 99%.
+Retrieval alone: top-5 similarity gave 78% recall; adding "always attach exclusions and conditions" gave 99% in the original MVP's full run. A fresh local rerun of the retrieval script gives 96% (different measure, not reconciled; see [verification](docs/verification.md#1-retrieval-evaluation-local-free)).
 
 ## Reliability and error handling
 
@@ -234,7 +246,7 @@ docs/         PRD, architecture, review, eval report, evaluation-status, decisio
 - **Retrieval at this scale is easy:** the assessor sees about 13 clauses, near the whole policy. Real 50-page policies need query rewriting and reranking.
 - **Text input only.** No PDF/OCR ingestion. No authentication or multi-tenancy (out of scope by design).
 - **Prompt-injection defence is layered but not proven:** schema-constrained output, the assessor never sees raw claim text, and a regex scan. It handled the injected test claim; a determined attacker is untested.
-- **Docker files are not build-tested** in this repo's author environment (daemon was off); compose syntax validates.
+- **Docker was verified only partly.** The images build and the API and UI start and answer health and list requests (no key, no claim). Processing a claim, restart persistence and a real key were not tried in a container. The container runs as root.
 - Claim listing reads the checkpoint store; a real system would keep a claims table.
 - **Referred claims cannot be reopened yet.** `refer` closes the claim with outcome `referred`; there is no endpoint to attach new information and re-run the assessment. Reopening is planned with the claims table.
 - **Locking is single-process.** The per-claim lock that prevents double finalisation lives in the API process. With several workers a database-level unique constraint is required.
@@ -251,4 +263,4 @@ docs/         PRD, architecture, review, eval report, evaluation-status, decisio
 
 Evaluate the current implementation when budget allows (see [docs/evaluation-status.md](docs/evaluation-status.md)), then consider: the verdict format and a compact version of it, a corrected evaluation dataset, a registration country in the policy register, PDF ingestion, a claims table, and auth/roles.
 
-Docs: [PRD](docs/prd.md) · [Architecture](docs/architecture.md) · [Design review](docs/review.md) · [Eval report (original MVP)](docs/eval-report.md) · [Evaluation status](docs/evaluation-status.md) · [Decisions](docs/decisions-d1-d7.md) · [Learning roadmap](docs/learning-roadmap.md) · [Manual review](docs/manual-review-claims.md)
+Docs: [PRD](docs/prd.md) · [Architecture](docs/architecture.md) · [Design review](docs/review.md) · [Eval report (original MVP)](docs/eval-report.md) · [Evaluation status](docs/evaluation-status.md) · [Decisions](docs/decisions-d1-d7.md) · [Verification evidence](docs/verification.md) · [Security and scalability](docs/security-and-scalability.md) · [Learning roadmap](docs/learning-roadmap.md) · [Manual review](docs/manual-review-claims.md)

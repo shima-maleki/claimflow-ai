@@ -191,7 +191,7 @@ The per-exclusion verdict format (a verdict `not_triggered`, `triggered` or `und
 | Behaviour in a real browser (layout, styling, mouse interaction) | no browser automation is installed, and a headless Chrome capture showed only Streamlit's loading placeholder |
 | The prompts and the real model's behaviour | no API calls were made; the fake model returns canned answers |
 | Accuracy, citation faithfulness, latency, cost | the implementation has not been evaluated |
-| The Docker build | the Docker daemon was never available |
+| Processing a claim inside Docker, restart persistence, a real key | no key or paid calls; the build, health and list endpoints were checked ([verification](verification.md)) |
 
 ### Known limitations of the implemented system
 - **Hidden exclusions:** a confident `covered` that hides an arguable exclusion cannot be caught deterministically (the verdict format is deferred).
@@ -200,7 +200,7 @@ The per-exclusion verdict format (a verdict `not_triggered`, `triggered` or `und
 - **Single-process control:** the per-claim locks and the detection of interrupted claims work in one process only.
 - **No authentication:** `reviewer` is free text, not an identity.
 - **No input-size limit:** a submission may be arbitrarily long.
-- **Unverified Docker build:** the Docker files are syntactically valid only.
+- **Docker verified only partly:** the build and the health and list endpoints work; processing a claim in a container was not tried. The container runs as root.
 - **No manual-handling path** for failed claims; retries are manual; referred claims cannot be reopened.
 - **Design consideration, duplicated rule facts:** the rule facts appear twice in a claim's saved state (on the rules result and on the assessment). It keeps each record self-contained at the cost of a larger stored state. Left as is deliberately.
 - **Prompt injection is not solved.** Layers exist (schema-constrained output, the assessor never sees the raw claim text, a regex scan, plain-text rendering in the UI), but none is claimed to be complete.

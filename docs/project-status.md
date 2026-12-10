@@ -47,7 +47,7 @@
 9. No LLM-judged measure of citation faithfulness exists, and the deterministic citation checks are structural only.
 
 **Production readiness**
-10. Locks and interrupted-claim detection work in one process only; no authentication; `reviewer` is free text; no input size limit; referred claims cannot be reopened; failed claims have no manual-handling path; retries are manual; no PDF or OCR; Docker has never been built; claim listing reads the checkpoint store.
+10. Locks and interrupted-claim detection work in one process only; no authentication; `reviewer` is free text; no input size limit; referred claims cannot be reopened; failed claims have no manual-handling path; retries are manual; no PDF or OCR; Docker was built and its health and list endpoints checked, but no claim was processed in a container; claim listing reads the checkpoint store.
 
 ## Proposed improvements (nothing is started)
 
@@ -60,4 +60,4 @@
 | P1 | Keep who did what in the extractor output | claim_30 | needs an evaluation |
 | P2 | A corrected evaluation dataset (decision D7, option C) | removes the known defects | a re-run |
 | P2 | The verdict format, then a compact version, evaluated against each other | the deferred checks | an evaluation |
-| P3 | A claims table; authentication; input limits; Docker verification; PDF | production readiness | none |
+| P3 | A claims table; authentication; input limits; full Docker verification; PDF | production readiness | none |

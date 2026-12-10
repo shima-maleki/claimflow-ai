@@ -1,0 +1,57 @@
+# Verification evidence
+
+What was actually run, on which commit, and what it does and does not show. Nothing here needed an API key or made a paid call.
+
+> **Scope.** These are *retrieval* and *container* checks. They say nothing about decision accuracy, citation faithfulness, latency or cost of the current implementation, which has **not been evaluated against a real model** ([evaluation status](evaluation-status.md)).
+
+## 1. Retrieval evaluation (local, free)
+
+| | |
+|---|---|
+| **Run on** | `main` at `f6a8120` (2026-12-10). The same script was also run on the `v1.0-mvp` tag (`4a393ff`) and gave identical numbers, so retrieval did not change in the rewrite. |
+| **Command** | `python -m eval.retrieval_eval` ([source](../eval/retrieval_eval.py)) |
+| **Environment** | Python 3.13, fresh virtual environment from `requirements.txt`, chromadb 1.5.9, Chroma's default local embedding model |
+| **Dataset** | `data/claims/` (40 synthetic labelled claims) against 5 synthetic policies (`data/policies/`). **37 claims are scored**; 3 are skipped because they have no matching policy, no expected clauses or no incident description. |
+| **Query** | The claim's *labelled* `incident_description`, filtered to the claim's product. It is **not** the model-extracted text. |
+| **Gold answer** | The clauses listed in each claim's `expected_clauses`, minus clauses the deterministic rules handle (period and reporting clauses), which are not retrieval's job. |
+
+| Method | Recall@1 | Recall@3 | Recall@5 | At least one right clause @5 |
+|---|---|---|---|---|
+| Similarity only (v1) | 51% | 70% | 78% | 89% |
+| Similarity top-3 plus all exclusions and conditions (v2, what the app uses) | n/a | n/a | **96%** (avg 13.1 clauses passed on) | n/a |
+
+Recall is averaged per claim: the share of that claim's expected clauses that were retrieved. The exact output is in [`eval/results/retrieval_main_f6a8120.txt`](evidence/retrieval_main_f6a8120.txt).
+
+**How to read it**
+- Similarity alone misses most *exclusion* clauses, because they share little vocabulary with the incident story (for example `A-3.4`, `D-3.7`, `E-3.6`). That is why the system always attaches every exclusion and condition.
+- **v2 is not a hard test.** About 13 clauses per claim is close to a whole policy, so a high v2 recall is largely built in.
+- **Historic figure, kept separate.** The Step 7 report ([eval-report.md](eval-report.md)) states retrieval recall of 99%, and the architecture note says "78% to 99%". That figure came from the full pipeline run on its own set. The 96% above is this script's number. The two use different measures and I have **not reconciled them**; neither replaces the other.
+
+**Limitations of this evaluation**
+- Synthetic claims and policies written by one author. The gold clauses were also labelled by that author.
+- Queries use the gold incident description, so extraction errors are excluded. Real retrieval quality will be lower.
+- v2 was designed after looking at v1's misses on this same set. There is no held-out set.
+- Only recall is measured. Ranking quality (such as MRR) and answer quality are not.
+
+## 2. Docker build and runtime (no API calls)
+
+| | |
+|---|---|
+| **Run on** | `main` at `f6a8120`, Docker Desktop 29.5.2, macOS on arm64 |
+| **Key** | A placeholder copied from `.env.example`. No claim was submitted, so nothing could reach the model. |
+
+| Step | Result |
+|---|---|
+| `docker compose build` | Both images built (about 1.4 GB each). |
+| `docker compose up -d` | `api` and `ui` containers running. |
+| `GET /health` on :8000 | `{"status":"ok"}`, HTTP 200 |
+| `GET /claims` | `[]`, HTTP 200 (empty queue on a fresh volume) |
+| `GET /claims?status=awaiting_review` | `[]`, HTTP 200 |
+| UI health on :8501 | `ok`, HTTP 200 |
+| UI container calling `http://api:8000/health` | `{"status":"ok"}`, so service-to-service networking works |
+| `docker compose down -v` | Containers, network and volumes removed cleanly. |
+
+**Not verified in Docker:** processing a claim (needs a model), persistence of paused claims across a container restart, behaviour with a real key, a multi-platform build, and the UI in a real browser.
+
+## 3. Offline regression tests
+297 tests pass with no key and no network. CI runs them on every push: see the badge in the [README](../README.md).
