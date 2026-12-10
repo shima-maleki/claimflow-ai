@@ -15,12 +15,21 @@ What was actually run, on which commit, and what it does and does not show. Noth
 | **Query** | The claim's *labelled* `incident_description`, filtered to the claim's product. It is **not** the model-extracted text. |
 | **Gold answer** | The clauses listed in each claim's `expected_clauses`, minus clauses the deterministic rules handle (period and reporting clauses), which are not retrieval's job. |
 
-| Method | Recall@1 | Recall@3 | Recall@5 | At least one right clause @5 |
-|---|---|---|---|---|
-| Similarity only (v1) | 51% | 70% | 78% | 89% |
-| Similarity top-3 plus all exclusions and conditions (v2, what the app uses) | n/a | n/a | **96%** (avg 13.1 clauses passed on) | n/a |
+**Similarity only (v1): top-k retrieval**
 
-Recall is averaged per claim: the share of that claim's expected clauses that were retrieved. The exact output is in [`eval/results/retrieval_main_f6a8120.txt`](evidence/retrieval_main_f6a8120.txt).
+| Recall@1 | Recall@3 | Recall@5 | At least one right clause @5 |
+|---|---|---|---|
+| 51% | 70% | 78% | 89% |
+
+**Combined method (v2, what the app uses): top-3 coverage clauses plus *all* exclusions and conditions of the product**
+
+| Recall | Clauses passed to the assessor (average) |
+|---|---|
+| 96% | 13.1 |
+
+The 96% is **not** a Recall@5. The combined method returns about 13 clauses, not 5, so it is not comparable with the top-k rows above. It is a recall over a much larger set.
+
+Recall is averaged per claim: the share of that claim's expected clauses that were retrieved. The exact output is in [`docs/evidence/retrieval_main_f6a8120.txt`](evidence/retrieval_main_f6a8120.txt). It is a plain record of this run and is not covered by the checksum manifest, which applies only to the historical evaluation results in `eval/results/`.
 
 **How to read it**
 - Similarity alone misses most *exclusion* clauses, because they share little vocabulary with the incident story (for example `A-3.4`, `D-3.7`, `E-3.6`). That is why the system always attaches every exclusion and condition.

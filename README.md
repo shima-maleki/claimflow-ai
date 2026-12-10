@@ -23,7 +23,7 @@ ClaimFlow AI reads a claim, runs deterministic checks, retrieves the relevant po
 - **Safe question handling.** Only questions the rules have already answered are removed. Nothing is removed when the claim contains a contradiction, and removed questions stay visible to the handler.
 - **Reliable failure handling.** Classified failures, bounded retries, and resume at the failed step. A technical failure is never turned into a coverage decision.
 - **Tested offline.** 297 unit tests that need no API key, CI on every push, and an offline demo with a scripted model.
-- **Honest evaluation records.** Every saved result carries its provenance and a checksum, original and post-hoc numbers are kept apart, and disputed labels are documented, not edited.
+- **Honest evaluation records.** The historical evaluation results carry their provenance and a SHA-256 checksum (a manifest, checked by a test), original and post-hoc numbers are kept apart, and disputed labels are documented, not edited.
 
 ## What this project demonstrates
 
@@ -34,7 +34,7 @@ Each row is something a reviewer can check in the code or the docs, not a claim 
 | **Designing an agentic workflow with a human in control** | A LangGraph pipeline with a pause for review, resumable SQLite checkpoints, and accept / override / refer with an audit trail ([architecture](docs/architecture.md), [`ui/review.py`](ui/review.py)). |
 | **Not trusting the LLM blindly** | Deterministic rules run first and can decide alone. Model output must pass structural checks (cited clauses exist, have the right role, questions are linked) before a person sees it ([`app/agents/validate.py`](app/agents/validate.py), [`app/agents/verify.py`](app/agents/verify.py)). |
 | **Separating failure types** | A technical failure never becomes a coverage decision. A failed check falls back to `needs_info` with a visible flag, and the ownership of retries (SDK, content, I/O, manual) is explicit ([`app/core/llm.py`](app/core/llm.py)). |
-| **Honest evaluation practice** | Every saved result has its provenance and a SHA-256 checksum, checked by a test. Original and post-hoc numbers are kept apart, a disputed label is documented rather than edited, and a data-generator bug is disclosed ([evaluation status](docs/evaluation-status.md), [manifest](eval/results/MANIFEST.md)). |
+| **Honest evaluation practice** | The historical evaluation results in `eval/results/` have provenance and SHA-256 checksums in a manifest, checked by a test (newer evidence files are not in it). Original and post-hoc numbers are kept apart, a disputed label is documented rather than edited, and a data-generator bug is disclosed ([evaluation status](docs/evaluation-status.md), [manifest](eval/results/MANIFEST.md)). |
 | **Making and recording trade-offs** | Seven written design decisions with the options considered, including what was deferred and why ([decisions D1 to D7](docs/decisions-d1-d7.md)). |
 | **Testing without paying for a model** | 297 offline tests, a network guard that allows only localhost, per-commit checks in a clean environment, and an end-to-end demo on a scripted model ([smoke tests](tests/smoke/README.md)). |
 | **Finding and fixing my own defects** | A final review found that the question filter could hide a contradiction and that the UI rendered claim text as Markdown. Both are fixed and covered by tests. An earlier CI failure (tests that secretly needed an API key) was also found and fixed. |
@@ -45,10 +45,10 @@ Each row is something a reviewer can check in the code or the docs, not a claim 
 | What | Result | Where |
 |---|---|---|
 | **Offline tests** | 297 pass with no API key and no network; CI runs them on every push | badge above, [`tests/`](tests/) |
-| **Retrieval (local, free)** | Recall@1 / @3 / @5 = **51% / 70% / 78%** for similarity alone; **96%** with the app's "attach all exclusions and conditions" step. 37 synthetic claims, `main` at `f6a8120`. This is an easy test (about 13 clauses per claim); see its limits | [docs/verification.md](docs/verification.md), [raw output](docs/evidence/retrieval_main_f6a8120.txt) |
+| **Retrieval (local, free)** | Recall@1 / @3 / @5 = **51% / 70% / 78%** for similarity alone; separately, **96% recall** for the app's combined method, which passes about **13.1 clauses** per claim (so it is *not* a Recall@5). 37 synthetic claims, `main` at `f6a8120`. This is an easy test (about 13 clauses per claim); see its limits | [docs/verification.md](docs/verification.md), [raw output](docs/evidence/retrieval_main_f6a8120.txt) |
 | **Docker** | Both images build; `/health` and `/claims` return 200; the UI container reaches the API. No claim was processed and no key was used | [docs/verification.md](docs/verification.md#2-docker-build-and-runtime-no-api-calls) |
 | **Offline end-to-end demo** | 31 checks drive the real API, workflow, rules and UI on a **scripted** model | [Quick start](#3-try-the-offline-demo-scripted-model) |
-| **Original MVP results** | Single run of the first version, **not this code**. Preserved with provenance and checksums | [results below](#results-of-the-original-mvp-not-this-implementation), [manifest](eval/results/MANIFEST.md) |
+| **Original MVP results** | Single run of the first version, **not this code**. Preserved with provenance and checksums in the manifest | [results below](#results-of-the-original-mvp-not-this-implementation), [manifest](eval/results/MANIFEST.md) |
 | **Real-model evaluation of this code** | **None.** Paused by an API spending cap until 2027-01-01 | [docs/evaluation-status.md](docs/evaluation-status.md) |
 | **Security and scalability** | What exists, what does not, what production would need | [docs/security-and-scalability.md](docs/security-and-scalability.md) |
 
