@@ -1,0 +1,4 @@
+{
+ "note": "Only corrections the owner has explicitly APPROVED belong here, each with a reason. Empty on purpose: nothing has been approved yet. The original files and labels are never edited; dataset version v2 = the originals plus this overlay (see eval/dataset.py).",
+ "approved_corrections": []
+}

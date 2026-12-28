@@ -1,10 +1,12 @@
 """Uncertainty evaluation on the dev / held-out sets, with repeated runs to measure stability.
 
-  python -m eval.uncertainty_eval --set dev --runs 3 --label baseline [--detail]
+  python -m eval.uncertainty_eval --set dev --runs 3 --run-id unc-dev-001 --budget-usd 2 [--detail]   (PAID)
+Results go to eval/results_current/<run-id>/ only; the historical eval/results/ is protected.
 The held-out set should be run once per system version and only its aggregates inspected.
 """
 import argparse
 import json
+import sys
 import statistics
 from collections import Counter
 from pathlib import Path
@@ -12,11 +14,14 @@ from pathlib import Path
 import chromadb
 
 from app.agents.validate import load_register
+from app.core.config import settings
 from app.core.llm import get_client
 from app.pipeline import run_pipeline
 from app.rag.policy_index import build_index
 from app.schemas.claim import LabelledClaim
-from eval.run_all import PRICE_IN, PRICE_OUT, Metered
+from eval.run_all import PRICE_IN, PRICE_OUT, Metered  # Metered stays importable for old scripts
+from eval.runstore import create_run, dataset_fingerprint, environment, git_state, now, seal, write_json
+from eval.safeguards import SpendGuard
 
 DEFINITIVE = {"covered", "partial", "not_covered"}
 
@@ -84,19 +89,44 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", choices=["dev", "heldout"], required=True)
     ap.add_argument("--runs", type=int, default=3)
-    ap.add_argument("--label", required=True)
+    ap.add_argument("--run-id", required=True, help="unique id; results go to eval/results_current/<run-id>/")
+    ap.add_argument("--budget-usd", type=float, required=True, help="hard spending limit (PAID run)")
+    ap.add_argument("--confirm-heldout", action="store_true")
+    ap.add_argument("--allow-dirty", action="store_true")
     ap.add_argument("--detail", action="store_true", help="print per-claim results (dev only)")
     args = ap.parse_args()
+    if args.set == "heldout" and not args.confirm_heldout:
+        raise SystemExit("The held-out set is for one deliberate evaluation. Add --confirm-heldout.")
+    git = git_state()
+    if git["dirty"] and not args.allow_dirty:
+        raise SystemExit("Uncommitted changes: commit first, or pass --allow-dirty (recorded in the metadata).")
     claims, register = load(args.set), load_register()
-    col, meter = build_index(chromadb.EphemeralClient()), Metered(get_client())
-    jobs = [(c, i) for c in claims for i in range(args.runs)]
-    out = [one_run(c, col, register, meter) for c, _ in jobs]  # one run at a time: simple, and easy to follow
+    run_dir, started = create_run(args.run_id), now()
+    col = build_index(chromadb.EphemeralClient())
+    meter = SpendGuard(get_client(), args.budget_usd, PRICE_IN, PRICE_OUT)
     results = {c.claim_id: [] for c in claims}
-    for (c, _), r in zip(jobs, out):
-        results[c.claim_id].append(r)
-    summary = summarise(claims, results, meter, args.runs)
-    Path(f"eval/results/uncertainty_{args.set}_{args.label}.json").write_text(
-        json.dumps({"summary": summary, "results": results}, indent=1) + "\n")
+    aborted = None
+    for c in claims:  # one run at a time: simple, and easy to follow
+        for _ in range(args.runs):
+            r = one_run(c, col, register, meter)
+            if meter.tripped:  # the spending guard refused: stop, and do not record it as a failure
+                aborted = "spending guard stopped the run"
+                break
+            results[c.claim_id].append(r)
+        if aborted:
+            break
+    results = {k: v for k, v in results.items() if v}
+    summary = summarise([c for c in claims if c.claim_id in results], results, meter, args.runs)
+    write_json(run_dir / "results.json", {"summary": summary, "results": results})
+    write_json(run_dir / "metadata.json", {
+        "run_id": args.run_id, "started": started, "finished": now(), "command": " ".join(sys.argv),
+        "git": git, "environment": environment(), "model": settings.model_name,
+        "prices_usd_per_million": {"input": PRICE_IN, "output": PRICE_OUT},
+        "budget_usd": args.budget_usd, "spent_usd": round(meter.cost, 6), "calls": meter.calls,
+        "aborted_by_guard": aborted, "runs_per_claim": args.runs, "heldout_used": args.set == "heldout",
+        "dataset": {"set": args.set, "fingerprint_sha256": dataset_fingerprint(
+            sorted(Path(f"data/eval/uncertainty_{args.set}").glob("*.json")))}})
+    seal(run_dir)
     shown = {k: (round(v, 3) if isinstance(v, float) else v) for k, v in summary.items()}
     if args.set == "heldout":
         shown.pop("flip_flop_claims")  # keep the held-out set unseen: aggregates only
