@@ -62,32 +62,34 @@ Recall is averaged per claim: the share of that claim's expected clauses that we
 
 **Not verified in Docker:** processing a claim (needs a model), persistence of paused claims across a container restart, behaviour with a real key, a multi-platform build, and the UI in a real browser.
 
-## 3. Offline regression tests
-297 tests pass with no key and no network. CI runs them on every push: see the badge in the [README](../README.md).
+## 3. Offline regression tests (at `main` `65ff3d5`)
+297 tests passed with no key and no network. The current count is in section 5.
 
-## 4. Scripted-model demo in Docker
+## 4. Scripted-model demo in Docker (hardened)
 
-Run on 2026-12-28.
-
-| | |
-|---|---|
-| **Run on** | branch `completion/final-evaluation` (based on `main` at `65ff3d5`), Docker Desktop 29.5.2, macOS arm64 |
-| **How** | `docker compose -f docker-compose.demo.yml up --build`: the real API, workflow, SQLite checkpoints and UI image, with the scripted model. No `.env`, no key, no API call. |
+Run on 2026-12-29 on branch `completion/final-evaluation`; Docker Desktop 29.5.2, macOS arm64. `docker compose -f docker-compose.demo.yml up --build`: the real API, workflow, SQLite checkpoints and UI image, with the scripted model. No `.env`, no key, no API call.
 
 | Check | Result |
 |---|---|
-| Build and start; API health check | both containers up; `api` reports healthy |
-| Six scenarios through the API in the container | `NOISE` needs_info (1 question suppressed) · `DATES` needs_info (1 contradiction, none suppressed) · `CLEAR` covered · `BADROLE` fallback (needs_info) · `EXPIRED` not_covered by the rules · `FAIL` HTTP 503 `failed` (rate limited), then retry gave covered |
+| Six scenarios through the API in the container | `NOISE` needs_info (1 question suppressed) · `DATES` needs_info (1 contradiction, none suppressed) · `CLEAR` covered · `BADROLE` fallback · `EXPIRED` not_covered by the rules · `FAIL` HTTP 503 `failed`, then the retry gave covered |
+| Original 36 UI checks, end to end, through the container API **with session isolation on** | 36/36 pass |
 | Human decisions | accept closed a claim as `covered`; refer closed another as `referred`; a second finalisation was refused (409) |
-| Restart the API container (start time changed) | all 6 claims and their statuses survived; a paused claim was finalised after the restart |
-| `down` (containers removed, volume kept) then `up` | all claims and decisions survived, so the state really lives on the volume |
-| UI health; UI container reaching the API | 200; 200 |
-| Original `docker-compose.yml` without a `.env` | fails immediately with `env file .../.env not found` |
-| Idle memory (after 3 claims) | API about 160 MiB, UI about 54 MiB (not under load) |
+| Restart the API container; `down` then `up` (volume kept) | claims and decisions survived both (start time confirmed changed) |
+| Process user | uid 10001 in both containers; the state folder is owned by that user |
+| Secrets | 0 `ANTHROPIC` environment variables in either container |
+| Limits (`docker inspect`) | 512 MB, 0.5 CPU, 200 processes, `cap_drop: ALL`, `no-new-privileges`, not privileged, restart `unless-stopped` |
+| Embedding model with **no network** (`--network none`) | retrieval works, so the model is in the image (about 167 MB of cache) |
+| Session isolation through the container | A lists 1 claim, B lists 0; B gets 404 reading or deciding A's claim; a request without a session id gets 400; two UI sessions have different ids and both show the banner |
+| Input limits | 2,001-character text and a 20 KB body both refused (413); the 21st claim in a session refused (429) |
+| Memory after use | API about 148 MiB, UI about 54 MiB (of 512 MiB; not under load) |
+| **Original `docker-compose.yml`** (real-model path), placeholder key, no claim submitted | builds; `/health` 200; `/claims` 200; UI 200; runs as uid 10001; the database file is created and writable on the volume |
+| Original compose file without a `.env` | fails at once with `env file .../.env not found` |
 
-**Non-root investigation (scratch image, repository unchanged).** The current image runs as `root` (uid 0). A fresh named volume at `/state` is root-owned, so a non-root process
-cannot write it (`attempt to write a readonly database`). A four-line change fixes this: create a user, create and `chown` `/state` and `/app`, set `USER` and `HOME`. In a scratch image built that way
-the scripted API ran as uid 10001, served a claim and kept it across a restart. **Not applied** to the repository's `Dockerfile` (needs approval).
+**A defect found and fixed while doing this.** `requirements.txt` was unpinned, so a fresh build installed `tokenizers` 1.0.1, which removed `Tokenizer.enable_truncation`, and Chroma's default embedding then fails
+(`AttributeError`). The earlier demo did not notice because the scripted server fakes retrieval, and the real Docker path could not have processed a claim. Fix: `tokenizers<1` in `requirements.txt` (a constraint, not a new dependency).
+It also means any CI run or new clone installing unpinned dependencies would have broken; a lock file is the proper long-term fix.
 
-**Still not verified:** processing a claim with a real key in Docker, a multi-platform build, behaviour under load, and the UI in a real browser.
+**Still not verified:** processing a claim with a real key in Docker, a multi-platform build, behaviour under load, rate limiting, the UI in a real browser, and any cloud deployment.
 
+## 5. Offline regression tests
+390 tests pass with no key and no network. CI runs them on every push.

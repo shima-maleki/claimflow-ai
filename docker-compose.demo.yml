@@ -1,31 +1,51 @@
-# Scripted-model demo in containers. NO API key, NO model access, synthetic data only.
+# PUBLIC-STYLE DEMO on a SCRIPTED model. No API key, no paid model access, synthetic data only.
 #   docker compose -f docker-compose.demo.yml up --build
-# UI: http://localhost:8501   API: http://localhost:8000   (the model is SCRIPTED: answers are canned)
+# UI: http://localhost:8501   API: http://localhost:8000
+# Every answer is canned (tests/smoke/smoke_server.py). Each browser session sees only its own claims.
+x-hardening: &hardening
+  restart: unless-stopped
+  cap_drop: [ALL]                          # no Linux capabilities
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 200
+  # runs as the non-root user baked into the image (uid 10001)
+
 services:
   api:
+    <<: *hardening
     build: .
     command: python tests/smoke/smoke_server.py 8000
+    # No env_file and no ANTHROPIC_* variable: the scripted server never creates an API client.
     environment:
       SMOKE_HOST: 0.0.0.0
-      SMOKE_DB: /state/smoke.db            # paused claims survive a container restart
+      SMOKE_DB: /state/smoke.db            # claims survive a container restart
+      SESSION_ISOLATION: "1"               # a session sees and can act on only its own claims
+      MAX_CLAIM_CHARS: "2000"
+      MAX_REQUEST_BYTES: "16384"
+      MAX_CLAIMS_PER_SESSION: "20"
+      MAX_TOTAL_CLAIMS: "300"              # the demo stops accepting claims when full; wipe the volume to reset
     ports: ["8000:8000"]
     volumes:
       - demo-state:/state
-      - model-cache:/root/.cache/chroma    # local embedding model, downloaded once
+    mem_limit: 512m
+    cpus: 0.5
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 10s
       timeout: 5s
       retries: 12
   ui:
+    <<: *hardening
     build: .
-    command: streamlit run ui/review.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    command: streamlit run ui/review.py --server.port 8501 --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false
     environment:
       API_URL: http://api:8000
+      MAX_CLAIM_CHARS: "2000"
+      DEMO_BANNER: "SCRIPTED-MODEL DEMO: the answers on this page are canned by a script, not produced by a real AI model, and say nothing about real accuracy. Synthetic data only: do not enter personal information. Everything is deleted periodically."
     ports: ["8501:8501"]
+    mem_limit: 512m
+    cpus: 0.5
     depends_on:
       api:
         condition: service_healthy
 volumes:
   demo-state:
-  model-cache:

@@ -1,5 +1,6 @@
 """Step 6: HTTP API. Submit a claim, inspect it, record the human decision."""
 import logging
+import re
 import sqlite3
 import threading
 import uuid
@@ -7,7 +8,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
 import chromadb
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from langgraph.checkpoint.sqlite import SqliteSaver
 from pydantic import BaseModel
@@ -89,6 +90,45 @@ def create_app(graph=None) -> FastAPI:
     def cfg(claim_id):
         return {"configurable": {"thread_id": claim_id}}
 
+    # ---- public-demo safeguards: all off unless the settings enable them (see app/core/config.py) ----
+    SESSION_ID = re.compile(r"^[0-9a-f]{16,64}$")
+
+    def session_of(request: Request) -> str | None:
+        """SESSION_ISOLATION=1: the caller's session id from the X-Session-Id header. None when isolation is off."""
+        if not settings.session_isolation:
+            return None
+        sid = request.headers.get("x-session-id", "")
+        if not SESSION_ID.match(sid):
+            raise HTTPException(400, "a valid X-Session-Id header is required")
+        return sid
+
+    def owned(sid: str | None, claim_id: str) -> bool:
+        return sid is None or claim_id.startswith(sid + ".")  # a session's claim ids start with its id
+
+    def own_claim(request: Request, claim_id: str) -> None:
+        """A claim of another session answers 404, exactly like a claim that does not exist."""
+        if not owned(session_of(request), claim_id):
+            raise HTTPException(404, "claim not found")
+
+    def thread_ids() -> list[str]:
+        ids: list[str] = []
+        for tup in app.state.graph.checkpointer.list(None):
+            tid = tup.config["configurable"]["thread_id"]
+            if tid not in ids:
+                ids.append(tid)
+        return ids
+
+    @app.middleware("http")
+    async def limit_request_size(request, call_next):
+        limit = settings.max_request_bytes
+        if limit and request.method in ("POST", "PUT", "PATCH"):
+            n = request.headers.get("content-length")
+            if n is None:
+                return JSONResponse({"detail": "Content-Length is required"}, status_code=411)
+            if not n.isdigit() or int(n) > limit:
+                return JSONResponse({"detail": f"request body is limited to {limit} bytes"}, status_code=413)
+        return await call_next(request)
+
     def snapshot(claim_id):
         snap = app.state.graph.get_state(cfg(claim_id))
         if not snap.values:
@@ -126,13 +166,23 @@ def create_app(graph=None) -> FastAPI:
                 "assessment": snap.values["assessment"]}
 
     @app.post("/claims")
-    def submit(body: NewClaim):
-        claim_id = str(uuid.uuid4())
+    def submit(request: Request, body: NewClaim):
+        sid = session_of(request)
+        if settings.max_claim_chars and len(body.text) > settings.max_claim_chars:
+            raise HTTPException(413, f"claim text is limited to {settings.max_claim_chars} characters in this demo")
+        if settings.max_total_claims or (sid and settings.max_claims_per_session):
+            ids = thread_ids()
+            if settings.max_total_claims and len(ids) >= settings.max_total_claims:
+                raise HTTPException(503, "the demo is full; please try again later", headers={"Retry-After": "600"})
+            if sid and settings.max_claims_per_session and sum(i.startswith(sid + ".") for i in ids) >= settings.max_claims_per_session:
+                raise HTTPException(429, f"this demo allows {settings.max_claims_per_session} claims per session")
+        claim_id = (f"{sid}." if sid else "") + str(uuid.uuid4())
         return run(claim_id, {"claim_id": claim_id, "raw_text": body.text})
 
     @app.post("/claims/{claim_id}/retry")
-    def retry(claim_id: str):
+    def retry(request: Request, claim_id: str):
         """Resume a failed or interrupted claim at the step that failed. Bounded."""
+        own_claim(request, claim_id)
         with lock_for(claim_id):
             snap = snapshot(claim_id)
             if current_status(claim_id, snap) not in ("failed", "interrupted"):
@@ -146,16 +196,14 @@ def create_app(graph=None) -> FastAPI:
             return run(claim_id, None)  # None = resume from the saved checkpoint
 
     @app.get("/claims")
-    def list_claims(status: str | None = None, limit: int = 50):
+    def list_claims(request: Request, status: str | None = None, limit: int = 50):
         """Newest first. Reads thread ids from the checkpoint store (fine for an MVP;
-        a real system would keep a claims table)."""
-        ids: list[str] = []
-        for tup in app.state.graph.checkpointer.list(None):
-            tid = tup.config["configurable"]["thread_id"]
-            if tid not in ids:
-                ids.append(tid)
+        a real system would keep a claims table). With session isolation: only the caller's claims."""
+        sid = session_of(request)
         out = []
-        for tid in ids:
+        for tid in thread_ids():
+            if not owned(sid, tid):
+                continue
             snap = app.state.graph.get_state(cfg(tid))
             st_ = current_status(tid, snap)
             if status and st_ != status:
@@ -171,12 +219,14 @@ def create_app(graph=None) -> FastAPI:
         return out
 
     @app.get("/claims/{claim_id}")
-    def get_claim(claim_id: str):
+    def get_claim(request: Request, claim_id: str):
+        own_claim(request, claim_id)
         snap = snapshot(claim_id)
         return {"status": current_status(claim_id, snap), **snap.values}
 
     @app.post("/claims/{claim_id}/decision")
-    def decide(claim_id: str, decision: HumanDecision):
+    def decide(request: Request, claim_id: str, decision: HumanDecision):
+        own_claim(request, claim_id)
         # One finalisation at a time per claim; the status check happens inside the lock.
         # (Process-local: with several workers a database-level constraint is needed.)
         with lock_for(claim_id):

@@ -9,3 +9,5 @@ uvicorn
 httpx
 streamlit
 pytest
+# tokenizers 1.0.x removed Tokenizer.enable_truncation, which chromadb 1.5.x (default ONNX embedding) calls. Verified failing in a fresh Docker build.
+tokenizers<1

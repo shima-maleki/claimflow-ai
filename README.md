@@ -52,7 +52,7 @@ Each row is something a reviewer can check in the code or the docs, not a claim 
 | **Real-model evaluation of this code** | **None.** Paused by an API spending cap until 2027-01-01 | [docs/evaluation-status.md](docs/evaluation-status.md) |
 | **Security and scalability** | What exists, what does not, what production would need | [docs/security-and-scalability.md](docs/security-and-scalability.md) |
 
-> **Read this first.** This implementation has **not been evaluated**: there is no measured accuracy, citation faithfulness, latency or cost, and no claim of improvement. A confident `covered` that hides an arguable exclusion cannot be caught deterministically. The UI was not tested in a real browser, and the prompts were never run against the real model. There is no authentication, locking is single-process, there is no input-size limit, and the Docker build was verified only to the point of starting and answering health and list requests (no claim processed). Full list: [Limitations](#limitations-honest).
+> **Read this first.** This implementation has **not been evaluated**: there is no measured accuracy, citation faithfulness, latency or cost, and no claim of improvement. A confident `covered` that hides an arguable exclusion cannot be caught deterministically. The UI was not tested in a real browser, and the prompts were never run against the real model. There is no authentication, locking is single-process, there is no input-size limit unless configured, and Docker was verified only with the scripted model (never with a real key). Full list: [Limitations](#limitations-honest).
 
 ## Quick start
 
@@ -111,7 +111,13 @@ python -m uvicorn app.main:app --port 8000        # terminal 1: the API
 python -m streamlit run ui/review.py              # terminal 2: the reviewer UI
 ```
 
-> This path has **not been run with the current implementation**: no API calls were made while preparing it. Or use `docker compose up` (UI on :8501, API on :8000). The build and the health and list endpoints were verified (see [verification](docs/verification.md#2-docker-build-and-runtime-no-api-calls)); processing a claim in Docker was not, as it needs a real key.
+> This path has **not been run with the current implementation**: no API calls were made while preparing it. Or use `docker compose up` (UI on :8501, API on :8000); the image runs as a non-root user and ships the embedding model. The build and the health and list endpoints were verified (see [verification](docs/verification.md)); processing a real claim in Docker was not, as it needs a real key.
+
+**The same demo in Docker** (no key, non-root, each browser session sees only its own claims, input and resource limits on, a visible scripted-model banner):
+
+```bash
+docker compose -f docker-compose.demo.yml up --build      # then open http://localhost:8501
+```
 
 ### API at a glance
 
@@ -246,7 +252,7 @@ docs/         PRD, architecture, review, eval report, evaluation-status, decisio
 - **Retrieval at this scale is easy:** the assessor sees about 13 clauses, near the whole policy. Real 50-page policies need query rewriting and reranking.
 - **Text input only.** No PDF/OCR ingestion. No authentication or multi-tenancy (out of scope by design).
 - **Prompt-injection defence is layered but not proven:** schema-constrained output, the assessor never sees raw claim text, and a regex scan. It handled the injected test claim; a determined attacker is untested.
-- **Docker was verified only partly.** The images build and the API and UI start and answer health and list requests (no key, no claim). Processing a claim, restart persistence and a real key were not tried in a container. The container runs as root.
+- **Docker was verified without a real key.** Build, start, health and list endpoints, the scripted-model demo (all six scenarios, restart persistence, non-root, no network needed for the embedding model) all pass. Processing a claim with a real key in a container, load behaviour and a cloud deployment were not tried.
 - Claim listing reads the checkpoint store; a real system would keep a claims table.
 - **Referred claims cannot be reopened yet.** `refer` closes the claim with outcome `referred`; there is no endpoint to attach new information and re-run the assessment. Reopening is planned with the claims table.
 - **Locking is single-process.** The per-claim lock that prevents double finalisation lives in the API process. With several workers a database-level unique constraint is required.
@@ -254,7 +260,7 @@ docs/         PRD, architecture, review, eval report, evaluation-status, decisio
 - **No manual-handling path for failed claims.** If the AI step cannot be recovered, the handler cannot finalise the claim without an AI recommendation (the extracted fields are shown, but the claim is not decidable).
 - **Concurrency control is single-process.** The per-claim locks (finalisation and retry) and the set of "claims being processed" live in the API process. With several workers a database-level constraint is required.
 - **Interrupted-claim detection is single-process.** A claim is "interrupted" if it is part-way through and this process is not running it. In a multi-worker deployment, a claim running in another worker would look interrupted and could be retried twice.
-- **No input size limit.** `POST /claims` accepts text of any length, so one huge submission could cost a lot. A limit is planned with the input-validation work.
+- **No input size limit by default.** Limits on claim length, request size and claim counts exist but are off unless configured (the public-demo compose file turns them on); rate limiting is left to the platform or a proxy.
 - **Duplicate LLM calls are possible.** The workflow checkpoints after a step completes. If the process dies, or the checkpoint write fails, after the LLM replied but before the checkpoint was saved, that step runs again on retry and is billed twice. Worst case per claim: each LLM step makes at most 2 content attempts x 3 HTTP attempts (1 + `LLM_MAX_RETRIES`), and a claim can be retried `MAX_CLAIM_RETRIES` times, so at most 12 + 3 x 6 = 30 requests across its life (failed HTTP requests are mostly not billed).
 - **Simulated versus real failures.** Failure handling is verified at three levels: (1) fake exceptions in unit tests; (2) the real Anthropic SDK against a local stub server that returns 500/529/429/401/400 (the exact number of HTTP attempts is asserted); (3) the real Anthropic API, only for a 401 (invalid key) and an unreachable endpoint. A real 429, 5xx or timeout from Anthropic was never observed, only simulated.
 - **Reviewer identity is unauthenticated.** `reviewer` is a free-text name or ID supplied by the client, so it is recorded but not verified. Authentication and roles are future work.

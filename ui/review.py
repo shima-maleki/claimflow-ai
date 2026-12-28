@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import uuid
 from pathlib import Path
 
 import httpx
@@ -12,6 +13,12 @@ OUTCOMES = ["covered", "partial", "not_covered"]
 ICON = {"failed": "⚠️", "interrupted": "⚠️", "covered": "🟢", "partial": "🟡", "not_covered": "🔴", "needs_info": "🟠"}
 
 st.set_page_config(page_title="ClaimFlow AI", layout="wide")
+
+# Public-demo mode. Off unless DEMO_BANNER is set, so the normal screen is unchanged.
+DEMO_BANNER = os.getenv("DEMO_BANNER", "").strip()
+MAX_CLAIM_CHARS = int(os.getenv("MAX_CLAIM_CHARS") or 0) or None  # None: no limit (Streamlit's meaning)
+if DEMO_BANNER:
+    st.warning(DEMO_BANNER, icon="🧪")
 
 
 def plain(text) -> str:
@@ -24,6 +31,9 @@ def plain(text) -> str:
 
 
 def api(method: str, path: str, **kw):
+    # One random id per browser session. The API ignores it unless session isolation is switched on.
+    sid = st.session_state.setdefault("session_id", uuid.uuid4().hex)
+    kw["headers"] = {**kw.get("headers", {}), "X-Session-Id": sid}
     r = httpx.request(method, f"{API}{path}", timeout=120, **kw)
     if r.status_code in (500, 503):  # an explicit processing failure is shown on the claim page
         try:
@@ -53,8 +63,12 @@ with st.sidebar:
     def load_sample():  # a keyed widget ignores `value=` after first render, so set state directly
         st.session_state["claim_text"] = samples.get(st.session_state["sample"], "")
 
-    st.selectbox("Load a sample", ["(write your own)"] + list(samples), key="sample", on_change=load_sample)
-    text = st.text_area("Claim text", height=180, key="claim_text")
+    if DEMO_BANNER:  # the samples are real-model examples; in the scripted demo a keyword picks the answer
+        st.caption("Scripted demo: start your text with one of NOISE, DATES, CLEAR, BADROLE, EXPIRED or FAIL. "
+                   "Use synthetic text only, never personal data.")
+    else:
+        st.selectbox("Load a sample", ["(write your own)"] + list(samples), key="sample", on_change=load_sample)
+    text = st.text_area("Claim text", height=180, key="claim_text", max_chars=MAX_CLAIM_CHARS)
     if st.button("Process claim", type="primary", disabled=not text.strip(), key="process"):
         with st.spinner("Extracting, validating, assessing..."):
             res = api("POST", "/claims", json={"text": text})

@@ -17,10 +17,11 @@ This is a portfolio-scale system. It is not deployed, has not been load-tested a
 ## What does not exist (known gaps)
 
 - **No authentication or roles.** Anyone who can reach the API can read and decide claims, and `reviewer` is not verified.
-- **No input size limit.** `POST /claims` accepts text of any length, so one very large submission could be expensive.
+- **No input size limit by default.** `MAX_CLAIM_CHARS`, `MAX_REQUEST_BYTES` and claim-count caps exist but are **off unless set**; the public-demo compose file sets them. See [deployment plan](deployment-plan.md).
 - **No rate limiting, TLS or CORS policy.** These would normally sit in a gateway.
 - **No data protection.** Claim text is stored in SQLite in plain form, with no encryption, retention policy or deletion path. The data here is synthetic. Real claims contain personal data that falls under data-protection law.
-- **No dependency or container scanning**, and the container runs as root.
+- **No dependency or container scanning.** The image now runs as a non-root user (uid 10001). Dependencies are unpinned apart from one constraint (`tokenizers<1`), so builds are not fully reproducible; a lock file is the fix.
+- **No per-user isolation in the normal mode.** `SESSION_ISOLATION=1` (demo mode) separates browser sessions, but it is a convenience for a public demo, not authentication: anyone can invent a session id.
 - **No load test.** Nothing is known about throughput or latency under load.
 
 ## Architectural trade-offs

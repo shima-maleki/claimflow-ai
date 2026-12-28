@@ -1,52 +1,50 @@
-# Plan: public scripted-model demo
+# Public scripted-model demo: safeguards, hosting comparison and recommendation
 
-**Status: a plan only. Nothing has been provisioned, deployed or paid for.** The goal is a public URL where anyone can try ClaimFlow AI **without any
-API key or paid model access**. The model in this demo is scripted ([tests/smoke/smoke_server.py](../tests/smoke/smoke_server.py)): every answer is canned,
-so it demonstrates the workflow, the checks and the review screen, **not** model quality.
+**Status: safeguards built and verified locally; nothing provisioned, deployed or paid for.** The goal is a public URL where anyone can try ClaimFlow AI with **no API key and no paid model access**.
+The model in the demo is scripted ([tests/smoke/smoke_server.py](../tests/smoke/smoke_server.py)): every answer is canned. It demonstrates the workflow, the checks and the review screen, **not model quality**.
 
-## What already works (verified locally in Docker)
-`docker compose -f docker-compose.demo.yml up --build` starts the real API, workflow, SQLite checkpoints and Streamlit UI on the scripted model, with no `.env` and no key
-([evidence](verification.md#4-scripted-model-demo-in-docker)). Idle memory measured after three claims: API about 160 MiB, UI about 54 MiB (not measured under load).
+Run it locally: `docker compose -f docker-compose.demo.yml up --build`, then open http://localhost:8501.
 
-## Decisions and gaps that need your approval
-| # | Gap | Why it matters in public | Smallest fix | Needs |
+## Safeguards (all off by default, so the normal application behaves as before)
+| Safeguard | How | Verified |
+|---|---|---|
+| **Scripted-model banner** | `DEMO_BANNER` shows a warning at the top of every page: canned answers, no real accuracy, synthetic data only | tests; two container sessions both show it |
+| **Session isolation** | `SESSION_ISOLATION=1`: the UI creates a random id per browser session; the API prefixes the claim id with it, lists only the caller's claims, and answers **404** (same as "not found") for another session's claim on read, decision and retry. A missing or malformed id is a 400 | 12 API tests incl. prefix-collision and forgery cases; end to end in containers (A sees 1, B sees 0, B gets 404) |
+| **Non-root container** | image runs as uid 10001; `/state` is owned by that user; `cap_drop: ALL`, `no-new-privileges` | `id -u` = 10001 in both containers |
+| **Pre-packaged embedding model** | downloaded at build time into the image, as the app user | retrieval works with `--network none` |
+| **Input limits** | claim text 2,000 characters (API and text box), request body 16 KB on every endpoint, 20 claims per session, 300 claims in total (then HTTP 503 until the volume is wiped) | tests; 2,001 chars and 20 KB bodies refused (413); 21st claim refused (429) |
+| **Resource limits** | 512 MB and 0.5 CPU per container, 200 processes, restart policy | `docker inspect` |
+| **No API key, no paid access** | no `env_file`, no `ANTHROPIC_*` variable, the scripted server never builds an API client | test; `env` shows 0 such variables in both containers |
+| **Synthetic data only** | stated in the banner and the sidebar; visitors are told not to enter personal data | text checked in tests |
+
+**Limits of these safeguards.** Not covered: rate limiting per IP and per second (the platform or a proxy must do that), TLS (the host provides it), a scheduled wipe of the volume, a Content-Length-less (chunked) request body,
+dependency and image vulnerability scans, and the UI tested in a real browser. A reload creates a new browser session, so a visitor's claims disappear from their view (the data stays on the volume until the wipe).
+The 300-claim cap means one abusive visitor can fill the demo for everyone; a per-IP limit at the proxy is the real fix.
+
+## Hosting comparison (official pages, read 2026-12-29; prices change, so confirm before signing up)
+Needs: two containers (API, UI), WebSockets (Streamlit), one API instance (SQLite state; two API instances would each have their own claims), HTTPS, low maintenance, low and predictable cost.
+Measured need: about 160 MiB (API) and 54 MiB (UI) idle, limited to 512 MB each.
+
+| | **Fly.io** | **Render** | **Google Cloud Run** | **Small VPS** (Hetzner / DigitalOcean) |
 |---|---|---|---|---|
-| 1 | **No scripted-model banner** | Visitors must not think the answers come from a real model. | A banner at the top of `ui/review.py`, shown only when `DEMO_BANNER` is set; off by default. | small UI change |
-| 2 | **No session isolation.** The claim list is global, so every visitor sees every claim. | Visitors would see each other's input. | Best: the UI creates a random session id and the API filters the list by it (about 30 to 50 lines, demo mode only). Cheaper and weaker: a shared demo with a clear notice "everything you type is visible to other visitors", plus a scheduled wipe. | small API and UI change, or accept the notice |
-| 3 | **No input limit** in the app | A huge paste costs memory, and a flood could fill the disk. | Reverse-proxy limits (body of about 8 KB, request rate per IP) with no code change; later an app-level limit. | proxy config |
-| 4 | **Runs as root** | A bug would give an attacker root in the container. | A four-line Dockerfile change (a user, a writable `/state`). **Tested in a scratch image**: the app serves a claim and keeps its state across a restart. | small Dockerfile change |
-| 5 | **The embedding model downloads at first start** | A public host needs outbound internet at startup and is slow to wake. | Download the model while building the image. | small Dockerfile change |
-| 6 | **State is a SQLite file** | Fine for a single instance; lost if the host has no disk. | Accept loss on redeploy (synthetic data), or use a small volume. | decision |
+| **Cost for this demo** | two 512 MB machines about **$7.4 to $8.8**/month (docs: shared-cpu-1x 512 MB $3.69; pricing page: shared-cpu-2x 512 MB $4.39: **the two pages conflict**), plus a 1 GB volume $0.15. Stopped machines cost only their disk. A $5 monthly credit with the Free plan was reported; verify | Free: $0. Paid: "Less than 1 CPU", 512 MB, **$7**/month per service, so about **$14**; a 1 CPU, 2 GB service is $25 | pay per use: free tier 180,000 vCPU-s, 360,000 GiB-s and 2 M requests a month; then $0.000024 per vCPU-s, $0.0000025 per GiB-s, $0.40 per M requests. Scale-to-zero is about **$0 to a few dollars**; keeping one instance warm is about $6.50 per service (my arithmetic, 0.5 vCPU, 0.5 GiB) | Hetzner CPX12 (1 vCPU, 2 GB, 40 GB) from **€9.99**/month excl. VAT in HEL (€11.99 FSN/NBG); DigitalOcean 1 vCPU, 2 GiB, 50 GiB **$12**/month. Cheaper Hetzner CX23 (4 GB, €5.99) was shown as unavailable |
+| **Free option** | $1 trial credit (7 days) with no card | 750 instance-hours a month, **sleeps after 15 min** (about 1 min to wake), **no persistent disk**, and a free service **cannot receive private network traffic**, so the API would have to be public | yes (above); a billing account is normally required (not stated on the pricing page) | none |
+| **Docker compatibility** | yes: `fly deploy` builds from the Dockerfile | yes: Docker builds | yes, but the pricing page describes deploying from source; a prebuilt image works too (not stated there) | full: you run `docker compose` yourself |
+| **Persistent storage** | volumes, $0.15 per GB-month, attached to one machine; snapshots $0.08 per GB-month (10 GB free) | disk $0.25 per GB-month, **paid services only** | **none found**: the pricing page lists only ephemeral disk. State is lost when the instance goes away | local disk included; snapshots €0.0143 per GB-month (Hetzner) or $0.06 (DigitalOcean) |
+| **Security** | HTTPS on the app hostname; a shared IPv4 is free; the API can stay on the private network | HTTPS included; private networking only between paid services | HTTPS included; IAM; needs `max-instances=1` for the API | **you** configure the firewall, TLS (for example Caddy), updates and SSH |
+| **Maintenance** | low: `flyctl`, no OS to patch | lowest: git-based deploys | medium: GCP project, billing, Artifact Registry, IAM | **highest**: OS patches, Docker, backups, monitoring |
+| **Cost control** | no hard cap found on the pricing pages; set an alert | fixed monthly price per service | budgets alert but do not stop spending; scale-to-zero keeps idle near $0 | a fixed monthly price (bills are capped per server) |
+| **Egress** | $0.02/GB (NA, EU), no free allowance | small included allowance, then $0.15/GB | 1 GiB a month free (North America) | 20 TB (Hetzner EU), 2,000 GiB (DigitalOcean) |
 
-Synthetic data only: the page must say so, and visitors must be told not to enter personal data.
+## Recommendation: **Fly.io**, two small machines
+It is the simplest option that is both reliable and cheap for this project: it builds from the Dockerfile you already have, gives HTTPS and a persistent volume without managing a server, lets the API stay off the public internet, and costs about $8 to $9 a month (possibly less with the free credit).
+- **Fallback: Render, two paid services (about $14).** Even less to operate (git deploys, fixed price), but dearer, and its free tier is unsuitable (sleeping, no disk, public API).
+- **Not first choice: Cloud Run.** Cheapest at idle, but it has no persistent disk, needs `max-instances=1` for the API, cold starts reload the app, and billing and IAM add setup. Fine if you accept that all claims vanish on scale-down.
+- **Not first choice: a VPS.** About the same money as Fly.io but you maintain the operating system, firewall and TLS. Choose it only if you want proxy-level rate limiting or full control.
+Whichever you pick: set a spend alert on day one, add rate limiting (platform setting or proxy), and schedule a wipe of the demo volume.
 
-## Hosting options (estimates from web searches on 2026-12-28; **verify on each provider's pricing page before signing up**)
-| Option | Shape | Estimated monthly cost | Notes |
-|---|---|---|---|
-| **Fly.io** | two small machines (API, UI) built from the Dockerfile | about $13 to $14 (shared 1 GB machine about $6.70 each; volumes $0.15 per GB-month). Sources disagree on the machine price. | Simple Docker deploys, HTTPS included, can stop machines when idle. |
-| **Render** | two web services | free tier exists (750 instance-hours a month; sleeps after 15 minutes idle; free services cannot receive private network traffic, so the UI would need the API's public URL). Starter is reported at about $7 per service, so about $14 for two. | Free tier is awkward for two cooperating services. |
-| **Google Cloud Run** | two services, scale to zero | a free tier exists; at this traffic likely $0 to a few dollars. Free-tier figures differ between pages. | No persistent disk, so state is lost on scale-to-zero (fine for a demo). Cold starts load the embedding model unless baked into the image. Needs a billing account. |
-| **One small VPS** with `docker compose` and a reverse proxy | one machine runs both containers | typically $5 to $12 (not researched) | Most control (proxy limits, wipe cron) and the most to look after. |
-| **Hugging Face Spaces** | a Docker Space (one container) | docs list CPU Basic as free, but several forum reports from 2026 say new free accounts cannot create one | Would need API and UI bundled into one container. Not recommended: access is uncertain. |
-
-**Recommendation:** Fly.io (or one small VPS if you want proxy-level limits). A custom domain is optional (usually about $10 to $15 a year; not researched).
-Set the provider's spend alert to the lowest value it allows, and use a card or plan with a hard limit if available.
-
-## Safeguards to put in place
-- **No key, no paid model:** the demo compose file has no `env_file`, the image has no key, and the scripted server never builds an API client. Verify with `env | grep -c ANTHROPIC` inside the container (expected 0). Block outbound traffic if the host allows it, once the model is baked into the image.
-- **Resource limits:** memory limit about 512 MB per container and a CPU limit, a restart policy, and request timeouts.
-- **Input and abuse limits:** body size, request rate per IP, and a connection cap at the proxy. Streamlit's own limits stay on.
-- **Basic security:** HTTPS from the host, non-root user, no secrets, no claim text in logs (already tested), security headers at the proxy, a dependency scan (`pip-audit`) and an image scan before release (not run yet).
-- **Data:** synthetic only, a visible notice, a scheduled wipe of the state volume.
-- **Takedown:** one command to stop the services, and no credentials worth stealing on the host.
-
-## Deployment verification (to run after deploying, and to paste into the README)
-1. `GET /health` on the public URL returns 200 over HTTPS, and the UI loads with the **scripted-model banner**.
-2. All six scenarios give the documented result through the public URL (script: `tests/smoke/smoke_ui.py` pointed at the public API, plus the six `POST /claims` checks).
-3. An oversized body and a burst of requests are refused by the proxy.
-4. `env | grep -c ANTHROPIC` is 0 in both containers, and the process runs as a non-root user.
-5. Two browsers do not see each other's claims (only if fix 2 is made).
-6. Record the date, commit SHA and URL in `docs/verification.md`, then put the URL in the README **labelled "scripted model"**.
-
-## What I need from you
-Which platform; whether I may make the small changes in rows 1, 2, 4 and 5 (each is guarded so default behaviour stays the same); who creates the account, billing and spend alert. I will not provision anything until you approve.
+## Deployment checklist (after you approve; nothing has been done)
+1. Create the account and spend alert; I will not handle payment details.
+2. Deploy the two services from this repository with the environment in `docker-compose.demo.yml`.
+3. Verify over HTTPS: `/health`; the banner on the page; the six scenarios; two browsers do not see each other's claims; an oversized body and a long text are refused; `env | grep -ci anthropic` is 0; the process is not root.
+4. Record the date, commit and URL in `docs/verification.md`, then put the URL in the README, **labelled "scripted model"**.
