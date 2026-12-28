@@ -1,0 +1,31 @@
+# Scripted-model demo in containers. NO API key, NO model access, synthetic data only.
+#   docker compose -f docker-compose.demo.yml up --build
+# UI: http://localhost:8501   API: http://localhost:8000   (the model is SCRIPTED: answers are canned)
+services:
+  api:
+    build: .
+    command: python tests/smoke/smoke_server.py 8000
+    environment:
+      SMOKE_HOST: 0.0.0.0
+      SMOKE_DB: /state/smoke.db            # paused claims survive a container restart
+    ports: ["8000:8000"]
+    volumes:
+      - demo-state:/state
+      - model-cache:/root/.cache/chroma    # local embedding model, downloaded once
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  ui:
+    build: .
+    command: streamlit run ui/review.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    environment:
+      API_URL: http://api:8000
+    ports: ["8501:8501"]
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  demo-state:
+  model-cache:

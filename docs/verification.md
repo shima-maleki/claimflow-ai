@@ -64,3 +64,30 @@ Recall is averaged per claim: the share of that claim's expected clauses that we
 
 ## 3. Offline regression tests
 297 tests pass with no key and no network. CI runs them on every push: see the badge in the [README](../README.md).
+
+## 4. Scripted-model demo in Docker
+
+Run on 2026-12-28.
+
+| | |
+|---|---|
+| **Run on** | branch `completion/final-evaluation` (based on `main` at `65ff3d5`), Docker Desktop 29.5.2, macOS arm64 |
+| **How** | `docker compose -f docker-compose.demo.yml up --build`: the real API, workflow, SQLite checkpoints and UI image, with the scripted model. No `.env`, no key, no API call. |
+
+| Check | Result |
+|---|---|
+| Build and start; API health check | both containers up; `api` reports healthy |
+| Six scenarios through the API in the container | `NOISE` needs_info (1 question suppressed) · `DATES` needs_info (1 contradiction, none suppressed) · `CLEAR` covered · `BADROLE` fallback (needs_info) · `EXPIRED` not_covered by the rules · `FAIL` HTTP 503 `failed` (rate limited), then retry gave covered |
+| Human decisions | accept closed a claim as `covered`; refer closed another as `referred`; a second finalisation was refused (409) |
+| Restart the API container (start time changed) | all 6 claims and their statuses survived; a paused claim was finalised after the restart |
+| `down` (containers removed, volume kept) then `up` | all claims and decisions survived, so the state really lives on the volume |
+| UI health; UI container reaching the API | 200; 200 |
+| Original `docker-compose.yml` without a `.env` | fails immediately with `env file .../.env not found` |
+| Idle memory (after 3 claims) | API about 160 MiB, UI about 54 MiB (not under load) |
+
+**Non-root investigation (scratch image, repository unchanged).** The current image runs as `root` (uid 0). A fresh named volume at `/state` is root-owned, so a non-root process
+cannot write it (`attempt to write a readonly database`). A four-line change fixes this: create a user, create and `chown` `/state` and `/app`, set `USER` and `HOME`. In a scratch image built that way
+the scripted API ran as uid 10001, served a claim and kept it across a restart. **Not applied** to the repository's `Dockerfile` (needs approval).
+
+**Still not verified:** processing a claim with a real key in Docker, a multi-platform build, behaviour under load, and the UI in a real browser.
+
