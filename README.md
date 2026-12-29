@@ -44,7 +44,7 @@ Each row is something a reviewer can check in the code or the docs, not a claim 
 
 | What | Result | Where |
 |---|---|---|
-| **Offline tests** | 420 pass with no API key and no network; CI runs them on every push | badge above, [`tests/`](tests/) |
+| **Offline tests** | 436 pass with no API key and no network; CI runs them on every push | badge above, [`tests/`](tests/) |
 | **Retrieval (local, free)** | Recall@1 / @3 / @5 = **51% / 70% / 78%** for similarity alone; separately, **96% recall** for the app's combined method, which passes about **13.1 clauses** per claim (so it is *not* a Recall@5). 37 synthetic claims, `main` at `f6a8120`. This is an easy test (about 13 clauses per claim); see its limits | [docs/verification.md](docs/verification.md), [raw output](docs/evidence/retrieval_main_f6a8120.txt) |
 | **Docker** | Both images build; `/health` and `/claims` return 200; the UI container reaches the API. No claim was processed and no key was used | [docs/verification.md](docs/verification.md#2-docker-build-and-runtime-no-api-calls) |
 | **Offline end-to-end demo** | 36 checks drive the real API, workflow, rules and UI on a **scripted** model | [Quick start](#3-try-the-offline-demo-scripted-model) |
@@ -77,7 +77,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-420 tests, no API key, no external calls. The first run downloads a small local embedding model (about 80 MB) once; after that nothing needs the network.
+436 tests, no API key, no external calls. The first run downloads a small local embedding model (about 80 MB) once; after that nothing needs the network.
 
 ### 3. Try the offline demo (scripted model)
 
@@ -122,6 +122,17 @@ python -m streamlit run ui/review.py              # terminal 2: the reviewer UI
 docker compose -f docker-compose.demo.yml up --build      # then open http://localhost:8501
 ```
 
+### Screenshots (scripted model)
+
+> **These screenshots show the scripted-model demo: the answers are canned, not from a real AI model.** See [docs/media/README.md](docs/media/README.md) for what each shows and how they were made.
+
+| | |
+|---|---|
+| ![First load: scripted-model banner and empty queue](docs/media/scripted-demo-1-first-load.png) | ![A processed claim awaiting human review](docs/media/scripted-demo-2-covered-awaiting-review.png) |
+| *First load: banner, keyword hint, empty queue* | *Claim awaiting review: canned recommendation, evidence and facts* |
+| ![Closed after a human override](docs/media/scripted-demo-3-closed-after-override.png) | ![A second browser sees an empty queue](docs/media/scripted-demo-4-second-browser-isolated.png) |
+| *Human override recorded next to the AI recommendation* | *A second browser session cannot see the first one's claim* |
+
 ### API at a glance
 
 ```
@@ -141,7 +152,7 @@ Other commands:
 | | What it covers |
 |---|---|
 | **Implemented** | extraction, deterministic rules that return verified facts, retrieval, an assessor with deterministic checks and a question filter, a human-review step (accept, override, refer), error handling with bounded retries, an audit trail, a reviewer UI |
-| **Offline-tested** | 420 offline tests with no API key and no network, and an integrated smoke test (`tests/smoke/`, 36 checks) that drives the real Streamlit script against the real API with a **scripted fake model**. It uses Streamlit's test harness, **not a real browser** |
+| **Offline-tested** | 436 offline tests with no API key and no network, and an integrated smoke test (`tests/smoke/`, 36 checks) that drives the real Streamlit script against the real API with a **scripted fake model**. It uses Streamlit's test harness, **not a real browser** |
 | **Previously evaluated** | only **other** implementations: the original MVP, the approved baseline (commit `db8f99a`) and an experimental design that was not adopted. See [eval/results/MANIFEST.md](eval/results/MANIFEST.md) |
 | **Not evaluated** | **this implementation**: no measured accuracy, citation faithfulness, latency or cost, and no claim of improvement |
 | **Known limitations** | listed below |
@@ -272,4 +283,4 @@ docs/         PRD, architecture, review, eval report, evaluation-status, decisio
 
 Evaluate the current implementation when budget allows (see [docs/evaluation-status.md](docs/evaluation-status.md)), then consider: the verdict format and a compact version of it, a corrected evaluation dataset, a registration country in the policy register, PDF ingestion, a claims table, and auth/roles.
 
-Docs: [PRD](docs/prd.md) · [Architecture](docs/architecture.md) · [Design review](docs/review.md) · [Eval report (original MVP)](docs/eval-report.md) · [Evaluation status](docs/evaluation-status.md) · [Decisions](docs/decisions-d1-d7.md) · [Verification evidence](docs/verification.md) · [Security and scalability](docs/security-and-scalability.md) · [Learning roadmap](docs/learning-roadmap.md) · [Manual review](docs/manual-review-claims.md)
+Docs: [PRD](docs/prd.md) · [Architecture](docs/architecture.md) · [Design review](docs/review.md) · [Eval report (original MVP)](docs/eval-report.md) · [Evaluation status](docs/evaluation-status.md) · [Decisions](docs/decisions-d1-d7.md) · [Verification evidence](docs/verification.md) · [Evaluation runbook](docs/evaluation-runbook.md) · [Fly.io deployment](docs/deployment-fly.md) · [Security and scalability](docs/security-and-scalability.md) · [Learning roadmap](docs/learning-roadmap.md) · [Manual review](docs/manual-review-claims.md)

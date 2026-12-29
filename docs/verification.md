@@ -109,5 +109,17 @@ Branch `completion/final-evaluation`; Docker Desktop 29.5.2 on macOS arm64; real
 
 **Not verified:** anything on Fly.io itself (no account, no `flyctl`, no `fly config validate`); WebSockets through Fly's proxy; per-visitor limits with real `Fly-Client-IP` headers (tested with a stub header only); behaviour under load; a re-scan after the final build.
 
-## 7. Offline regression tests
-420 tests pass with no key and no network (the 297 existing tests are unchanged). CI runs them on every push.
+## 7. Final-stage checks (2026-12-29)
+
+| Check | Result |
+|---|---|
+| **Dependency lock** (`requirements.lock`, 126 packages, SHA-256 hashes, all platforms) | a fresh virtual environment installed with `--require-hashes` passes the whole suite; the Docker image built from it has exactly the locked versions; CI installs the lock |
+| `pip-audit` on the lock, Trivy on the image | 9 advisories in 3 Python packages (all assessed, see [security](security-and-scalability.md)); 0 fixable Python findings other than a pip-vendored `setuptools`; 53 high Debian findings with no upstream fix |
+| **orjson critical advisory** | no fixed release exists. Uninstalling it breaks Chroma. **Zero orjson calls** in the 420-test run and inside the running API and UI containers under real traffic; a suite-wide tripwire now fails CI if that changes |
+| Advisory gate (`scripts/check_advisories.py`) | 0 unaccepted findings against `scripts/accepted_advisories.txt`; 4 unit tests, including a new advisory failing the gate |
+| Screenshots | four unedited real-Chrome screenshots of the **scripted** demo in `docs/media/`, each labelled; 15/15 browser checks in the run that made them |
+| Fly.io configuration | parsed and tested only; `fly config validate` **not run** (no `flyctl`) |
+| Evaluation runbook | every command's flags checked against the real `--help`; every paid command has a budget; **no paid call made** |
+
+## 8. Offline regression tests
+All offline tests pass with no key and no network (the original 297 are unchanged); the count is in the pull-request summary and in CI.

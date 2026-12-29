@@ -37,6 +37,7 @@ with sync_playwright() as p:
     box=banner.bounding_box(); check("banner is at the top of the main area", box is not None and box["y"] < 200, f"y={box and round(box['y'])}")
     pg.get_by_text(re.compile("Scripted demo: start your text")).wait_for(timeout=30000)
     check("sample dropdown is replaced by the scripted-demo hint", pg.get_by_text(re.compile("Scripted demo: start your text")).is_visible() and pg.get_by_text("Load a sample").count()==0)
+    pg.get_by_role("button", name="Process claim").wait_for(timeout=30000)  # the page is fully drawn
     pg.screenshot(path=OUT+"1-first-load.png")
     ta=pg.get_by_label("Claim text")
     ta.click(); ta.press_sequentially("x"*2100, delay=0)
@@ -49,7 +50,8 @@ with sync_playwright() as p:
     check("a claim is processed and awaits review", bool(re.search(r"Claim \w+.*awaiting review", body, re.S)) or "Your decision" in body)
     check("source is shown as the AI model (the scripted one) with an uncalibrated confidence label", "Produced by: the AI model" in body and "uncalibrated" in body)
     check("the facts table can be opened", pg.get_by_text(re.compile("What the rules checked")).count()>0)
-    pg.screenshot(path=OUT+"2-covered-awaiting-review.png", full_page=True)
+    pg.mouse.move(800, 500); pg.mouse.wheel(0, -4000); pg.wait_for_timeout(500)  # scroll to the top
+    pg.screenshot(path=OUT+"2-covered-awaiting-review.png")
     pg.get_by_text("Override: choose a different decision").click()
     pg.get_by_label(re.compile("Justification")).fill("short")
     pg.get_by_label("Your name or ID").fill("browser-check")
@@ -59,15 +61,18 @@ with sync_playwright() as p:
     pg.get_by_label(re.compile("Justification")).fill("Photos show the damage is pre-existing, so we override.")
     pg.get_by_role("button", name="Submit decision").click()
     pg.get_by_text(re.compile("Closed: ")).first.wait_for(timeout=20000)
+    pg.get_by_text(re.compile("AI recommended: covered")).wait_for(timeout=20000)  # rendered just after the success banner
     body=pg.inner_text("body")
     check("override closes the claim and keeps the AI recommendation visible", "AI recommended: covered" in body)
-    pg.screenshot(path=OUT+"3-closed-after-override.png", full_page=True)
+    pg.mouse.move(800, 500); pg.mouse.wheel(0, -4000); pg.wait_for_timeout(500)
+    pg.screenshot(path=OUT+"3-closed-after-override.png")
     # a second, separate browser
     ctx2=b.new_context(viewport={"width":1400,"height":1000}); p2=ctx2.new_page()
     p2.goto(BASE, wait_until="domcontentloaded"); p2.get_by_text("SCRIPTED-MODEL DEMO").first.wait_for(timeout=45000)
     p2.wait_for_timeout(2500); body2=p2.inner_text("body")
     check("a second browser shows the banner", p2.get_by_text("SCRIPTED-MODEL DEMO").first.is_visible())
     check("a second browser does NOT see the first browser's claim", "Closed" not in body2 and "browser-check" not in body2 and "Claim abc" not in body2 and re.search(r"CMP-\d+", body2) is None, "no policy numbers or closed claims listed")
+    p2.get_by_role("button", name="Process claim").wait_for(timeout=30000)
     p2.screenshot(path=OUT+"4-second-browser-empty-queue.png")
     # reload creates a new session: the first browser's claim disappears from view
     pg.reload(); pg.get_by_text("SCRIPTED-MODEL DEMO").first.wait_for(timeout=45000); pg.wait_for_timeout(2500)
