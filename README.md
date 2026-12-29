@@ -44,7 +44,7 @@ Each row is something a reviewer can check in the code or the docs, not a claim 
 
 | What | Result | Where |
 |---|---|---|
-| **Offline tests** | 436 pass with no API key and no network; CI runs them on every push | badge above, [`tests/`](tests/) |
+| **Offline tests** | 445 pass with no API key and no network; CI runs them on every push | badge above, [`tests/`](tests/) |
 | **Retrieval (local, free)** | Recall@1 / @3 / @5 = **51% / 70% / 78%** for similarity alone; separately, **96% recall** for the app's combined method, which passes about **13.1 clauses** per claim (so it is *not* a Recall@5). 37 synthetic claims, `main` at `f6a8120`. This is an easy test (about 13 clauses per claim); see its limits | [docs/verification.md](docs/verification.md), [raw output](docs/evidence/retrieval_main_f6a8120.txt) |
 | **Docker** | Both images build; `/health` and `/claims` return 200; the UI container reaches the API. No claim was processed and no key was used | [docs/verification.md](docs/verification.md#2-docker-build-and-runtime-no-api-calls) |
 | **Offline end-to-end demo** | 36 checks drive the real API, workflow, rules and UI on a **scripted** model | [Quick start](#3-try-the-offline-demo-scripted-model) |
@@ -52,7 +52,7 @@ Each row is something a reviewer can check in the code or the docs, not a claim 
 | **Real-model evaluation of this code** | **None.** Paused by an API spending cap until 2027-01-01 | [docs/evaluation-status.md](docs/evaluation-status.md) |
 | **Public-demo safeguards** | session isolation, scripted-model banner, input, rate and claim limits (held under 40 parallel requests), 60-minute cleanup, private backend, non-root image with the model baked in. Verified in containers and in real Chrome (15/15). **Not deployed** | [docs/deployment-plan.md](docs/deployment-plan.md), [docs/verification.md](docs/verification.md#6-pre-deployment-hardening-2026-12-29) |
 | **Dependency and image scans** | `pip-audit` and Trivy run once; open findings listed with whether they apply (none fixed upstream for Chroma server, orjson and the Debian base) | [docs/security-and-scalability.md](docs/security-and-scalability.md) |
-| **Hosting plan** | Fly.io configuration prepared, **not deployed**; about $4.3 to $5 a month typical, at most about $9; no hard spending cap exists | [docs/deployment-fly.md](docs/deployment-fly.md) |
+| **Hosting plan** | Fly.io configuration prepared, **not deployed**; about $4.3 a month typical, $7.4 if both machines run all month; no hard spending cap exists; `fly.*.toml` validated locally with flyctl | [docs/deployment-fly.md](docs/deployment-fly.md) |
 | **Security and scalability** | What exists, what does not, what production would need | [docs/security-and-scalability.md](docs/security-and-scalability.md) |
 
 > **Read this first.** This implementation has **not been evaluated**: there is no measured accuracy, citation faithfulness, latency or cost, and no claim of improvement. A confident `covered` that hides an arguable exclusion cannot be caught deterministically. The UI was checked in real Chrome only against the scripted model, and the prompts were never run against the real model. There is no authentication, locking is single-process, there is no input-size limit unless configured, and Docker was verified only with the scripted model (never with a real key). Full list: [Limitations](#limitations-honest).
@@ -77,7 +77,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-436 tests, no API key, no external calls. The first run downloads a small local embedding model (about 80 MB) once; after that nothing needs the network.
+445 tests, no API key, no external calls. The first run downloads a small local embedding model (about 80 MB) once; after that nothing needs the network.
 
 ### 3. Try the offline demo (scripted model)
 
@@ -152,7 +152,7 @@ Other commands:
 | | What it covers |
 |---|---|
 | **Implemented** | extraction, deterministic rules that return verified facts, retrieval, an assessor with deterministic checks and a question filter, a human-review step (accept, override, refer), error handling with bounded retries, an audit trail, a reviewer UI |
-| **Offline-tested** | 436 offline tests with no API key and no network, and an integrated smoke test (`tests/smoke/`, 36 checks) that drives the real Streamlit script against the real API with a **scripted fake model**. It uses Streamlit's test harness, **not a real browser** |
+| **Offline-tested** | 445 offline tests with no API key and no network, and an integrated smoke test (`tests/smoke/`, 36 checks) that drives the real Streamlit script against the real API with a **scripted fake model**. It uses Streamlit's test harness, **not a real browser** |
 | **Previously evaluated** | only **other** implementations: the original MVP, the approved baseline (commit `db8f99a`) and an experimental design that was not adopted. See [eval/results/MANIFEST.md](eval/results/MANIFEST.md) |
 | **Not evaluated** | **this implementation**: no measured accuracy, citation faithfulness, latency or cost, and no claim of improvement |
 | **Known limitations** | listed below |

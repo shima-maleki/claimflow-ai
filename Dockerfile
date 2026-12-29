@@ -17,6 +17,10 @@ ENV HOME=/home/app
 RUN python -c "from chromadb.utils.embedding_functions import DefaultEmbeddingFunction as E; E()(['warm up'])" \
     && test -d /home/app/.cache/chroma
 
+# Runtime protection against the unfixed orjson advisories: fail closed if anything ever calls orjson (see deploy/guard/sitecustomize.py).
+COPY deploy/guard/sitecustomize.py /opt/guard/sitecustomize.py
+ENV PYTHONPATH=/opt/guard
+
 COPY --chown=app:app . .
 EXPOSE 8000 8501
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

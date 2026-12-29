@@ -50,7 +50,8 @@ $PY scripts/check_advisories.py $ARGS && ok "no unaccepted HIGH/CRITICAL Python 
 step "8. Fly.io configuration"
 if command -v fly >/dev/null 2>&1 || command -v flyctl >/dev/null 2>&1; then
   F=$(command -v fly || command -v flyctl)
-  for f in fly.api.toml fly.ui.toml; do "$F" config validate --config "$f" >/dev/null 2>&1 && ok "$f validates" || bad "$f failed 'fly config validate'"; done
+  # flyctl checks the file locally but still demands a token to start; a placeholder is enough (it is never used to log in)
+  for f in fly.api.toml fly.ui.toml; do FLY_API_TOKEN=${FLY_API_TOKEN:-placeholder-not-a-real-token} "$F" config validate --strict --config "$f" >/dev/null 2>&1 && ok "$f validates (local, strict)" || bad "$f failed 'fly config validate'"; done
 else
   [ "${REQUIRE_FLY:-0}" = "1" ] && bad "flyctl not installed: the Fly configuration has NOT been validated" || warn "flyctl not installed: the Fly configuration has NOT been validated (set REQUIRE_FLY=1 to make this fail)"
 fi

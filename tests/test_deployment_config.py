@@ -1,4 +1,7 @@
 """The demo's compose and Fly.io configuration, checked as data. Nothing is deployed or contacted."""
+import os
+import shutil
+import subprocess
 import tomllib
 from pathlib import Path
 
@@ -77,3 +80,13 @@ def test_fly_and_compose_use_the_same_safeguards_and_banner(compose, api, ui):
     banner = ui["env"]["DEMO_BANNER"]
     assert "SCRIPTED" in banner and "Synthetic data only" in banner and "60 minutes" in banner
     assert "ttl" not in api["env"] and api["env"]["DEMO_TTL_MINUTES"] == "60"
+
+
+# ---------------- flyctl's own validator (skipped where flyctl is not installed, such as CI) ----------------
+
+@pytest.mark.skipif(shutil.which("fly") is None, reason="flyctl not installed")
+@pytest.mark.parametrize("name", ["fly.api.toml", "fly.ui.toml"])
+def test_flyctl_validates_the_fly_configuration(name):
+    env = {**os.environ, "FLY_API_TOKEN": os.environ.get("FLY_API_TOKEN", "placeholder-not-a-real-token")}  # the validator is local; it only wants a token to start
+    r = subprocess.run(["fly", "config", "validate", "--strict", "--config", name], capture_output=True, text=True, cwd=ROOT, env=env, timeout=60)
+    assert r.returncode == 0 and "Configuration is valid" in r.stdout, r.stdout + r.stderr

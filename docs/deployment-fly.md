@@ -38,10 +38,12 @@ visitor ──HTTPS──▶ claimflow-demo-ui   (public, Streamlit, auto-stops 
 
 ## 2. Validate the configuration (nothing is created by these commands)
 ```bash
-fly config validate --config fly.api.toml
-fly config validate --config fly.ui.toml
+FLY_API_TOKEN=placeholder-not-a-real-token fly config validate --strict --config fly.api.toml
+FLY_API_TOKEN=placeholder-not-a-real-token fly config validate --strict --config fly.ui.toml
 ```
-Both must print that the configuration is valid. If a flag or key is rejected, fix the file, re-run the tests (`python -m pytest -q tests/test_deployment_config.py`) and the gate script.
+**Done on 2026-12-30 with flyctl v0.5.43 (installed with Homebrew): both files print "Configuration is valid", including `--strict`.** `flyctl` checks the file locally but refuses to start without a token, so a placeholder is used; no account was contacted or logged in to.
+I confirmed the validator is real: it rejected a string where a port number belongs and an invalid machine size. **Limits:** it does not catch an unknown top-level key, it does not check that the app name is free, and it cannot show that the build or the machine size will be accepted on Fly's side: only a real deploy does.
+`scripts/predeploy_check.sh` runs the same check (step 8), and `tests/test_deployment_config.py` runs it wherever `flyctl` is installed. If a flag or key is rejected later, fix the file and re-run both.
 
 ## 3. Deploy (to run after approval; run from the repository root, on the commit the gate passed on)
 ```bash
@@ -88,16 +90,16 @@ Re-run `scripts/predeploy_check.sh` monthly (new advisories appear) and whenever
 ## Estimated monthly cost (Fly documentation read 2026-12-29; confirm on the pricing page)
 | Item | Basis | Per month |
 |---|---|---|
-| API machine, always on | shared-cpu-1x, 512 MB: $3.69 (docs.fly.io). The pricing page lists a 512 MB preset at $4.39 and labels it shared-cpu-2x: the two pages **disagree** | **$3.69 to $4.39** |
-| UI machine | same price while running, billed per second; it stops when idle. 10% uptime is about $0.40; stopped, only its root disk is billed ($0.15 per GB-month, about $0.2) | **$0.6 typical, up to $3.69 to $4.39 if always on** |
+| API machine, always on | shared-cpu-1x, 512 MB = the 256 MB preset ($2.19) plus 256 MB of extra RAM at $6.00 per GB ($1.50) = **$3.69**. (The $4.39 figure on the pricing page is the *shared-cpu-2x* preset, not ours: the pages agree once you read the preset names.) Neither page shows an effective date | **$3.69** |
+| UI machine | same price while running, billed per second; it stops when idle. 10% uptime is about $0.40; stopped, only its root disk is billed ($0.15 per GB-month, about $0.2) | **about $0.6 typical, $3.69 if always on** |
 | Volumes, snapshots | none | $0 |
 | IP addresses | shared IPv4 for the UI is free; the API has none | $0 |
 | Outbound traffic | $0.02 per GB in North America and Europe, no free allowance | a few cents |
 | Builds and registry | described as free "currently" | $0 |
-| **Total** | | **about $4.3 to $5 typical; $7.4 to $8.8 if both machines run all month** (taxes not included) |
+| **Total** | | **about $4.3 typical; $7.38 if both machines run all month; plus a few cents of traffic** (taxes not included) |
 
-The Free plan gives "$5 of usage every month" once a card is on file. Per the documentation, **if usage passes $5 the whole month is billed at standard rates**, so a typical month could be $0 and an always-on month about $7.4 to $8.8.
-Plan for **no more than about $9 a month**, plus any tax.
+The Free plan gives "$5 of usage every month" once a card is on file. Per the documentation, **if usage passes $5 the whole month is billed at standard rates**, so a typical month could be $0 (about $4.3 of usage is inside the $5 allowance) and an always-on month about $7.4.
+Plan for **no more than about $8 a month**, plus any tax: the figure is calculated from the published rates, not observed.
 
 ## Spending controls (what Fly offers, from its billing documentation)
 | Control | Available? |

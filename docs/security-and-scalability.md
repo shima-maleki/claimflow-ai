@@ -81,15 +81,31 @@ Regenerate it deliberately, then re-run the tests and `scripts/predeploy_check.s
 | Upgrade | impossible today |
 | Downgrade | not a fix |
 | Uninstall orjson | **does not work**: Chroma imports it at start-up (`import orjson` fails) |
-| Replace it with a stand-in module that raises when used | would make any future call fail loudly, but it means shipping a fake `orjson`; I do **not** recommend it |
+| Replace the package with a stand-in module | would ship a fake `orjson`; **not done** |
+| **Runtime guard (adopted, 2026-12-30)** | `deploy/guard/sitecustomize.py` is on `PYTHONPATH` in the image, so Python loads it **before any application code**. It replaces `orjson.dumps` and `orjson.loads` with functions that raise (writing only `BLOCKED: orjson.<name>` to stderr, never data). Every package that uses orjson does `import orjson` and looks the function up at call time (checked: only Chroma imports it), so the guard covers them all, in the API, the UI and any other process in the image. Nothing in ClaimFlow's architecture changes. **Fail-closed trade-off:** if a future dependency really needs orjson, that request errors instead of running vulnerable native code; set `ALLOW_ORJSON=1` to switch it off after upgrading to a fixed release |
 | **Tripwire (adopted)** | `tests/conftest.py` records every orjson call and every import of Chroma's server module, and **fails the test run** if either ever happens. A future change that makes the advisory reachable cannot pass CI unnoticed |
 | Contain the damage (adopted) | the demo holds only synthetic data and no secrets; non-root user; all capabilities dropped; no new privileges; memory, CPU and process limits; the API is private; an ephemeral disk; an automatic 60-minute wipe |
 
-**Assessment.** The critical orjson advisory is **not applicable to this application's reachable code**, and the Chroma server advisories are not applicable at all. That is a judgement backed by the evidence above, not a fix:
-if a fixed orjson is released, update the lock, re-run the tests and scans, and redeploy. **Recorded as an accepted residual risk that needs your sign-off before public deployment** (see the blockers in the pull-request summary).
+**Assessment (final reachability review, 2026-12-30).** The critical orjson advisory is **not reachable** (zero calls in the suite and in live containers) **and is now blocked at runtime** in the deployed image (the guard, verified in both containers: a direct call raises, the real-browser check passes 15/15, offline retrieval works with no network, and there were 0 `BLOCKED` lines in the logs after a full session). The Chroma server advisories are not applicable at all.
+The vulnerable native code can therefore not run in the deployed demo. **What the guard does not cover:** a plain local virtual environment (no `PYTHONPATH`; there the tripwire in the tests is the protection), other native bugs in other libraries, and anything that loads orjson's compiled module by a path other than `import orjson`. If a fixed orjson is released: update the lock, re-run the tests and scans, remove the accepted entries, and redeploy.
+**Still needs your sign-off** (reduced to: accepting that the unfixed package stays installed but unusable).
 
 **Other open items:** the Debian findings have no upstream fix; the pip-vendored setuptools needs a newer pip; scans must be re-run before any deployment (`scripts/predeploy_check.sh`).
 
 ## Rate limiting, cleanup and session privacy (demo mode)
 Per-visitor and global rate limits, atomic claim admission, an automatic 60-minute cleanup and hashed session keys now exist (off unless configured); see [deployment-plan.md](deployment-plan.md).
 They are per process and rely on one API machine. A session id is a convenience for separating visitors in a public demo, **not authentication**.
+
+## Final risk register (2026-12-30)
+| # | Risk | Likelihood and impact | Mitigation | Residual |
+|---|---|---|---|---|
+| 1 | orjson memory-safety advisories (one critical) | not reachable; if reached, could crash or corrupt the process | runtime guard (fails closed), CI tripwire, non-root, no secrets, ephemeral data | **low**; needs your sign-off |
+| 2 | Chroma server advisories | none: no Chroma server exists in any container | embedded use only; tripwire fails if the server module is imported | none |
+| 3 | Debian base packages (53 high, unfixed upstream) | not called by the app; would need a code-execution bug first | non-root, `cap_drop: ALL`, no new privileges, memory and process limits, private API, ephemeral disk | **low to medium** until Debian ships fixes; re-scan on every deploy |
+| 4 | pip-vendored setuptools; pillow | not used at runtime | none needed | none |
+| 5 | Abuse and cost: floods, traffic | possible on any public URL; Fly has **no hard cap** | per-visitor and global rate limits, claim and size limits, a hard connection limit on the UI, spend alert, a card with its own limit, kill switch | **medium** for outbound-traffic cost only |
+| 6 | No authentication | anyone can use the demo | synthetic data only, sessions isolated, banner, data deleted after 60 minutes | accepted: the demo is not a real service |
+| 7 | Limits and locks are per process | breaks silently if run as two machines | exactly one API machine (`--ha=false`, checked in the deploy steps) | **low**, operational |
+| 8 | Unverified on the real platform | WebSockets through Fly's proxy, the `Fly-Client-IP` header, Streamlit behind a proxy, the build on Fly | local validation done; the post-deploy checklist tests each; shutdown is one command | **medium until the first deploy is verified** |
+| 9 | Dependency drift | a future rebuild could change versions | hash-locked `requirements.lock`; `scripts/predeploy_check.sh` re-scans and fails on any new finding | low |
+| 10 | Model quality is unmeasured | the demo answers are canned | the banner says so on every page; the README separates historical from current results | accepted; the real evaluation is separate |

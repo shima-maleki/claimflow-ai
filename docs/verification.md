@@ -123,3 +123,13 @@ Branch `completion/final-evaluation`; Docker Desktop 29.5.2 on macOS arm64; real
 
 ## 8. Offline regression tests
 All offline tests pass with no key and no network (the original 297 are unchanged); the count is in the pull-request summary and in CI.
+
+## 9. Final reachability review, flyctl and the runtime guard (2026-12-30)
+
+| Check | Result |
+|---|---|
+| orjson: who imports it | only Chroma (`import orjson` in its HTTP server and client modules); no `from orjson import ...` anywhere, so replacing `orjson.dumps` / `orjson.loads` at start-up covers every caller |
+| orjson: **runtime guard** (`deploy/guard/sitecustomize.py`, on `PYTHONPATH` in the image) | active in the API and UI containers; a direct call inside the container raises `RuntimeError: orjson.dumps is disabled`; real Chrome 159: **15/15**; offline retrieval with `--network none` works under the guard; **0** `BLOCKED` lines in the logs after a full session; the original (real-model) compose file also starts and answers `/health` and `/claims`; kill switch `ALLOW_ORJSON=1` tested |
+| `flyctl` v0.5.43 installed (Homebrew) | `fly config validate --strict` on `fly.api.toml` and `fly.ui.toml`: **both valid**. It rejected a wrong port type and an invalid machine size; it did **not** flag an unknown top-level key. Validation is local: no account exists and none was contacted |
+| flyctl deploy flags | `--ha`, `--no-public-ips` and `--config` exist in this version (`fly deploy --help`) |
+| Fly pricing re-checked on the official pages | shared-cpu-1x at 512 MB = $2.19 (256 MB preset) + 256 MB extra RAM at $6.00/GB = **$3.69**, which matches the documentation's figure; the pricing page's $4.39 row is the 2x preset. Neither page has an effective date |
