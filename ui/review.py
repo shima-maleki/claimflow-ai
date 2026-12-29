@@ -30,10 +30,20 @@ def plain(text) -> str:
     return re.sub(r"([\\`*_{}\[\]()#+!<>|~$])", r"\\\1", str(text))
 
 
+def client_ip_header() -> dict:
+    """The visitor's address as the hosting proxy saw it (Fly sets Fly-Client-IP), forwarded to the private API
+    so it can rate-limit per visitor. Nothing is sent when the header is absent (for example on a laptop)."""
+    try:
+        ip = st.context.headers.get("Fly-Client-IP")
+    except Exception:  # no request context (tests) or an older Streamlit
+        return {}
+    return {"X-Client-IP": ip} if ip else {}
+
+
 def api(method: str, path: str, **kw):
     # One random id per browser session. The API ignores it unless session isolation is switched on.
     sid = st.session_state.setdefault("session_id", uuid.uuid4().hex)
-    kw["headers"] = {**kw.get("headers", {}), "X-Session-Id": sid}
+    kw["headers"] = {**kw.get("headers", {}), "X-Session-Id": sid, **client_ip_header()}
     r = httpx.request(method, f"{API}{path}", timeout=120, **kw)
     if r.status_code in (500, 503):  # an explicit processing failure is shown on the claim page
         try:

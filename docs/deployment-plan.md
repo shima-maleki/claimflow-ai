@@ -14,11 +14,16 @@ Run it locally: `docker compose -f docker-compose.demo.yml up --build`, then ope
 | **Pre-packaged embedding model** | downloaded at build time into the image, as the app user | retrieval works with `--network none` |
 | **Input limits** | claim text 2,000 characters (API and text box), request body 16 KB on every endpoint, 20 claims per session, 300 claims in total (then HTTP 503 until the volume is wiped) | tests; 2,001 chars and 20 KB bodies refused (413); 21st claim refused (429) |
 | **Resource limits** | 512 MB and 0.5 CPU per container, 200 processes, restart policy | `docker inspect` |
+| **Rate limiting** | per visitor: 120 requests and 10 claim/decision/retry requests a minute; 60 writes a minute in total (against a visitor who rotates addresses); `/health` exempt. The UI forwards the visitor's address (Fly's `Fly-Client-IP`) so limits are per visitor | 9 tests incl. concurrency and malformed-address cases; 11th write from one address got HTTP 429 in a container |
+| **Claim limits under concurrency** | admission is atomic: a claim is counted once, from the store or from an in-flight reservation | 40 parallel requests against a 5-claim allowance: exactly 5 accepted, exactly 5 stored; total cap 8 held across sessions; the lock removal is caught by the tests |
+| **Scheduled cleanup** | `DEMO_TTL_MINUTES=60`: a background thread deletes claims older than that (never one being processed) and logs only a count | unit tests with a fake clock; in a container (TTL 1 minute) 2 claims were gone after 65 seconds |
+| **Private backend** | the compose API publishes no port; on Fly the API has no public service at all | host cannot reach the API; the UI container can |
+| **Session ids kept out of logs** | the API stores and logs only a one-way hash of the session id (claim ids carry the hash); rejected values are not echoed | tests over log records, stdout and stderr; 0 matches in container logs |
 | **No API key, no paid access** | no `env_file`, no `ANTHROPIC_*` variable, the scripted server never builds an API client | test; `env` shows 0 such variables in both containers |
 | **Synthetic data only** | stated in the banner and the sidebar; visitors are told not to enter personal data | text checked in tests |
 
-**Limits of these safeguards.** Not covered: rate limiting per IP and per second (the platform or a proxy must do that), TLS (the host provides it), a scheduled wipe of the volume, a Content-Length-less (chunked) request body,
-dependency and image vulnerability scans, and the UI tested in a real browser. A reload creates a new browser session, so a visitor's claims disappear from their view (the data stays on the volume until the wipe).
+**Limits of these safeguards.** Not covered: TLS (the host provides it), a chunked request body without a `Content-Length` (refused with 411 when a size limit is set, but only by this app, not by a proxy), several API workers (limits, locks and cleanup are per process, so the API must be one process on one machine), and traffic flooding (outbound bandwidth is the one cost nothing here caps).
+Dependency and image scans are in [security-and-scalability.md](security-and-scalability.md); the real-browser check is in [verification.md](verification.md#6-pre-deployment-hardening-2026-12-29). A reload creates a new browser session, so a visitor's claims disappear from their view (the data stays on the volume until the wipe).
 The 300-claim cap means one abusive visitor can fill the demo for everyone; a per-IP limit at the proxy is the real fix.
 
 ## Hosting comparison (official pages, read 2026-12-29; prices change, so confirm before signing up)
@@ -42,6 +47,9 @@ It is the simplest option that is both reliable and cheap for this project: it b
 - **Not first choice: Cloud Run.** Cheapest at idle, but it has no persistent disk, needs `max-instances=1` for the API, cold starts reload the app, and billing and IAM add setup. Fine if you accept that all claims vanish on scale-down.
 - **Not first choice: a VPS.** About the same money as Fly.io but you maintain the operating system, firewall and TLS. Choose it only if you want proxy-level rate limiting or full control.
 Whichever you pick: set a spend alert on day one, add rate limiting (platform setting or proxy), and schedule a wipe of the demo volume.
+
+## Fly.io: configuration prepared, cost and spending controls
+See [deployment-fly.md](deployment-fly.md): `fly.api.toml` (private API) and `fly.ui.toml` (public UI), estimated **$4.3 to $5 a month typical, at most about $9**, and **no hard spending cap exists** (only an email spend alert), so the cost is bounded by configuration and a kill switch, not by Fly.
 
 ## Deployment checklist (after you approve; nothing has been done)
 1. Create the account and spend alert; I will not handle payment details.

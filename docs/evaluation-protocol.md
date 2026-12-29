@@ -33,6 +33,11 @@ Everything below is tested offline with fakes ([tests/test_eval_run_all.py](../t
 the conclusion. Faithfulness needs the judge **and** your own labels on the same sample (the sheet is blind), and its agreement (raw and Cohen's kappa)
 must be reported next to any judge number. A judge from the same model family as the assessor is biased toward its answers.
 
+## Contested claims and dataset v2
+Decisions recorded 2026-12-29 (see [data/eval_v2/label_overlay.json](../data/eval_v2/label_overlay.json)): `claim_35` changes to `needs_info` in **v2 only**; `claim_03`, `claim_30` and `h11` are **contested** (original label kept); `d06` and `h04` are kept.
+Every run on `--dataset-version v2` reports accuracy three ways with explicit denominators: **all claims (the headline)**, **excluding contested claims**, and **contested claims only**. The contested list is fixed in the overlay file before any run, its hash is recorded
+in the run metadata, and a test checks that it does not depend on results. A technical failure counts as wrong in every line. v1 runs have no contested claims. Both datasets keep their own results; never compare a v1 number with a v2 number as if they used the same labels.
+
 ## Datasets and splits
 See [data/eval_v2/README.md](../data/eval_v2/README.md). The original labels are never edited; approved corrections go into a versioned overlay.
 Disputed and weak labels are listed in [data/eval_v2/PROPOSED_LABEL_CHANGES.md](../data/eval_v2/PROPOSED_LABEL_CHANGES.md) for the owner's decision.

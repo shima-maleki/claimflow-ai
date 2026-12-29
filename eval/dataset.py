@@ -33,6 +33,19 @@ def load_overlay() -> list[dict]:
     return json.loads(OVERLAY.read_text())["approved_corrections"] if OVERLAY.exists() else []
 
 
+def load_contested() -> list[dict]:
+    return json.loads(OVERLAY.read_text()).get("contested", []) if OVERLAY.exists() else []
+
+
+def contested_ids(split: str, version: str = "v1") -> list[str]:
+    """Claims reported on a separate line. Fixed in the overlay BEFORE any run; v1 has none. A claim whose id
+    ends with the overlay id (for example `uncertainty_heldout_h11` for `h11`) matches."""
+    if version != "v2":
+        return []
+    ids = {c.claim_id for c in load_claims(split, "v1")[0]}
+    return sorted(i for i in ids for c in load_contested() if i == c["claim_id"] or i.endswith("_" + c["claim_id"]))
+
+
 def load_claims(split: str, version: str = "v1"):
     """Returns (claims, applied_corrections)."""
     claims = [LabelledClaim.model_validate_json(p.read_text()) for p in split_files(split)]
@@ -40,8 +53,9 @@ def load_claims(split: str, version: str = "v1"):
     if version == "v2":
         by_id = {c.claim_id: i for i, c in enumerate(claims)}
         for corr in load_overlay():
-            if corr["claim_id"] in by_id:
-                i = by_id[corr["claim_id"]]
+            hit = corr["claim_id"] if corr["claim_id"] in by_id else next((k for k in by_id if k.endswith("_" + corr["claim_id"])), None)
+            if hit:
+                i = by_id[hit]
                 claims[i] = LabelledClaim.model_validate({**claims[i].model_dump(), **corr["set"]})  # validated, not blindly copied
                 applied.append(corr)
     elif version != "v1":

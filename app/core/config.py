@@ -16,6 +16,11 @@ class Settings(BaseSettings):
     max_request_bytes: int = 0  # MAX_REQUEST_BYTES: largest request body accepted (0 = no limit)
     max_claims_per_session: int = 0  # MAX_CLAIMS_PER_SESSION (0 = no limit; needs session isolation)
     max_total_claims: int = 0  # MAX_TOTAL_CLAIMS stored at once (0 = no limit)
+    rate_limit_requests_per_minute: int = 0  # RATE_LIMIT_REQUESTS_PER_MINUTE per client (0 = off); /health is exempt
+    rate_limit_writes_per_minute: int = 0  # RATE_LIMIT_WRITES_PER_MINUTE: POST requests per client
+    rate_limit_global_writes_per_minute: int = 0  # RATE_LIMIT_GLOBAL_WRITES_PER_MINUTE: POST requests in total
+    demo_ttl_minutes: int = 0  # DEMO_TTL_MINUTES: delete claims older than this (0 = never)
+    demo_cleanup_interval_s: int = 60
 
 
 settings = Settings()

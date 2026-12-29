@@ -1,4 +1,9 @@
-# Proposed label decisions, one claim at a time (for the owner; NOTHING has been changed)
+# Label decisions, one claim at a time
+
+> **DECIDED by the project owner on 2026-12-29** and recorded in `label_overlay.json`: `claim_03` **C**, `claim_30` **C**, `claim_35` **B** (changed to `needs_info` in dataset v2 only), `h11` **C**, `d06` **A**, `h04` **A**.
+> Original files and labels are unchanged; v1 is exactly the original. The text below is the proposal as it was put to the owner (including my recommendations, which the owner followed except on `claim_30`, where I recommended A and the owner chose C).
+
+# Proposed label decisions, one claim at a time
 
 Every original file and label is untouched, and `label_overlay.json` is empty. For each claim below, tick one option; only an approved
 choice will be written to the overlay, with your name and reason.

@@ -1,4 +1,23 @@
 {
- "note": "Only corrections the owner has explicitly APPROVED belong here, each with a reason. Empty on purpose: nothing has been approved yet. The original files and labels are never edited; dataset version v2 = the originals plus this overlay (see eval/dataset.py).",
- "approved_corrections": []
+ "note": "Owner-approved decisions only (approved in conversation on 2026-12-29). The original files and labels are never edited; dataset version v2 = the originals plus this overlay (see eval/dataset.py). `contested` claims keep their original label and are reported on a separate line; the list is fixed here, before any run, and never depends on a model's answers.",
+ "approved_corrections": [
+  {
+   "claim_id": "claim_35",
+   "set": {"expected_decision": "needs_info", "ambiguity_type": "registration_country_unknown",
+           "info_keywords": ["registered", "registration", "country"],
+           "rationale": "E-3.7 excludes incidents outside the country of registration. The register has no registration country and the claim does not state it, so the decisive fact is unknown."},
+   "original": {"expected_decision": "not_covered"},
+   "reason": "The label assumed the car is not registered in Spain; the data cannot show that. A handler would ask where the vehicle is registered. See data/eval_v2/PROPOSED_LABEL_CHANGES.md item 3.",
+   "approved_by": "project owner (decision B)"
+  }
+ ],
+ "contested": [
+  {"claim_id": "claim_03", "label_kept": "covered", "reason": "Locked driveway versus A-3.7 (vehicle unlocked or keys left in it): the text does not say the car was locked or where the keys were.", "approved_by": "project owner (decision C)"},
+  {"claim_id": "claim_30", "label_kept": "not_covered", "reason": "'Several drinks' and A-3.1 (under the influence): who was driving and how impaired is not stated.", "approved_by": "project owner (decision C)"},
+  {"claim_id": "h11", "label_kept": "covered", "reason": "Self-contradicting dates from a generator defect; the policy wording alone does not settle the outcome.", "approved_by": "project owner (decision C)"}
+ ],
+ "kept_without_change": [
+  {"claim_id": "d06", "label_kept": "needs_info", "reason": "The intended uncertainty (business use) exists independently of the date defect.", "approved_by": "project owner (decision A)"},
+  {"claim_id": "h04", "label_kept": "needs_info", "reason": "No cause stated; the intended uncertainty exists independently of the date defect.", "approved_by": "project owner (decision A)"}
+ ]
 }

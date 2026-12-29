@@ -1,7 +1,8 @@
 FROM python:3.13-slim
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# pip itself bundles copies of urllib3 and msgpack; the base image's pip carried vulnerable ones, so upgrade it first
+RUN pip install --no-cache-dir --upgrade pip && pip install --no-cache-dir -r requirements.txt
 
 # Run as a non-root user. /state is the folder for the claim database (mount a volume there);
 # a named volume inherits this ownership the first time it is mounted.

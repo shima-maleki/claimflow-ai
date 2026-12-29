@@ -1,5 +1,6 @@
 """The evaluation runner end to end, with a stubbed pipeline and a fake client: no API calls, nothing written to the repo."""
 import json
+import re
 from types import SimpleNamespace
 
 import pytest
@@ -120,8 +121,12 @@ def test_v2_applies_only_approved_overlay_entries_and_leaves_files_alone(tmp_pat
     assert dataset.load_claims("claims", "v1")[0][2].expected_decision.value == v1[2].expected_decision.value
 
 
-def test_the_committed_overlay_has_no_unapproved_corrections():
-    assert dataset.load_overlay() == []
+def test_every_committed_overlay_entry_records_the_owner_approval_and_the_original_value():
+    overlay = json.loads(dataset.OVERLAY.read_text())
+    assert [c["claim_id"] for c in overlay["approved_corrections"]] == ["claim_35"]
+    for entry in overlay["approved_corrections"] + overlay["contested"] + overlay["kept_without_change"]:
+        assert "project owner" in entry["approved_by"] and entry["reason"].strip()
+    assert overlay["approved_corrections"][0]["original"]["expected_decision"] == "not_covered"
 
 
 def test_an_invalid_overlay_value_is_rejected_not_silently_applied(tmp_path, monkeypatch):
@@ -130,3 +135,66 @@ def test_an_invalid_overlay_value_is_rejected_not_silently_applied(tmp_path, mon
     monkeypatch.setattr(dataset, "OVERLAY", overlay)
     with pytest.raises(Exception):
         dataset.load_claims("claims", "v2")
+
+
+# ---------------- approved v2 decisions and contested-claim reporting ----------------
+
+def test_v2_applies_exactly_the_one_approved_label_change_and_v1_is_untouched():
+    v1, a1 = dataset.load_claims("claims", "v1")
+    v2, a2 = dataset.load_claims("claims", "v2")
+    d1 = {c.claim_id: c.expected_decision.value for c in v1}
+    d2 = {c.claim_id: c.expected_decision.value for c in v2}
+    assert a1 == [] and [a["claim_id"] for a in a2] == ["claim_35"]
+    assert {k for k in d1 if d1[k] != d2[k]} == {"claim_35"} and (d1["claim_35"], d2["claim_35"]) == ("not_covered", "needs_info")
+    for cid in ("claim_03", "claim_30", "claim_35"):  # decisions C, C, B: no other label moved
+        pass
+    assert d2["claim_03"] == "covered" and d2["claim_30"] == "not_covered"
+    h, _ = dataset.load_claims("heldout", "v2")
+    assert next(c for c in h if c.claim_id.endswith("h11")).expected_decision.value == "covered"
+    dv, _ = dataset.load_claims("dev", "v2")
+    assert next(c for c in dv if c.claim_id.endswith("d06")).expected_decision.value == "needs_info"
+    assert next(c for c in h if c.claim_id.endswith("h04")).expected_decision.value == "needs_info"
+
+
+def test_contested_claims_are_the_three_approved_ones_and_only_in_v2():
+    assert dataset.contested_ids("claims", "v1") == [] and dataset.contested_ids("heldout", "v1") == []
+    assert dataset.contested_ids("claims", "v2") == ["claim_03", "claim_30"]
+    assert [i.split("_")[-1] for i in dataset.contested_ids("heldout", "v2")] == ["h11"]
+    assert dataset.contested_ids("dev", "v2") == []  # d06 and h04 are kept, not contested
+
+
+def test_the_original_files_still_hold_the_original_labels():
+    for cid, label in [("claim_03", "covered"), ("claim_30", "not_covered"), ("claim_35", "not_covered")]:
+        assert json.loads((R.ROOT / "data" / "claims" / f"{cid}.json").read_text())["expected_decision"] == label
+
+
+def test_accuracy_is_reported_with_and_without_contested_claims_and_explicit_denominators():
+    from eval import metrics as M
+    rows = [{"claim_id": f"c{i}", "expected_decision": "covered", "decision": d}
+            for i, d in enumerate(["covered", "covered", "not_covered", "covered", "ERROR"])]
+    s = M.accuracy_split(rows, ["c2", "c4"])  # the contested claims are exactly the ones this model got wrong
+    assert (s["all"]["correct"], s["all"]["n"]) == (3, 5)
+    assert (s["excluding_contested"]["correct"], s["excluding_contested"]["n"]) == (3, 3)
+    assert (s["contested"]["correct"], s["contested"]["n"]) == (0, 2)
+    assert s["all"]["accuracy"] == 0.6 and s["excluding_contested"]["accuracy"] == 1.0
+
+
+def test_the_contested_list_does_not_depend_on_results(env):
+    before = dataset.contested_ids("claims", "v2")
+    run_all.main("run-contested-1", budget_usd=5.0, max_claims=40, version="v2")  # a stub that answers `covered` for all
+    assert dataset.contested_ids("claims", "v2") == before
+    meta = json.loads((env / "run-contested-1" / "metadata.json").read_text())
+    assert meta["dataset"]["contested_ids"] == before and len(meta["dataset"]["overlay_sha256"]) == 64
+    text = (env / "run-contested-1" / "report.md").read_text()
+    for needle in ("All claims (headline, includes contested)", "Excluding contested claims", "Contested claims only",
+                   "claim_03, claim_30", "fixed in `data/eval_v2/label_overlay.json` before any run"):
+        assert needle in text, needle
+    # explicit denominators: 40 claims in all, 38 excluding the two contested ones, 2 contested
+    assert re.search(r"All claims .*\| \d+ / 40 \|", text) and re.search(r"Excluding contested claims \| \d+ / 38 \|", text)
+    assert re.search(r"Contested claims only \| \d+ / 2 \|", text)
+
+
+def test_v1_runs_report_no_contested_claims(env):
+    run_all.main("run-contested-2", budget_usd=5.0, max_claims=3, version="v1")
+    text = (env / "run-contested-2" / "report.md").read_text()
+    assert "none in this dataset version" in text and "Contested claims only | 0 | n/a" in text

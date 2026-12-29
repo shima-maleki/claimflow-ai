@@ -8,6 +8,7 @@ report and the original datasets are protected and cannot be written by this scr
 A budget is required; the run stops, and says so, when the next call could exceed it.
 """
 import argparse
+import hashlib
 import json
 import sys
 import statistics
@@ -26,7 +27,7 @@ from app.rag.policy_index import build_index
 from app.schemas.claim import Decision, LabelledClaim
 from eval import metrics as M
 from eval.citation_metrics import compute as citation_compute
-from eval.dataset import load_claims, split_files
+from eval.dataset import OVERLAY, contested_ids, load_claims, split_files
 from eval.runstore import (create_run, dataset_fingerprint, environment, git_state, now, seal,
                            write_json)
 from eval.safeguards import BudgetExceeded, SpendGuard
@@ -68,6 +69,7 @@ def main(run_id: str, budget_usd: float, split: str = "claims", version: str = "
         sys.exit("The working tree has uncommitted changes, so the run could not be reproduced from its commit. "
                  "Commit first, or pass --allow-dirty (it is recorded in the metadata).")
     claims, applied = load_claims(split, version)
+    contested = contested_ids(split, version)  # fixed in the dataset overlay before the run
     claims = claims[:max_claims] if max_claims else claims
     run_dir = create_run(run_id)  # refuses a reused id and any protected path
     started = now()
@@ -119,7 +121,8 @@ def main(run_id: str, budget_usd: float, split: str = "claims", version: str = "
             "aborted_by_guard": aborted, "claims_planned": len(claims), "claims_run": len(rows),
             "dataset": {"split": split, "version": version, "files": len(split_files(split)),
                         "fingerprint_sha256": dataset_fingerprint(split_files(split)),
-                        "label_corrections_applied": applied},
+                        "label_corrections_applied": applied, "contested_ids": contested,
+                        "overlay_sha256": (hashlib.sha256(OVERLAY.read_bytes()).hexdigest() if version == "v2" and OVERLAY.exists() else None)},
             "heldout_used": split == "heldout",
             "note": "Sequential run. Output varies between runs; one run is not a stable estimate."}
     write_json(run_dir / "results.json", rows)
@@ -137,12 +140,24 @@ def extra_sections(rows, gold, register, meta):
     """Sections added to the report: error analysis, reliability and the citation / faithfulness split."""
     from app.rag.policy_index import clause_citations
     acc, unsafe, rel = M.accuracy(rows), M.unsafe_covered(rows), M.reliability(rows)
-    lo, hi = acc["ci95"] or (float("nan"),) * 2
+    split_acc = M.accuracy_split(rows, meta["dataset"].get("contested_ids", []))
     labels = list(M.LABELS) + [M.FAILED]
     cm = M.confusion_matrix(rows)
-    L = ["", "## Decision accuracy with its uncertainty", "",
-         f"{acc['correct']}/{acc['n']} = {acc['accuracy']:.1%} (95% Wilson interval {lo:.1%} to {hi:.1%}). "
-         "A technical failure counts as wrong. One run; the interval does not include run-to-run variation.", "",
+    def line(name, a):
+        if not a["n"]:
+            return f"| {name} | 0 | n/a | n/a |"
+        lo, hi = a["ci95"]
+        return f"| {name} | {a['correct']} / {a['n']} | {a['accuracy']:.1%} | {lo:.1%} to {hi:.1%} |"
+    c_ids = split_acc["contested_ids"]
+    L = ["", "## Decision accuracy, with explicit denominators", "",
+         "| Set | Correct / claims | Accuracy | 95% Wilson interval |", "|---|---|---|---|",
+         line("All claims (headline, includes contested)", split_acc["all"]),
+         line("Excluding contested claims", split_acc["excluding_contested"]),
+         line("Contested claims only", split_acc["contested"]), "",
+         f"Contested claims ({len(c_ids)}): {', '.join(c_ids) if c_ids else 'none in this dataset version'}. The list is fixed in "
+         "`data/eval_v2/label_overlay.json` before any run and is never chosen from results; contested claims keep their original label "
+         "(or the approved v2 label) and are reported on their own line, not dropped. A technical failure counts as wrong. "
+         "One run: the interval does not include run-to-run variation.", "",
          "## Confusion matrix (rows: expected, columns: got)", "",
          "| expected \\ got | " + " | ".join(labels) + " |", "|---|" + "---|" * len(labels)]
     for e in M.LABELS:

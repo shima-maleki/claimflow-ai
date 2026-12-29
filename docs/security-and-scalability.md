@@ -46,3 +46,22 @@ This is a portfolio-scale system. It is not deployed, has not been load-tested a
 8. PDF/OCR ingestion and a registration country in the policy register.
 
 None of these is started. Listing them is not a claim that the system is production-ready.
+
+## Scans run on 2026-12-29 (before any deployment)
+Tools: `pip-audit` 2.10.1 on the image's 124 installed Python packages, and Trivy on the saved image (`aquasec/trivy`, run without access to the Docker socket). A fresh build resolves different versions over time, so **re-run both before deploying**.
+
+| Finding | Where | Applies to this app? | Fix available? |
+|---|---|---|---|
+| **chromadb 1.5.9**: 4 advisories (2 critical, 2 high) | Python | They concern the Chroma **server** (its REST API, authentication, RBAC). This app uses Chroma **embedded** (`EphemeralClient` / `PersistentClient`) and never starts the Chroma server | none yet |
+| **orjson 3.13.0**: 4 advisories (1 critical, 2 high) in `dumps` / `loads` | Python (a Chroma dependency, loaded by the API) | **Cannot be ruled out.** Claim-derived text reaches Chroma queries; the advisories need attacker-shaped lists or memoryviews, which this code does not construct, but I did not prove that | none yet |
+| pillow 13.0.0 (ImageMath, crafted TIFF) | Python (a Streamlit dependency) | No: the app processes no images | none yet |
+| pip's vendored urllib3 and msgpack (2 high) | image | the base image's pip | **fixed**: the Dockerfile now upgrades pip first |
+| setuptools 70.3.0 (CVE-2025-47273), 1 high | image | reported by Trivy, but I could not find it on the final filesystem (`pip show setuptools`: not installed) | a fix exists (78.1.1); location unresolved |
+| Debian 13 packages: 53 high, 83 medium, 68 low | OS | util-linux, glibc, dpkg and others in the base image; none is run by the app directly | **none fixed upstream** at the time |
+
+**What limits the damage:** the demo holds only synthetic data and no secrets; the image runs as a non-root user with all capabilities dropped, no new privileges, a memory and process limit, and an ephemeral disk; the API is private; there is no real API key.
+Remaining risk: the unfixed orjson and Debian findings, and no lock file, so the next build may pick up other versions. Neither was a reason to block the demo, but neither is closed.
+
+## Rate limiting, cleanup and session privacy (demo mode)
+Per-visitor and global rate limits, atomic claim admission, an automatic 60-minute cleanup and hashed session keys now exist (off unless configured); see [deployment-plan.md](deployment-plan.md).
+They are per process and rely on one API machine. A session id is a convenience for separating visitors in a public demo, **not authentication**.

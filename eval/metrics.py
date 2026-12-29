@@ -76,6 +76,14 @@ def accuracy(rows):
     return {"correct": k, "n": n, "accuracy": (k / n if n else None), "ci95": wilson(k, n)}
 
 
+def accuracy_split(rows, contested_ids):
+    """Accuracy three ways, with explicit denominators. The contested set is fixed in advance (never chosen
+    from results): `all` includes every claim, `excluding_contested` removes them, `contested` is only them."""
+    c = set(contested_ids)
+    return {"all": accuracy(rows), "excluding_contested": accuracy([r for r in rows if r["claim_id"] not in c]),
+            "contested": accuracy([r for r in rows if r["claim_id"] in c]), "contested_ids": sorted(c)}
+
+
 def reliability(rows):
     """How often the pipeline produced a usable answer, and how: rules, model, or fallback."""
     n = len(rows)

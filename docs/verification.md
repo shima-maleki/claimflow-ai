@@ -91,5 +91,23 @@ It also means any CI run or new clone installing unpinned dependencies would hav
 
 **Still not verified:** processing a claim with a real key in Docker, a multi-platform build, behaviour under load, rate limiting, the UI in a real browser, and any cloud deployment.
 
-## 5. Offline regression tests
-390 tests pass with no key and no network. CI runs them on every push.
+## 6. Pre-deployment hardening (2026-12-29)
+
+Branch `completion/final-evaluation`; Docker Desktop 29.5.2 on macOS arm64; real Google Chrome 159 driven by Playwright. Scripted model throughout; no API calls; nothing deployed.
+
+| Check | Result |
+|---|---|
+| **Real browser** (`tests/smoke/browser_check.py`) | **15/15**: banner visible at the top and worded correctly; the sample picker replaced by the scripted-demo hint; typing 2,100 characters keeps 2,000; a claim is processed and shows source, uncalibrated confidence and the facts table; an override with a weak justification is refused; a justified override closes the claim and keeps the AI recommendation; a second browser shows the banner but **not** the first browser's claim; a reload starts a new session; the browser only ever contacts the UI host; no JavaScript errors. My first two runs reported 13/15 and 14/15 because the script read the page before it had rendered (my bug, not the application's); I fixed the waits and re-ran. |
+| Backend private | host to API: unreachable; UI container to API: 200 |
+| Isolation through the container | A lists 1, B lists 0; B gets 404 reading or deciding A's claim; no session id gives 400; the claim id carries a 24-character hash, not the session id |
+| Rate limit | 12 claim submissions from one address in a minute: 10 accepted, 2 refused (429); another address unaffected; `/health` never limited; oversize text and body refused (413) |
+| Claim limits under concurrency (container, 40 parallel requests) | one session, allowance 5: **5 accepted, 35 refused**; total cap 8: **8 stored** |
+| Scheduled cleanup (container, TTL 1 minute) | 2 claims created; 0 left after 65 seconds |
+| Session ids in logs | 0 occurrences of either session id in the API and UI container logs; no lines mentioning the session or client-address headers |
+| Process | uid 10001 in both containers; 0 `ANTHROPIC` variables |
+| IPv6 | the scripted API binds `::` (needed for Fly's private network) and answers on `[::1]` |
+
+**Not verified:** anything on Fly.io itself (no account, no `flyctl`, no `fly config validate`); WebSockets through Fly's proxy; per-visitor limits with real `Fly-Client-IP` headers (tested with a stub header only); behaviour under load; a re-scan after the final build.
+
+## 7. Offline regression tests
+420 tests pass with no key and no network (the 297 existing tests are unchanged). CI runs them on every push.
