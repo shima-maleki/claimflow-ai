@@ -1,0 +1,38 @@
+# ClaimFlow demo: the PUBLIC UI. Prepared, NOT deployed. See docs/deployment-fly.md.
+app = "claimflow-demo-ui"         # CHANGE: app names are global on Fly
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[processes]
+  app = "streamlit run ui/review.py --server.port 8501 --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false"
+
+[env]
+  API_URL = "http://claimflow-demo-api.internal:8000"     # the private API
+  MAX_CLAIM_CHARS = "2000"
+  DEMO_BANNER = "SCRIPTED-MODEL DEMO: the answers on this page are canned by a script, not produced by a real AI model, and say nothing about real accuracy. Synthetic data only: do not enter personal information. Everything is deleted after 60 minutes."
+
+[http_service]
+  internal_port = 8501
+  force_https = true
+  auto_stop_machines = "stop"     # stops when idle: you pay only for the time it runs
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [http_service.concurrency]
+    type = "connections"
+    soft_limit = 20
+    hard_limit = 40
+
+  [[http_service.checks]]
+    grace_period = "20s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/_stcore/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

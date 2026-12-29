@@ -61,5 +61,6 @@ def create(**kw):
 model = SimpleNamespace(messages=SimpleNamespace(create=create))
 deps = Deps(register=REG, extract=extract, retrieve=lambda c, product: CLAUSES,
             assess=lambda c, r, cl: assess_claim(c, r, cl, model), sleep=lambda d: None)
-db = sqlite3.connect(os.path.join(tempfile.mkdtemp(), "smoke.db"), check_same_thread=False)
-uvicorn.run(create_app(build_graph(deps, SqliteSaver(db))), host="127.0.0.1", port=int(sys.argv[1]), log_level="warning")
+# SMOKE_DB / SMOKE_HOST let a container keep its state on a volume and listen on all interfaces; the defaults are unchanged.
+db = sqlite3.connect(os.environ.get("SMOKE_DB") or os.path.join(tempfile.mkdtemp(), "smoke.db"), check_same_thread=False)
+uvicorn.run(create_app(build_graph(deps, SqliteSaver(db))), host=os.environ.get("SMOKE_HOST", "127.0.0.1"), port=int(sys.argv[1]), log_level="warning")

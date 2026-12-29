@@ -95,5 +95,15 @@ assert not at.exception, at.exception
 p = page(at)
 check("6 after the retry the claim is awaiting review with a recommendation", "awaiting review" in at.header[0].value and "Produced by: the AI model" in p)
 
+# 7. referral: return a claim for investigation; it must say what is needed ---------------------------------------------
+p = process(at, "CLEAR: rear-ended at a junction, please refer this one.")
+check("7 a covered recommendation is awaiting review", "awaiting review" in at.header[0].value and "Covered" in p)
+p = submit(at, "refer", justification="")
+check("7 a referral without saying what is needed is refused", len(at.error) > 0 and not at.success)
+p = submit(at, "refer", justification="Please obtain the police report and two repair quotes before we decide.")
+check("7 a justified referral closes the claim as referred, recording who", any("Closed: referred" in s.value and "refer by smoke" in s.value for s in at.success))
+check("7 the AI recommendation is kept and the difference is shown", any("AI recommended: covered" in c.value and "differs from the AI" in c.value for c in at.caption))
+check("7 the reason for the referral is recorded", "police report and two repair quotes" in p)
+
 failed = [n for n, ok in results if not ok]
 print(f"\n{len(results) - len(failed)}/{len(results)} checks passed"); sys.exit(1 if failed else 0)

@@ -7,7 +7,6 @@ services:
     ports: ["8000:8000"]
     volumes:
       - state:/state                    # paused claims survive restarts
-      - model-cache:/root/.cache/chroma # local embedding model, downloaded once
   ui:
     build: .
     command: streamlit run ui/review.py --server.port 8501 --server.address 0.0.0.0
@@ -17,4 +16,3 @@ services:
     depends_on: [api]
 volumes:
   state:
-  model-cache:

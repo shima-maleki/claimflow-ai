@@ -1,0 +1,14 @@
+# Dependency findings that have been assessed and ACCEPTED as residual risk (see docs/security-and-scalability.md).
+# One identifier per line, then a reason. scripts/check_advisories.py fails on any HIGH/CRITICAL finding that is not listed here,
+# so a NEW advisory blocks a deployment until someone reads it. Remove a line when the dependency is fixed.
+# Format:  ID   # package: why it does not apply / why it is accepted
+CVE-2026-45829  # chromadb: Chroma SERVER only (REST API); this app runs Chroma embedded and starts no server
+CVE-2026-45830  # chromadb: Chroma SERVER only (authorization)
+CVE-2026-45831  # chromadb: Chroma SERVER only (RBAC provider)
+CVE-2026-45833  # chromadb: Chroma SERVER only (REST API)
+CVE-2026-120506 # orjson: dumps() nested arrays; no orjson call is made by this app (tripwire in tests/conftest.py); no fixed release
+CVE-2026-111182 # orjson: loads() key cache; not called; no fixed release
+CVE-2026-111186 # orjson: dumps() lists; not called; no fixed release
+CVE-2026-111189 # orjson: loads() released memoryview; not called; no fixed release
+CVE-2026-137940 # pillow: ImageMath on crafted TIFF; the app processes no images
+CVE-2025-47273  # setuptools 70.3.0 vendored inside pip (pip/_vendor/pkg_resources); nothing runs pip at runtime

@@ -1,0 +1,29 @@
+# ClaimFlow demo: the PRIVATE API (scripted model). Prepared, NOT deployed. See docs/deployment-fly.md.
+# No [http_service] and no [[services]] block: the app gets no public address and is reachable only from other
+# apps in the same Fly organisation as claimflow-demo-api.internal:8000 (Fly's private network, IPv6).
+# State is on the machine's own disk, wiped on restart/deploy (synthetic data; DEMO_TTL_MINUTES also deletes it).
+app = "claimflow-demo-api"        # CHANGE: app names are global on Fly
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[processes]
+  app = "python tests/smoke/smoke_server.py 8000"
+
+[env]
+  SMOKE_HOST = "::"               # Fly's private network is IPv6; "0.0.0.0" would not be reachable there
+  SMOKE_DB = "/state/smoke.db"
+  SESSION_ISOLATION = "1"
+  MAX_CLAIM_CHARS = "2000"
+  MAX_REQUEST_BYTES = "16384"
+  MAX_CLAIMS_PER_SESSION = "20"
+  MAX_TOTAL_CLAIMS = "300"
+  RATE_LIMIT_REQUESTS_PER_MINUTE = "120"
+  RATE_LIMIT_WRITES_PER_MINUTE = "10"
+  RATE_LIMIT_GLOBAL_WRITES_PER_MINUTE = "60"
+  DEMO_TTL_MINUTES = "60"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

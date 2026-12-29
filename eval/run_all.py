@@ -1,8 +1,16 @@
-"""Full evaluation: runs every labelled claim through the real pipeline once and writes
-docs/eval-report.md plus eval/results.json.   Run: python -m eval.run_all
+"""Full evaluation: runs labelled claims through the real pipeline (PAID: it calls the model).
+
+  python -m eval.run_all --run-id current-001 --budget-usd 2 [--split claims|dev|heldout]
+                         [--dataset-version v1|v2] [--confirm-heldout] [--max-claims N] [--allow-dirty]
+
+Results go ONLY to eval/results_current/<run-id>/ (see eval/runstore.py). Historical results, the Step 7
+report and the original datasets are protected and cannot be written by this script.
+A budget is required; the run stops, and says so, when the next call could exceed it.
 """
 import argparse
+import hashlib
 import json
+import sys
 import statistics
 import time
 from collections import defaultdict
@@ -17,6 +25,12 @@ from app.core.llm import get_client
 from app.pipeline import run_pipeline
 from app.rag.policy_index import build_index
 from app.schemas.claim import Decision, LabelledClaim
+from eval import metrics as M
+from eval.citation_metrics import compute as citation_compute
+from eval.dataset import OVERLAY, contested_ids, load_claims, split_files
+from eval.runstore import (create_run, dataset_fingerprint, environment, git_state, now, seal,
+                           write_json)
+from eval.safeguards import BudgetExceeded, SpendGuard
 
 # Sonnet 5.5 list price, USD per million tokens (Anthropic model table). Update if the model changes.
 PRICE_IN, PRICE_OUT = 2.00, 10.00
@@ -45,13 +59,23 @@ def norm(v):
     return v.strip().lower() if isinstance(v, str) else v
 
 
-def main(tag: str | None = None):
+def main(run_id: str, budget_usd: float, split: str = "claims", version: str = "v1",
+         confirm_heldout: bool = False, max_claims: int | None = None, allow_dirty: bool = False,
+         max_calls: int | None = None):
+    if split == "heldout" and not confirm_heldout:
+        sys.exit("The held-out split is for one deliberate evaluation. Add --confirm-heldout to use it.")
+    git = git_state()
+    if git["dirty"] and not allow_dirty:
+        sys.exit("The working tree has uncommitted changes, so the run could not be reproduced from its commit. "
+                 "Commit first, or pass --allow-dirty (it is recorded in the metadata).")
+    claims, applied = load_claims(split, version)
+    contested = contested_ids(split, version)  # fixed in the dataset overlay before the run
+    claims = claims[:max_claims] if max_claims else claims
+    run_dir = create_run(run_id)  # refuses a reused id and any protected path
+    started = now()
     col, register = build_index(chromadb.EphemeralClient()), load_register()
-    client = Metered(get_client())
-    claims = [LabelledClaim.model_validate_json(p.read_text())
-              for p in sorted(Path("data/claims").glob("claim_*.json"),
-                              key=lambda p: int(p.stem.split("_")[1]))]
-    rows = []
+    client = SpendGuard(get_client(), budget_usd, PRICE_IN, PRICE_OUT, max_calls)
+    rows, aborted = [], None
     for c in claims:
         t, in0, out0 = time.perf_counter(), client.tin, client.tout
         row = {"claim_id": c.claim_id, "category": c.category,
@@ -76,18 +100,95 @@ def main(tag: str | None = None):
             row["retrieval_recall"] = (len(want & {x.clause_id for x in r.clauses}) / len(want)
                                        if want and r.clauses else None)
         except Exception as e:  # a crash counts as a failed claim, not a stopped evaluation
-            row.update(decision="ERROR", decision_ok=False, error=getattr(e, "kind", type(e).__name__), flags_ok=False,
+            if client.tripped:  # the spending guard refused: stop, do not record a fake failure
+                aborted = str(e) if isinstance(e, BudgetExceeded) else "budget guard tripped"
+                print(f"STOPPED by the spending guard at {c.claim_id}: {aborted}")
+                break
+            row.update(decision="ERROR", decision_ok=False, error=getattr(e, "kind", type(e).__name__),
+                       error_code=getattr(e, "code", None), flags_ok=False,
                        field_hits={f: False for f in FIELDS}, field_misses={})
         row["seconds"] = round(time.perf_counter() - t, 2)
         row["tokens_in"], row["tokens_out"] = client.tin - in0, client.tout - out0
         row["cost_usd"] = row["tokens_in"] * PRICE_IN / 1e6 + row["tokens_out"] * PRICE_OUT / 1e6
         rows.append(row)
-        print(f"{c.claim_id:9} {row['decision']:12} {'ok ' if row['decision_ok'] else 'WRONG'} {row['seconds']}s")
+        print(f"{c.claim_id:9} {row['decision']:12} {'ok ' if row['decision_ok'] else 'WRONG'} "
+              f"{row['seconds']}s  spent ${client.cost:.4f}/{budget_usd}")
 
-    # Without --tag this overwrites the committed Step 7 files; with --tag it writes only under eval/results/.
-    results_path = Path(f"eval/results/regression_{tag}.json") if tag else Path("eval/results.json")
-    results_path.write_text(json.dumps(rows, indent=1) + "\n")
-    write_report(rows, Path(f"eval/results/regression_{tag}.md") if tag else Path("docs/eval-report.md"))
+    meta = {"run_id": run_id, "started": started, "finished": now(), "command": " ".join(sys.argv),
+            "git": git, "environment": environment(), "model": settings.model_name,
+            "prices_usd_per_million": {"input": PRICE_IN, "output": PRICE_OUT},
+            "budget_usd": budget_usd, "spent_usd": round(client.cost, 6), "calls": client.calls,
+            "aborted_by_guard": aborted, "claims_planned": len(claims), "claims_run": len(rows),
+            "dataset": {"split": split, "version": version, "files": len(split_files(split)),
+                        "fingerprint_sha256": dataset_fingerprint(split_files(split)),
+                        "label_corrections_applied": applied, "contested_ids": contested,
+                        "overlay_sha256": (hashlib.sha256(OVERLAY.read_bytes()).hexdigest() if version == "v2" and OVERLAY.exists() else None)},
+            "heldout_used": split == "heldout",
+            "note": "Sequential run. Output varies between runs; one run is not a stable estimate."}
+    write_json(run_dir / "results.json", rows)
+    gold = {c.claim_id: c for c in claims}
+    if rows:
+        write_report(rows, run_dir / "report.md", extra=extra_sections(rows, gold, register, meta))
+    else:
+        (run_dir / "report.md").write_text("# No claims were evaluated\n\n" + f"Stopped: {aborted}\n")
+    write_json(run_dir / "metadata.json", meta)
+    seal(run_dir)
+    print(f"\nSealed: {run_dir}  (spent ${client.cost:.4f} of ${budget_usd})")
+
+
+def extra_sections(rows, gold, register, meta):
+    """Sections added to the report: error analysis, reliability and the citation / faithfulness split."""
+    from app.rag.policy_index import clause_citations
+    acc, unsafe, rel = M.accuracy(rows), M.unsafe_covered(rows), M.reliability(rows)
+    split_acc = M.accuracy_split(rows, meta["dataset"].get("contested_ids", []))
+    labels = list(M.LABELS) + [M.FAILED]
+    cm = M.confusion_matrix(rows)
+    def line(name, a):
+        if not a["n"]:
+            return f"| {name} | 0 | n/a | n/a |"
+        lo, hi = a["ci95"]
+        return f"| {name} | {a['correct']} / {a['n']} | {a['accuracy']:.1%} | {lo:.1%} to {hi:.1%} |"
+    c_ids = split_acc["contested_ids"]
+    L = ["", "## Decision accuracy, with explicit denominators", "",
+         "| Set | Correct / claims | Accuracy | 95% Wilson interval |", "|---|---|---|---|",
+         line("All claims (headline, includes contested)", split_acc["all"]),
+         line("Excluding contested claims", split_acc["excluding_contested"]),
+         line("Contested claims only", split_acc["contested"]), "",
+         f"Contested claims ({len(c_ids)}): {', '.join(c_ids) if c_ids else 'none in this dataset version'}. The list is fixed in "
+         "`data/eval_v2/label_overlay.json` before any run and is never chosen from results; contested claims keep their original label "
+         "(or the approved v2 label) and are reported on their own line, not dropped. A technical failure counts as wrong. "
+         "One run: the interval does not include run-to-run variation.", "",
+         "## Confusion matrix (rows: expected, columns: got)", "",
+         "| expected \\ got | " + " | ".join(labels) + " |", "|---|" + "---|" * len(labels)]
+    for e in M.LABELS:
+        L.append(f"| {e} | " + " | ".join(str(cm.get(e, {}).get(g, 0)) for g in labels) + " |")
+    L += ["", "## Unsafe `covered`", "",
+          f"`covered` where the label is not `covered`: **{unsafe['count']} of {unsafe['at_risk']}** at-risk claims"
+          + (f" ({unsafe['rate']:.1%}); by label {unsafe['by_expected']}; claims {unsafe['claim_ids']}" if unsafe["count"] else "") + ".", "",
+          "## Pipeline reliability", "",
+          f"- Technical failures: {rel['technical_failures']}/{rel['claims']}"
+          + (f" by kind {rel['failures_by_kind']}" if rel["technical_failures"] else ""),
+          f"- Answered by: {rel['answered_by']}",
+          f"- Fallback rate (failed the deterministic checks twice): "
+          + ("n/a" if rel["fallback_rate"] is None else f"{rel['fallback_rate']:.1%}"),
+          f"- Decided by the rules alone: " + ("n/a" if rel["rules_rate"] is None else f"{rel['rules_rate']:.1%}"), ""]
+    items = [(r["claim_id"], r["decision"], r["cited"], (r["assessment"].get("source") == "rules"))
+             for r in rows if r.get("assessment")]
+    cit = citation_compute(items, gold, register, clause_citations())
+    f = lambda v: "n/a" if v is None else f"{v:.0%}"
+    L += ["## Citation correctness (deterministic) is NOT faithfulness", "",
+          f"Presence {f(cit['presence'])}, validity {f(cit['validity'])}, right clause role {f(cit['roles'])}, "
+          f"answer-key recall {f(cit['recall'])}, precision {f(cit['precision'])} (precision understates: the key lists only decisive clauses). "
+          "These check that a cited clause exists and is the right kind. They do **not** show that the cited text supports the conclusion.", "",
+          "## Faithfulness", "",
+          "**Not measured in this run.** Faithfulness (does the cited text support the reasoning?) needs a judge and a "
+          "human-validated sample: see `python -m eval.faithfulness`.", "",
+          "## Run metadata", "",
+          f"Commit `{meta['git']['commit'][:10]}` (dirty: {meta['git']['dirty']}), model `{meta['model']}`, "
+          f"dataset {meta['dataset']['split']}/{meta['dataset']['version']} "
+          f"(sha256 {meta['dataset']['fingerprint_sha256'][:12]}), spent ${meta['spent_usd']} of ${meta['budget_usd']}"
+          + (f", **stopped by the spending guard: {meta['aborted_by_guard']}**" if meta["aborted_by_guard"] else "") + ".", ""]
+    return L
 
 
 def pct(xs):
@@ -95,7 +196,9 @@ def pct(xs):
     return sum(xs) / len(xs) if xs else float("nan")
 
 
-def write_report(rows, out_path: Path = Path("docs/eval-report.md")):
+def write_report(rows, out_path: Path, extra=None):
+    from eval.safeguards import assert_writable
+    assert_writable(out_path)  # first: never compute into a protected path
     n = len(rows)
     ext = pct([h for r in rows for h in r["field_hits"].values()])
     dec = pct([r["decision_ok"] for r in rows])
@@ -150,11 +253,19 @@ def write_report(rows, out_path: Path = Path("docs/eval-report.md")):
           "`edge` are clean cases. Category `hard` adds typos, OCR noise, boundaries and ambiguity.",
           "- One run only. Re-run `python -m eval.run_all` to check stability.",
           "- Rules (expired policy, missing data, late report) never call the LLM, so those claims cost nothing.", ""]
-    out_path.write_text("\n".join(L))
+    out_path.write_text("\n".join(L + (extra or [])))
     print("\n".join(L[:20]))
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", help="write results to eval/results/regression_<tag>.* instead of the tracked files")
-    main(ap.parse_args().tag)
+    ap = argparse.ArgumentParser(description="PAID evaluation run. Results are written to eval/results_current/<run-id>/ only.")
+    ap.add_argument("--run-id", required=True, help="unique id, for example current-001; an id cannot be reused")
+    ap.add_argument("--budget-usd", type=float, required=True, help="hard spending limit; the run stops before exceeding it")
+    ap.add_argument("--split", choices=["claims", "dev", "heldout"], default="claims")
+    ap.add_argument("--dataset-version", choices=["v1", "v2"], default="v1")
+    ap.add_argument("--confirm-heldout", action="store_true")
+    ap.add_argument("--max-claims", type=int, help="for a small dry run, for example 3")
+    ap.add_argument("--max-calls", type=int)
+    ap.add_argument("--allow-dirty", action="store_true")
+    a = ap.parse_args()
+    main(a.run_id, a.budget_usd, a.split, a.dataset_version, a.confirm_heldout, a.max_claims, a.allow_dirty, a.max_calls)
