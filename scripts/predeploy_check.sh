@@ -38,8 +38,13 @@ step "7. dependency and image scans against the accepted list"
 if command -v "$PIPAUDIT" >/dev/null 2>&1 || [ -x "$PIPAUDIT" ]; then
   "$PIPAUDIT" -r requirements.lock --no-deps --disable-pip -f json -o "$TMP/pip-audit.json" >/dev/null 2>&1; ARGS="--pip-audit $TMP/pip-audit.json"
 else bad "pip-audit not found (set PIP_AUDIT)"; ARGS=""; fi
-docker save claimflow-ai-api -o "$TMP/image.tar" && docker run --rm -v "$TMP":/scan aquasec/trivy:latest image --input /scan/image.tar \
-  --scanners vuln --format json --output /scan/trivy.json --quiet >/dev/null 2>&1 && ARGS="$ARGS --trivy $TMP/trivy.json" || bad "trivy scan"
+docker save claimflow-ai-api -o "$TMP/image.tar" || bad "docker save"
+for attempt in 1 2 3; do   # the scanner downloads its vulnerability database; a network hiccup should not fail the gate for good
+  docker run --rm -v "$TMP":/scan aquasec/trivy:latest image --input /scan/image.tar --scanners vuln --format json \
+    --output /scan/trivy.json --quiet >"$TMP/trivy.err" 2>&1 && [ -s "$TMP/trivy.json" ] && break
+  warn "trivy attempt $attempt failed: $(tail -2 "$TMP/trivy.err" | tr '\n' ' ')"; rm -f "$TMP/trivy.json"; sleep 5
+done
+[ -s "$TMP/trivy.json" ] && ARGS="$ARGS --trivy $TMP/trivy.json" || bad "trivy scan (no result): the image was NOT scanned"
 $PY scripts/check_advisories.py $ARGS && ok "no unaccepted HIGH/CRITICAL Python findings" || bad "NEW advisory: read it, then fix it or add it to scripts/accepted_advisories.txt with a reason"
 
 step "8. Fly.io configuration"
