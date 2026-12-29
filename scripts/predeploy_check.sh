@@ -2,7 +2,8 @@
 # Pre-deployment gate for the public scripted-model demo. Run from the repository root.  Exit code 0 = every gate passed.
 #   PYTHON=.venv/bin/python PIP_AUDIT=/path/to/pip-audit bash scripts/predeploy_check.sh
 # Needs: Python with the project installed, Docker. Optional: pip-audit (else the dependency gate FAILS), flyctl (else config
-# validation is reported as NOT DONE and fails when REQUIRE_FLY=1), playwright + Chrome (RUN_BROWSER=1 adds the real-browser check).
+# validation is reported as NOT DONE and fails when REQUIRE_FLY=1), playwright + Chrome (RUN_BROWSER=1 adds the real-browser check;
+# BROWSER_PYTHON points at a Python that has playwright installed, default $PYTHON).
 set -u
 PY=${PYTHON:-python}; PIPAUDIT=${PIP_AUDIT:-pip-audit}; fail=0; TMP=$(mktemp -d)
 step(){ echo; echo "== $1"; }; ok(){ echo "PASS  $1"; }; bad(){ echo "FAIL  $1"; fail=1; }; warn(){ echo "WARN  $1"; }
@@ -53,7 +54,7 @@ if [ "${RUN_BROWSER:-0}" = "1" ]; then
   step "9. real-browser check against the local demo stack"
   docker compose -f docker-compose.demo.yml up -d >/dev/null 2>&1
   for i in $(seq 1 40); do curl -sf http://localhost:8501/_stcore/health >/dev/null && break; sleep 2; done
-  $PY tests/smoke/browser_check.py http://localhost:8501 "$TMP/shots" 2>&1 | tail -2; [ "${PIPESTATUS[0]}" -eq 0 ] && ok "browser check" || bad "browser check"
+  ${BROWSER_PYTHON:-$PY} tests/smoke/browser_check.py http://localhost:8501 "$TMP/shots" 2>&1 | tail -2; [ "${PIPESTATUS[0]}" -eq 0 ] && ok "browser check" || bad "browser check"
   docker compose -f docker-compose.demo.yml down -v >/dev/null 2>&1
 fi
 
